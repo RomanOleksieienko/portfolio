@@ -274,6 +274,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display'
 .yh-scroll-thumb{position:absolute;inset:0 0 auto;height:8.2%;border-radius:2px;background:rgba(255,255,255,.48);animation:yh-scroll-thumb 26s ease-in-out infinite;animation-play-state:paused}
 .yh-scroll-stage.is-playing .yh-scroll-page,.yh-scroll-stage.is-playing .yh-scroll-thumb{animation-play-state:running}
 .mv-scroll-stage .yh-scroll-page{animation-name:mv-site-scroll;animation-duration:22s}.mv-scroll-stage .yh-scroll-thumb{animation-duration:22s}.mv-scroll-stage .yh-scroll-track{top:5px}
+.ds-scroll-stage .yh-scroll-page{animation-name:ds-site-scroll;animation-duration:18s}.ds-scroll-stage .yh-scroll-thumb{animation-duration:18s}.ds-scroll-stage .yh-scroll-track{top:5px}
+@keyframes ds-site-scroll{0%,6%{transform:translate3d(0,0,0)}52%,60%{transform:translate3d(0,-212.638889cqw,0)}100%{transform:translate3d(0,0,0)}}
 @keyframes mv-site-scroll{0%,6%{transform:translate3d(0,0,0)}52%,60%{transform:translate3d(0,-538.59375cqw,0)}100%{transform:translate3d(0,0,0)}}
 @keyframes yh-site-scroll{0%,6%{transform:translate3d(0,0,0)}52%,60%{transform:translate3d(0,-693.984375cqw,0)}100%{transform:translate3d(0,0,0)}}
 @keyframes yh-scroll-thumb{0%,6%{top:0}52%,60%{top:91.8%}100%{top:0}}
@@ -852,7 +854,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 
 /* ── DESKTOP CASE CARDS — work is the first thing you see ── */
 .desktop-icons{display:flex!important;align-items:flex-start;gap:18px}
-.desk-cases{display:grid;grid-template-columns:repeat(5,clamp(128px,10.3vw,176px));gap:clamp(12px,1.1vw,18px)}
+.desk-cases{display:grid;grid-template-columns:repeat(6,clamp(112px,8.9vw,160px));gap:clamp(12px,1.1vw,18px)}
 .desk-files{display:flex;flex-direction:column;gap:2px}
 .desk-case{appearance:none;border:0;padding:0;margin:0;font:inherit;text-align:left;color:var(--desk-ink);cursor:pointer;background:transparent;
   transform:rotate(var(--tilt,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s;outline:none}
@@ -888,7 +890,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .guide-cursor .guide-say{display:block;margin:4px 0 0 14px;padding:5px 9px;border-radius:9px;background:#fff;color:#162132;font:600 11px/1.3 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.16);white-space:nowrap;opacity:0;transform:translateY(-3px);transition:opacity .25s,transform .25s}
 .guide-cursor .guide-say.on{opacity:1;transform:none}
 
-@media (max-width:1180px) and (min-width:901px){.desk-cases{grid-template-columns:repeat(5,clamp(110px,11.5vw,140px))}.desk-files{display:none}}
+@media (max-width:1180px) and (min-width:901px){.desk-cases{grid-template-columns:repeat(6,clamp(96px,9.4vw,120px))}.desk-files{display:none}}
 @media (max-height:760px) and (min-width:901px){.desk-case-sub{display:none}.desk-files{display:none}}
 @media(prefers-reduced-motion:reduce){.desk-case,.desk-case-win,.desk-case-media img,.desk-case-media video{transition:none!important}.desk-case{transform:none}}
 
@@ -1153,6 +1155,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
         <div class="sb-row" data-project="cherry" onclick="showProj('cherry',this);trackEvent('project_open',{key:'cherry'})"><img src="icons/Folder.svg">Cherry</div>
         <div class="sb-row" data-project="arctrade" onclick="showProj('arctrade',this);trackEvent('project_open',{key:'arctrade'})"><img src="icons/Folder.svg">ARC.TRADE</div>
         <div class="sb-row" data-project="maisonvael" onclick="showProj('maisonvael',this);trackEvent('project_open',{key:'maisonvael'})"><img src="icons/Folder.svg">Maison Vael</div>
+        <div class="sb-row" data-project="designscout" onclick="showProj('designscout',this);trackEvent('project_open',{key:'designscout'})"><img src="icons/Folder.svg">Design Scout</div>
         <div class="sb-row" data-project="motion3d" onclick="showProj('motion3d',this);trackEvent('project_open',{key:'motion3d'})"><img src="icons/Folder.svg">3D &amp; Motion</div>
         <div class="sb-label" data-i18n="finder.sb.me">Me</div>
         <div class="sb-row" onclick="toggleWin('win-terminal')"><img src="icons/Terminal.svg"><span data-i18n="common.skills">Skills</span></div>
@@ -1362,6 +1365,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
       <button class="spotlight-result" type="button" data-search="cherry telegram token rewards mini app" onclick="runSpotlight('project','cherry')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Cherry</span><span class="spotlight-result-meta" data-i18n="spotlight.cherry.meta">Telegram mini app · Token rewards</span></span></button>
       <button class="spotlight-result" type="button" data-search="arc.trade arctrade crypto trading platform nextjs" onclick="runSpotlight('project','arctrade')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">ARC.TRADE</span><span class="spotlight-result-meta" data-i18n="spotlight.arctrade.meta">Trading platform · Product & front-end</span></span></button>
       <button class="spotlight-result" type="button" data-search="maison vael fashion luxury e-commerce shop catalogue nextjs ai photography" onclick="runSpotlight('project','maisonvael')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Maison Vael</span><span class="spotlight-result-meta" data-i18n="spotlight.maisonvael.meta">Fashion e-commerce · Brand & front-end</span></span></button>
+      <button class="spotlight-result" type="button" data-search="design scout references library inspiration gallery screenshots scraper playwright saas node security" onclick="runSpotlight('project','designscout')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Design Scout</span><span class="spotlight-result-meta" data-i18n="spotlight.designscout.meta">Reference library · Product & engineering</span></span></button>
       <button class="spotlight-result" type="button" data-search="3d motion blender coin logo neon animation" onclick="runSpotlight('project','motion3d')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">3D &amp; Motion</span><span class="spotlight-result-meta" data-i18n="spotlight.motion3d.meta">Personal practice · Blender</span></span></button>
       <button class="spotlight-result" type="button" data-search="about roman biography notes" onclick="runSpotlight('window','win-notes')"><img src="icons/apps/notes.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="notes.aboutTitle">About Roman</span><span class="spotlight-result-meta" data-i18n="spotlight.about.meta">Background, principles and tools</span></span></button>
       <button class="spotlight-result" type="button" data-search="skills tools terminal figma code" onclick="runSpotlight('window','win-terminal')"><img src="icons/apps/terminal.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="common.skills">Skills</span><span class="spotlight-result-meta" data-i18n="spotlight.skills.meta">Design, code and daily stack</span></span></button>
@@ -1611,7 +1615,7 @@ const I18N={
     'spotlight.placeholder':'Search work, about or contact…','spotlight.empty':'Nothing found. Try "work", "skills" or "contact".',
     'spotlight.selectedWork.meta':'Open all case studies','spotlight.about.meta':'Background, principles and tools','spotlight.skills.meta':'Design, code and daily stack',
     'spotlight.youhodler.meta':'Fintech · Product design','spotlight.nexa.meta':'12+ products · Lead Product Designer',
-    'spotlight.wagmio.meta':'Crypto education · UI/UX','spotlight.arctrade.meta':'Trading platform · Product & front-end','spotlight.maisonvael.meta':'Fashion e-commerce · Brand & front-end',
+    'spotlight.wagmio.meta':'Crypto education · UI/UX','spotlight.arctrade.meta':'Trading platform · Product & front-end','spotlight.maisonvael.meta':'Fashion e-commerce · Brand & front-end','spotlight.designscout.meta':'Reference library · Product & engineering',
     'spotlight.motion3d.meta':'Personal practice · Blender',
     'mobile.home.available':'Available','mobile.home.statYears':'Years','mobile.home.statProducts':'Products','mobile.home.statUsers':'Users',
     'mobile.home.whatIDesign':'What I design','mobile.home.whatIDesignBody':'From discovery and product flows to polished UI, prototypes, design systems, and engineering handoff.',
@@ -1680,7 +1684,7 @@ const I18N={
     'spotlight.placeholder':'Поиск по работам, обо мне или контактам…','spotlight.empty':'Ничего не найдено. Попробуйте «работы», «навыки» или «контакты».',
     'spotlight.selectedWork.meta':'Открыть все кейсы','spotlight.about.meta':'Бэкграунд, принципы и инструменты','spotlight.skills.meta':'Дизайн, код и рабочий стек',
     'spotlight.youhodler.meta':'Финтех · Продуктовый дизайн','spotlight.nexa.meta':'12+ продуктов · Lead Product Designer',
-    'spotlight.wagmio.meta':'Крипто-образование · UI/UX','spotlight.arctrade.meta':'Трейдинг-платформа · Продукт и фронтенд','spotlight.maisonvael.meta':'Fashion e-commerce · Бренд и фронтенд',
+    'spotlight.wagmio.meta':'Крипто-образование · UI/UX','spotlight.arctrade.meta':'Трейдинг-платформа · Продукт и фронтенд','spotlight.maisonvael.meta':'Fashion e-commerce · Бренд и фронтенд','spotlight.designscout.meta':'Библиотека референсов · Продукт и разработка',
     'spotlight.motion3d.meta':'Личная практика · Blender',
     'mobile.home.available':'Открыт','mobile.home.statYears':'Года','mobile.home.statProducts':'Продукта','mobile.home.statUsers':'Пользователя',
     'mobile.home.whatIDesign':'Чем занимаюсь','mobile.home.whatIDesignBody':'От discovery и продуктовых флоу до полированного UI, прототипов, дизайн-систем и передачи в разработку.',
@@ -1749,7 +1753,7 @@ const I18N={
     'spotlight.placeholder':'Zoek werk, over mij of contact…','spotlight.empty':'Niets gevonden. Probeer "werk", "vaardigheden" of "contact".',
     'spotlight.selectedWork.meta':'Bekijk alle cases','spotlight.about.meta':'Achtergrond, principes en tools','spotlight.skills.meta':'Design, code en dagelijkse tools',
     'spotlight.youhodler.meta':'Fintech · Productdesign','spotlight.nexa.meta':'12+ producten · Lead Product Designer',
-    'spotlight.wagmio.meta':'Crypto-educatie · UI/UX','spotlight.arctrade.meta':'Tradingplatform · Product & front-end','spotlight.maisonvael.meta':'Mode-e-commerce · Merk & front-end',
+    'spotlight.wagmio.meta':'Crypto-educatie · UI/UX','spotlight.arctrade.meta':'Tradingplatform · Product & front-end','spotlight.maisonvael.meta':'Mode-e-commerce · Merk & front-end','spotlight.designscout.meta':'Referentiebibliotheek · Product & engineering',
     'spotlight.motion3d.meta':'Persoonlijke praktijk · Blender',
     'mobile.home.available':'Beschikbaar','mobile.home.statYears':'Jaar','mobile.home.statProducts':'Producten','mobile.home.statUsers':'Gebruikers',
     'mobile.home.whatIDesign':'Wat ik ontwerp','mobile.home.whatIDesignBody':'Van discovery en productflows tot verfijnde UI, prototypes, design systems en overdracht naar engineering.',
@@ -1777,6 +1781,7 @@ const PROJ_I18N={
     cherry:{sub:'Telegram Mini App · Токен-награды',tags:['Telegram Mini App','Дизайн токена','Геймификация','Web3']},
     arctrade:{sub:'Крипто-трейдинговая платформа · Next.js',tags:['Next.js','UI трейдинга','i18n и SEO','Дизайн-система']},
     maisonvael:{sub:'Люксовый fashion-магазин · Next.js',tags:['E-commerce','Айдентика','Арт-дирекшн с AI','Next.js']},
+    designscout:{sub:'Приватная библиотека референсов · Node.js',tags:['Продуктовый дизайн','Автоматизация','Node.js','Безопасность']},
     motion3d:{sub:'Личная практика · Blender',tags:['3D','Моушн-дизайн','Blender','Личное']}
   },
   nl:{
@@ -1788,6 +1793,7 @@ const PROJ_I18N={
     cherry:{sub:'Telegram Mini App · Tokenbeloningen',tags:['Telegram Mini App','Tokendesign','Gamification','Web3']},
     arctrade:{sub:'Crypto-tradingplatform · Next.js',tags:['Next.js','Trading-UI','i18n & SEO','Design system']},
     maisonvael:{sub:'Luxe mode-webshop · Next.js',tags:['E-commerce','Huisstijl','AI-artdirection','Next.js']},
+    designscout:{sub:'Privé referentiebibliotheek · Node.js',tags:['Productdesign','Automatisering','Node.js','Beveiliging']},
     motion3d:{sub:'Persoonlijke praktijk · Blender',tags:['3D','Motion design','Blender','Persoonlijk']}
   }
 };
@@ -2096,6 +2102,15 @@ const P = {
     link:{url:'https://maison-vael.vercel.app', label:'Open live store ↗', note:'Live on Vercel · concept store'},
     screens:['screens/maisonvael/cover.jpg','screens/maisonvael/home.jpg','screens/maisonvael/shop.jpg','screens/maisonvael/pdp.jpg','screens/maisonvael/story.jpg']
   },
+  designscout:{
+    emoji:'🔭', bg:'linear-gradient(135deg,#2b3a8f,#0b0d18)',
+    name:'Design Scout', period:'2026', role:'Product Design & Engineering',
+    sub:'Private Reference Library · Node.js',
+    desc:'An invite-only library of 4,878 websites, collected automatically from 13 design galleries. Every site is captured on desktop and phone, sorted by subject, colour and style, and cut apart into its header, buttons and logo. A Playwright collector feeds a small platform with its own accounts, invites and security checks.',
+    tags:[['Product Design','tb'],['Automation','tg'],['Node.js','tp'],['Security','ty']],
+    layout:'case', caseRenderer:'designscout',
+    screens:['screens/designscout/library.jpg','screens/designscout/detail.jpg','screens/designscout/headers.jpg','screens/designscout/buttons.jpg','screens/designscout/logos.jpg']
+  },
   motion3d:{
     emoji:'🌀', bg:'linear-gradient(135deg,#7c3aed,#1a0b2e)',
     name:'3D & Motion', period:'2026', role:'3D & Motion Design',
@@ -2181,6 +2196,41 @@ function renderArcTradeCase(mobile=false){
   </div>`;
 }
 
+function renderDesignScoutCase(mobile=false){
+  const capture=(src,title,meta)=>`<figure class="yh-capture"><img src="screens/designscout/${src}.jpg" alt="Design Scout ${title}" loading="lazy"><figcaption><strong>${title}</strong><span>${meta}</span></figcaption></figure>`;
+  const scroll=mobile?capture('front','Front page','Public preview · the library stays behind sign-in'):`<figure class="yh-capture yh-scroll-capture"><div class="yh-scroll-stage ds-scroll-stage" role="img" aria-label="Smooth auto-scrolling capture of the Design Scout front page"><img class="yh-scroll-page" src="screens/designscout/fullpage.jpg" alt="" loading="lazy" decoding="async" draggable="false"><div class="yh-scroll-track" aria-hidden="true"><span class="yh-scroll-thumb"></span></div></div><figcaption><strong>Front page — top to bottom</strong><span>18 sec · CSS auto-scroll</span></figcaption></figure>`;
+  return `<div class="yh-case${mobile?' yh-mobile-case':''}">
+    <div class="yh-source-bar"><span>Private tool · invite only · 2026</span></div>
+    ${scroll}
+    <section class="yh-story yh-story-intro">
+      <div class="yh-story-kicker">Product Design &amp; Engineering · 2026</div><h3>Design Scout — every reference, already found</h3>
+      <p>Looking for references usually means a dozen open galleries and screenshots saved into folders nobody opens again. Design Scout does the collecting. It reads 13 galleries, among them SiteInspire, Httpster, Minimal Gallery and the Framer and Webflow showcases, opens every site in a headless browser and keeps what a designer actually borrows.</p>
+    </section>
+    ${capture('library','The library','4,878 websites · collections · subjects with live counts')}
+    <section class="yh-story">
+      <h3>Sorted the way designers search</h3>
+      <p>Each site lands in one of 16 subjects, from crypto and banking to studios, food and architecture. Its colour family is read off the first screen, and seven style flags mark dark or light pages, serif type, video, WebGL and long or one-screen layouts. Filters stack, and every count updates as you narrow down. 71 competitors sit in their own groups: exchanges, wallets, DeFi, neobanks and LatAm fintech.</p>
+    </section>
+    ${capture('headers','Headers','3,666 navigation bars, cut out and stacked in one column')}
+    <section class="yh-story">
+      <h3>Four ways to look at the same site</h3>
+      <p>The whole library switches between full sites and the parts you borrow from: navigation bars, the main calls to action with their font and corner radius, and logos on their own background, with the SVG when the site ships one inline.</p>
+    </section>
+    ${mobile?'':capture('buttons','Buttons','Main calls to action · shape and typeface under each')}
+    ${capture('detail','One reference','Logo, company and the site\'s own description · design notes · palette')}
+    <section class="yh-story">
+      <h3>Every window explains itself</h3>
+      <p>Under each capture sit the site's logo, the company name and the description the site gives itself, so a grid of screenshots reads like a catalogue. The reference page adds the headline, notes read off the capture (typeface, button shape, video, WebGL, page length), the palette and the buttons, with first screen, full page and phone views.</p>
+    </section>
+    ${mobile?'':capture('admin','People','One-time invites · roles · activity log')}
+    <section class="yh-story">
+      <h3>Private by design</h3>
+      <p>There is no sign-up form. An admin sends a one-time link that expires in seven days. Passwords are hashed with scrypt, session and invite tokens are stored only as hashes, failed sign-ins are throttled per address and per account, and captures are served only to an active session under a strict content security policy. A suite of 55 automated checks tests all of this against the running server.</p>
+    </section>
+    ${capture('mobile','On the phone','Front page · library · one reference')}
+    <div class="yh-case-note">Self-directed tool for my own design work. Screenshots belong to the sites they show and are kept for reference only; the library itself is private.</div>
+  </div>`;
+}
 const MV_URL='https://maison-vael.vercel.app';
 function renderMaisonVaelCase(mobile=false){
   const capture=(src,title,meta)=>`<figure class="yh-capture"><img src="screens/maisonvael/${src}.jpg" alt="Maison Vael ${title}" loading="lazy"><figcaption><strong>${title}</strong><span>${meta}</span></figcaption></figure>`;
@@ -2346,7 +2396,7 @@ function renderCherryCase(mobile=false){
 }
 
 const CASE_RENDERERS={
-  youhodler:renderYouhodlerCase, arctrade:renderArcTradeCase, maisonvael:renderMaisonVaelCase, nexa:renderNexaCase,
+  youhodler:renderYouhodlerCase, arctrade:renderArcTradeCase, maisonvael:renderMaisonVaelCase, designscout:renderDesignScoutCase, nexa:renderNexaCase,
   wagmio:renderWagmioCase, coinflip:renderCoinflipCase, warriors:renderWarriorsCase, cherry:renderCherryCase,
   motion3d:renderMotion3DCase
 };
@@ -2447,6 +2497,7 @@ function openProjectDesktop(key){
 const DESK_CASES=[
   {key:'youhodler',img:'screens/youhodler/live-hero.png',tilt:-1.6},
   {key:'maisonvael',img:'screens/maisonvael/home.jpg',tilt:1.1},
+  {key:'designscout',img:'screens/designscout/library.jpg',tilt:-1.2},
   {key:'arctrade',video:'screens/arctrade/live-motion',poster:'screens/arctrade/live-motion-poster.jpg',tilt:-.6},
   {key:'wagmio',video:'screens/wagmio_hero-orbit',poster:'screens/wagmio_hero-orbit-poster.jpg',tilt:-.8},
   {key:'coinflip',img:'screens/coinflip_home.png',phone:true,tilt:1.5},
@@ -2694,7 +2745,7 @@ document.querySelectorAll('.win').forEach((w,i)=>w.style.zIndex=10+i);
 document.querySelectorAll('.di[role="button"]').forEach(item=>item.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();item.click()}}));
 
 // ── MOBILE (iOS Settings-style) ────────────────────────
-const MOBILE_GROUPS={work:['youhodler','nexa'],projects:['maisonvael','arctrade','motion3d','wagmio','coinflip','warriors','cherry']};
+const MOBILE_GROUPS={work:['youhodler','nexa'],projects:['maisonvael','designscout','arctrade','motion3d','wagmio','coinflip','warriors','cherry']};
 
 const SKILLS_DATA=[
   {group:'Design', items:[['Figma',100,'Expert'],['Prototyping',83,'Advanced'],['Design Systems',75,'Advanced'],['UX Research',67,'Solid'],['Motion Design',58,'Solid']]},
@@ -2978,7 +3029,7 @@ function setCvLang(lang){
 renderCvDesktop(cvLang);
 syncCvLangButtons(cvLang);
 
-const MOBILE_MARKS={youhodler:'YH',nexa:'N',wagmio:'W',coinflip:'C',warriors:'WC',cherry:'CH',arctrade:'AT',maisonvael:'MV',motion3d:'3D'};
+const MOBILE_MARKS={youhodler:'YH',nexa:'N',wagmio:'W',coinflip:'C',warriors:'WC',cherry:'CH',arctrade:'AT',maisonvael:'MV',designscout:'DS',motion3d:'3D'};
 const MOBILE_SHORT_PERIODS={youhodler:'2024–Now',nexa:'2021–24'};
 
 function mobRow(key,kind='project'){
