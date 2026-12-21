@@ -146,9 +146,13 @@ async function handleTrack(request, env, origin) {
   return new Response(JSON.stringify({ ok: true }), { headers: { ...headers, "Content-Type": "application/json" } });
 }
 
+// Everything shown on the stats page came from visitors, so it is escaped before it goes into HTML.
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
 function statsRow(label, count, max) {
-  const pct = max > 0 ? Math.round((count / max) * 100) : 0;
-  return `<div class="row"><span class="label">${label}</span><div class="bar"><div class="fill" style="width:${pct}%"></div></div><span class="count">${count}</span></div>`;
+  const n = Number(count) || 0;
+  const pct = max > 0 ? Math.round((n / max) * 100) : 0;
+  return `<div class="row"><span class="label">${esc(label)}</span><div class="bar"><div class="fill" style="width:${pct}%"></div></div><span class="count">${n}</span></div>`;
 }
 
 async function handleStats(request, env) {
@@ -224,7 +228,7 @@ ${sortEntries(counts.devices).map(([k, c]) => statsRow(k, c, maxDevice)).join(""
 ${sortEntries(counts.referrers).slice(0, 10).map(([k, c]) => statsRow(k || "(direct)", c, maxRef)).join("") || '<div class="empty">No data yet.</div>'}
 
 <h2>Recent activity</h2>
-${recent.map((e) => `<div class="feed"><span><b>${e.event}</b>${e.key ? " · " + e.key : ""} ${countryFlag(e.country)} ${e.device}</span><span>${new Date(e.ts).toLocaleString()}</span></div>`).join("") || '<div class="empty">No data yet.</div>'}
+${recent.map((e) => `<div class="feed"><span><b>${esc(e.event)}</b>${e.key ? " · " + esc(e.key) : ""} ${countryFlag(e.country)} ${esc(e.device)}</span><span>${new Date(e.ts).toLocaleString()}</span></div>`).join("") || '<div class="empty">No data yet.</div>'}
 
 </body></html>`;
 
@@ -251,6 +255,12 @@ async function handleGuestbook(request, env, origin) {
     if (body.hp) {
       // honeypot field a real visitor never fills in — pretend success, drop silently
       return new Response(JSON.stringify({ ok: true }), { headers });
+    }
+    const ip = request.headers.get("CF-Connecting-IP") || "";
+    if (ip) {
+      const rl = `rl:gb:${ip}`;
+      if (await env.GUESTBOOK.get(rl)) return new Response(JSON.stringify({ error: "slow down" }), { status: 429, headers });
+      await env.GUESTBOOK.put(rl, "1", { expirationTtl: 60 });
     }
     const name = String(body.name || "").trim().slice(0, 40);
     const message = String(body.message || "").trim().slice(0, 300);
