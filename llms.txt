@@ -12,12 +12,16 @@
 - [Resume in Dutch](https://oleksieienko.com/cv/roman-oleksieienko-cv-nl.html)
 - [Resume in Russian](https://oleksieienko.com/cv/roman-oleksieienko-cv-ru.html)
 
-## Work, all on https://oleksieienko.com/
+## Case studies
 
-- YouHodler (May 2024 to now): web and graphic designer. youhodler.ar, the site for Argentina, made together with a second designer, plus animations and campaigns.
-- Nexa Agency (July 2021 to May 2024): joined as a junior, became Lead Designer, 12+ client products. Warriors Cats and Cherry, two Telegram Mini Apps, were made there.
-- Homeletter (2026): own project, a tool for finding a rental home in Belgium. Before the public launch.
-- CoinFlip (2024 and 2026): crypto wallet concept, live at https://coinflip-wallet.vercel.app
-- Maison Vael (2026): concept fashion store in Next.js
-- Design Scout (2026): private library of website references
-- ARC.TRADE and Wagmio: crypto trading and crypto education
+- [YouHodler](https://oleksieienko.com/work/youhodler.html): May 2024 to now. Web and graphic designer. youhodler.ar, the site for Argentina, made together with a second designer, plus animations and campaigns.
+- [Nexa Agency](https://oleksieienko.com/work/nexa.html): July 2021 to May 2024. Joined as a junior, became Lead Designer, 12+ client products.
+- [Warriors Cats](https://oleksieienko.com/work/warriors.html): Telegram Mini App, made at Nexa.
+- [Cherry](https://oleksieienko.com/work/cherry.html): Telegram Mini App, made at Nexa.
+- [Homeletter](https://oleksieienko.com/work/homeletter.html): 2026. Own project, a tool for finding a rental home in Belgium. Before the public launch.
+- [CoinFlip](https://oleksieienko.com/work/coinflip.html): 2024 and 2026. Crypto wallet concept, live at https://coinflip-wallet.vercel.app
+- [Maison Vael](https://oleksieienko.com/work/maisonvael.html): 2026. Concept fashion store in Next.js.
+- [Design Scout](https://oleksieienko.com/work/designscout.html): 2026. Private library of website references.
+- [ARC.TRADE](https://oleksieienko.com/work/arctrade.html): Crypto trading.
+- [Wagmio](https://oleksieienko.com/work/wagmio.html): Crypto education.
+- [3D & Motion](https://oleksieienko.com/work/motion3d.html): 3D renders and animation.
