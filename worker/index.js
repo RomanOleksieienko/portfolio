@@ -124,7 +124,9 @@ export class Stats {
       CREATE TABLE IF NOT EXISTS days(day TEXT PRIMARY KEY, views INTEGER DEFAULT 0, people INTEGER DEFAULT 0, cases INTEGER DEFAULT 0);
       CREATE TABLE IF NOT EXISTS links(code TEXT PRIMARY KEY, name TEXT, created INTEGER);
       CREATE TABLE IF NOT EXISTS limits(k TEXT PRIMARY KEY, n INTEGER, until INTEGER);
-      CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT);`);
+      CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT);
+      CREATE TABLE IF NOT EXISTS scores(id INTEGER PRIMARY KEY, ts INTEGER, name TEXT, m INTEGER, car INTEGER);
+      CREATE INDEX IF NOT EXISTS scores_m ON scores(m);`);
   }
   all(q, ...a) { return this.sql.exec(q, ...a).toArray(); }
   meta(k) { return this.all("SELECT v FROM meta WHERE k=?", k)[0]?.v; }
@@ -157,6 +159,17 @@ export class Stats {
   }
 
   async op_limit({ kind, ip, max, ms }) { return this.allow(`${kind}:${await this.who(ip, "")}`, max, ms); }
+  // the game: three letters, metres and the car. Nothing about who it was
+  op_top({ n }) { return this.sql.exec("SELECT name, MAX(m) AS m, car FROM scores GROUP BY name ORDER BY m DESC, ts LIMIT ?", n).toArray(); }
+  op_scores() { return this.sql.exec("SELECT id, ts, name, m, car FROM scores ORDER BY m DESC, ts LIMIT 50").toArray(); }
+  op_score_delete({ id }) { this.sql.exec("DELETE FROM scores WHERE id = ?", id); }
+  op_score({ name, m, car }) {
+    this.sql.exec("INSERT INTO scores(ts, name, m, car) VALUES(?, ?, ?, ?)", Date.now(), name, m, car);
+    this.sql.exec("DELETE FROM scores WHERE id NOT IN (SELECT id FROM scores ORDER BY m DESC, ts LIMIT 500)");
+    const [{ n }] = this.sql.exec("SELECT COUNT(DISTINCT name) AS n FROM scores WHERE m > ? AND name <> ?", m, name).toArray();
+    return { rank: n + 1, top: this.op_top({ n: 5 }) };
+  }
+
   op_free({ kind }) { this.sql.exec("DELETE FROM limits WHERE k LIKE ?", `${kind}:%`); }
 
   // networks where the admin was opened in the last 30 days are not counted
@@ -358,6 +371,24 @@ const notes = (env) => ({
   },
 });
 
+// ── the game's best runs. The browser reports the result, so the numbers are only for fun ──
+const RUDE = new Set("ASS FAG FUK FUC FCK FKU FUX CUM TIT SEX KKK NIG NGR NGA NAZ SSS HTL JEW GAY HOE DIK DIC COK COC KUT LUL HOR NEG KYS PIS WTF VAG PUS CNT CUN SUC SUK TWT WOP GUK RAP BLT HUY HUI XUY XUI PZD EBL EBA PDR".split(" "));
+const CARS = ["Хэтч", "Седан", "Внедорожник", "Купе"];
+async function handleScores(request, env, origin) {
+  const headers = corsHeaders(origin);
+  if (request.method === "GET") return json(await stats(env, "top", { n: 5 }), 200, headers);
+  if (request.method !== "POST") return json({ error: "method not allowed" }, 405, headers);
+  if (!ALLOWED_ORIGINS.has(origin)) return json({ error: "forbidden" }, 403, headers);
+  const body = await readJson(request, 300);
+  if (!body) return json({ error: "bad json" }, 400, headers);
+  const { name, m, car } = body;
+  if (typeof name !== "string" || !/^[A-Z]{3}$/.test(name) || RUDE.has(name)) return json({ error: "name" }, 400, headers);
+  if (!Number.isInteger(m) || m < 1 || m > 9999 || !Number.isInteger(car) || !CARS[car]) return json({ error: "bad score" }, 400, headers);
+  const ip = ipOf(request);
+  if (!(await stats(env, "limit", { kind: "sc", ip, max: 4, ms: 60e3 })) || !(await stats(env, "limit", { kind: "scday", ip, max: 40, ms: DAY }))) return json({ error: "slow down" }, 429, headers);
+  return json(await stats(env, "score", { name, m, car }), 200, headers);
+}
+
 async function handleGuestbook(request, env, origin, ctx) {
   const headers = corsHeaders(origin);
   if (request.method === "GET") return json((await entriesOf(env)).filter((e) => e.ok !== false).slice(-24).reverse().map(({ ok, ...e }) => e), 200, headers);
@@ -435,6 +466,10 @@ async function handleAdmin(request, env, url) {
       await notes(env).set(Number(form.get("ts")), url.pathname.endsWith("show"));
       return back();
     }
+    if (url.pathname === "/admin/score-delete") {
+      await stats(env, "score_delete", { id: Number(form.get("id")) || 0 });
+      return back();
+    }
     if (url.pathname === "/admin/note-delete") {
       await notes(env).remove(Number(form.get("ts")));
       return back();
@@ -454,13 +489,14 @@ async function handleAdmin(request, env, url) {
   const me = await mine(request, env);
   if (me) await stats(env, "mine", { code: me });
   const days = [7, 30, 90].includes(Number(url.searchParams.get("days"))) ? Number(url.searchParams.get("days")) : 30;
-  const [r, entries, online, bot] = await Promise.all([
+  const [r, entries, online, bot, scores] = await Promise.all([
     stats(env, "report", { days }),
     entriesOf(env),
     env.CURSOR_ROOM.get(env.CURSOR_ROOM.idFromName("global")).fetch("https://room/count").then((x) => x.json()).catch(() => 0),
     stats(env, "bot"),
+    stats(env, "scores"),
   ]);
-  return page("Портфолио: гости", adminHtml(r, entries, online, days, !botReady(env) ? "none" : bot.chat ? "on" : "off"));
+  return page("Портфолио: гости", adminHtml(r, entries, online, days, !botReady(env) ? "none" : bot.chat ? "on" : "off", scores));
 }
 
 // Everything on this page came from visitors, so it is escaped before it goes into HTML.
@@ -482,7 +518,7 @@ const noteHtml = (n) => {
   return `<article>${pic}<header><b>${esc(n.name || "Без имени")}</b><time>${when(ts)}</time></header><p>${esc(n.message)}</p><div class="acts">${n.ok === false ? act("note-show", "Показать на сайте") : act("note-hide", "Скрыть", ' class="quiet"')}${act("note-delete", "Удалить навсегда", ' class="quiet"')}</div></article>`;
 };
 
-function adminHtml(r, notes, online, days, bot) {
+function adminHtml(r, notes, online, days, bot, scores) {
   const waiting = notes.filter((n) => n.ok === false).length;
   const names = Object.fromEntries(r.links.map((l) => [l.code, l.name]));
   const from = (ref) => (!ref ? "Напрямую" : ref.startsWith("tag:") ? names[ref.slice(4)] || ref.slice(4) : ref.replace(/^www\./, ""));
@@ -508,6 +544,7 @@ function adminHtml(r, notes, online, days, bot) {
     ${r.links.map((l) => `<div class="link"><b>${esc(l.name)}</b><code>https://oleksieienko.com/?ref=${esc(l.code)}</code><span>${l.n ? `Открыли: ${l.n}, последний раз ${when(l.last)}` : "Ещё не открывали"}</span><form method="post" action="/admin/unlink"><input type="hidden" name="code" value="${esc(l.code)}"><button class="quiet">Убрать</button></form></div>`).join("")}</section>
   <div class="lists">${list("Откуда пришли", r.refs, from)}${list("Какие кейсы смотрели", r.cases, (k, x) => (CASES[k] || k) + (x.seconds ? `, ${long(x.seconds)}, до ${Math.round(x.depth)}%` : ""))}${list("Куда перешли", r.out, (k) => OUT[k] || k)}${list("Что ещё открывали", r.windows, (k) => WINDOWS[k] || k)}${list("Страны", r.countries, (k) => `${flag(k)} ${land(k)}`)}${list("Сеть или компания", r.orgs, (k) => k)}${list("Устройства", r.devices, (k) => (k === "mobile" ? "Телефон" : "Компьютер"))}</div>
   <section class="links"><h2>Telegram-бот</h2>${bot === "none" ? `<p>Токен ещё не задан на сервере.</p>` : bot === "on" ? `<p>Подключён: сводка утром, сигнал о ссылках компаний и новые заметки.</p><form method="post" action="/admin/telegram-off"><button class="quiet">Отключить</button></form>` : `<p>Бот готов, осталось связать его с твоим чатом.</p><form method="post" action="/admin/telegram"><button>Подключить</button></form>`}</section>
+  <section class="links"><h2>Рекорды в игре</h2>${scores.map((x) => `<div class="link"><b>${esc(x.name)}</b><span>${x.m} м · ${esc(CARS[x.car] || "")} · ${when(x.ts)}</span><form method="post" action="/admin/score-delete"><input type="hidden" name="id" value="${x.id}"><button class="quiet">Убрать</button></form></div>`).join("") || `<p class="none">Пока пусто</p>`}</section>
   <section class="visits"><h2>Последние заходы</h2>${visits || `<p class="none">Пока никого</p>`}</section>
   <section class="notes"><h2>Гостевая книга${waiting ? ` <mark>ждут тебя: ${waiting}</mark>` : ""}</h2><div class="wall">${[...notes].reverse().sort((a, b) => (a.ok === false ? 0 : 1) - (b.ok === false ? 0 : 1)).slice(0, 80).map(noteHtml).join("") || `<p class="none">Записей нет</p>`}</div></section>
   <footer>Заходы из сети, где ты открываешь эту страницу, не считаются 30 дней. Без куки и без IP-адресов. Подробности заходов хранятся ${KEEP_DAYS} дней, потом остаются только числа по дням.</footer></main>`;
@@ -580,6 +617,7 @@ export default {
       return env.CURSOR_ROOM.get(env.CURSOR_ROOM.idFromName("global")).fetch(inner);
     }
     if (url.pathname === "/guestbook") return handleGuestbook(request, env, origin, ctx);
+    if (url.pathname === "/scores") return handleScores(request, env, origin);
     if (url.pathname === "/track") return handleTrack(request, env, origin, ctx);
     if (url.pathname === "/telegram") return handleTelegram(request, env, stats, { notes: notes(env), report: async (p) => (await summary(env, p)).text, link: (name) => makeLink(env, name) });
     if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) return handleAdmin(request, env, url);

@@ -1174,7 +1174,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
       </div>
     </section>
   </div>
-  <button type="button" class="game-card" onclick="openWin('win-game')"><img src="images/game-card.webp?v=2" alt=""><span class="game-card-row"><span><b data-i18n="game.title">Ghent night drive</b><small data-i18n="game.meta">Small arcade game</small></span><i data-i18n="game.play">Play</i></span></button>
+  <button type="button" class="game-card" onclick="openWin('win-game')"><img src="images/game-card.webp?v=3" alt=""><span class="game-card-row"><span><b data-i18n="game.title">Ghent night drive</b><small data-i18n="game.meta">Small arcade game</small></span><i data-i18n="game.play">Play</i></span></button>
   <button type="button" class="rec-card" onclick="openWin('win-recs')"><q lang="en">He quickly became my <span style="white-space:nowrap">go-to</span> person for anything visual.</q><small><span class="rec-who"><img src="images/people/davide.webp" width="24" height="24" alt="">Davide Cervetto</span><b data-i18n="rec.read">Read recommendations</b></small></button>
   <section class="np" id="np" aria-label="Now playing">
     <div class="np-bg" aria-hidden="true"></div>
@@ -1533,7 +1533,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 
         <button type="button" class="rec-card m-rec" onclick="openMobileDetail('recs')"><q lang="en">He quickly became my <span style="white-space:nowrap">go-to</span> person for anything visual.</q><small><span class="rec-who"><img src="images/people/davide.webp" width="24" height="24" alt="">Davide Cervetto</span><b data-i18n="rec.read">Read recommendations</b></small></button>
 
-        <button type="button" class="game-card m-game" onclick="openMobileGame()"><img src="images/game-card.webp?v=2" width="876" height="504" alt="" loading="lazy"><span class="game-card-row"><span><b data-i18n="game.title">Ghent night drive</b><small data-i18n="game.meta">Small arcade game</small></span><i data-i18n="game.play">Play</i></span></button>
+        <button type="button" class="game-card m-game" onclick="openMobileGame()"><img src="images/game-card.webp?v=3" width="876" height="504" alt="" loading="lazy"><span class="game-card-row"><span><b data-i18n="game.title">Ghent night drive</b><small data-i18n="game.meta">Small arcade game</small></span><i data-i18n="game.play">Play</i></span></button>
 
         <section class="m-what" aria-labelledby="ios-what-title">
           <h2 id="ios-what-title" data-i18n="mobile.home.whatIDesign">What I design</h2>
@@ -3544,7 +3544,7 @@ function startGame(host){
   stopGame();
   gameFrame=document.createElement('iframe');
   gameFrame.title=tr('game.title');
-  gameFrame.src='game/index.html?v=3&lang='+LANG;
+  gameFrame.src='game/index.html?v=4&lang='+LANG;
   gameFrame.onload=()=>gameFrame?.focus();
   host.prepend(gameFrame);
 }
