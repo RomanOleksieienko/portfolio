@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1226" media="(max-width:900px)">
 <title>Roman Oleksieienko — Product / UX-UI Designer</title>
 <meta name="description" content="Product &amp; UX/UI Designer in Ghent, Belgium — Design Lead at YouHodler. Case studies in fintech, crypto, and mobile product design.">
 <meta name="author" content="Roman Oleksieienko">
@@ -684,13 +685,6 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
   mix-blend-mode:soft-light
 }
-.ios-status{
-  height:calc(44px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 22px 0;
-  flex-shrink:0;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:70;
-  font-size:15px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px rgba(0,0,0,.45)
-}
-.ios-status-icons{display:flex;align-items:center;gap:6px}.ios-si{display:block}
-
 #ios-stack{position:relative;flex:1;overflow:hidden;z-index:1}
 .ios-screen{
   position:absolute;inset:0;display:flex;flex-direction:column;background:transparent;
@@ -723,11 +717,9 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 }
 .ios-liquid:active::before,.ios-liquid:focus-within::before{opacity:1}
 
-.ios-navbar{
-  height:56px;position:absolute;z-index:20;left:0;right:0;top:0;display:flex;align-items:center;padding:6px 12px;
-  background:linear-gradient(180deg,rgba(8,8,10,.84),rgba(8,8,10,.42) 62%,transparent);pointer-events:none
-}
-.ios-navbar::after{content:'';position:absolute;left:0;right:0;bottom:-12px;height:20px;pointer-events:none;background:linear-gradient(180deg,rgba(8,8,10,.24),transparent);filter:blur(4px)}
+.ios-navbar{height:56px;position:absolute;z-index:20;left:0;right:0;top:0;display:flex;align-items:center;padding:6px 12px;pointer-events:none;border-bottom:.5px solid transparent;transition:background .2s,border-color .2s}
+.ios-screen.is-scrolled .ios-navbar{background:rgba(12,12,15,.86);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-color:rgba(255,255,255,.1)}
+.ios-screen.has-head .ios-navbar-title{opacity:0;transition:opacity .2s}.ios-screen.has-head.is-scrolled .ios-navbar-title{opacity:1}
 .ios-back{
   width:44px;height:44px;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;
   color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;pointer-events:auto;
@@ -741,29 +733,6 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 
 .ios-large-title{font-size:var(--ios-fs-largetitle);line-height:var(--ios-lh-largetitle);font-weight:700;letter-spacing:-.55px;padding:8px 20px 16px;color:var(--ios-label)}
 .ios-kicker{font-size:12px;line-height:16px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:rgba(132,198,255,.76);padding:2px 20px 0}
-
-/* Personal landing: immediate context before the Settings-style lists. */
-.ios-landing{padding:8px 16px 0}
-.ios-photo-card{height:244px;border-radius:30px;position:relative;overflow:hidden;background:#211a18;border:.5px solid rgba(255,255,255,.16);box-shadow:0 18px 46px rgba(0,0,0,.3)}
-.ios-photo-card::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.02) 42%,rgba(8,8,10,.48) 100%),radial-gradient(circle at 20% 0,rgba(255,218,162,.18),transparent 38%)}
-.ios-photo-card>img{width:100%;height:100%;object-fit:cover;object-position:center 31%;display:block;filter:saturate(.96) contrast(1.02)}
-.ios-photo-availability{position:absolute;z-index:2;right:12px;top:12px;height:34px;padding:0 12px;border-radius:18px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#fff}
-.ios-photo-role{position:absolute;z-index:2;left:15px;bottom:14px;font-size:12px;line-height:16px;font-weight:650;letter-spacing:.04em;color:rgba(255,255,255,.88);text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.8)}
-.ios-intro-title{font-size:32px;line-height:38px;font-weight:750;letter-spacing:-.75px;color:#fff;margin:18px 2px 7px}
-.ios-intro-copy{max-width:350px;font-size:17px;line-height:24px;color:var(--ios-label2);letter-spacing:-.15px;margin:0 2px}
-.ios-email-cta{width:max-content;max-width:100%;height:44px;border-radius:23px;margin:16px 0 20px;padding:0 15px 0 13px;display:inline-flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font-size:15px;font-weight:600}
-.ios-email-cta svg{width:18px;height:18px;flex-shrink:0}
-.ios-email-cta:active{transform:scale(.975)}
-.ios-stats{margin:0 16px 22px;padding:14px 4px;border-radius:22px;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(31,31,34,.79);border:.5px solid rgba(255,255,255,.09)}
-.ios-stat{min-width:0;text-align:center;padding:1px 7px;position:relative}
-.ios-stat:not(:last-child)::after{content:'';position:absolute;right:0;top:2px;bottom:2px;width:.5px;background:rgba(255,255,255,.1)}
-.ios-stat-value{font-size:20px;line-height:24px;font-weight:720;letter-spacing:-.35px;color:#fff}
-.ios-stat-label{font-size:11px;line-height:15px;color:var(--ios-label2);margin-top:2px;white-space:nowrap}
-.ios-what{margin:0 16px 22px;padding:16px;border-radius:22px;background:linear-gradient(145deg,rgba(34,39,51,.86),rgba(31,31,34,.78));border:.5px solid rgba(255,255,255,.1)}
-.ios-what-title{font-size:20px;line-height:25px;font-weight:700;letter-spacing:-.3px;color:#fff}
-.ios-what-copy{font-size:15px;line-height:21px;color:var(--ios-label2);margin-top:5px}
-.ios-capabilities{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
-.ios-capability{font-size:12px;line-height:17px;font-weight:560;padding:6px 10px;border-radius:13px;color:rgba(255,255,255,.78);background:rgba(255,255,255,.075);border:.5px solid rgba(255,255,255,.095)}
 
 .ios-group{margin:0 16px 22px;border-radius:22px;overflow:hidden;background:rgba(31,31,34,.79);border:.5px solid rgba(255,255,255,.09);box-shadow:0 10px 28px rgba(0,0,0,.12)}
 .ios-profile-group{background:linear-gradient(135deg,rgba(38,53,80,.76),rgba(31,31,35,.82) 52%,rgba(52,33,57,.7));border-color:rgba(255,255,255,.13)}
@@ -804,35 +773,11 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .ios-switch-knob{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.32);transition:transform .24s cubic-bezier(.32,.72,0,1)}
 .ios-switch.on .ios-switch-knob{transform:translateX(20px)}
 
-/* Search stays inline with the project content, like iOS 26 Settings. */
-.ios-search{height:40px;margin:0 16px 20px;border-radius:12px;display:flex;align-items:center;gap:8px;padding:0 11px;pointer-events:auto;background:rgba(118,118,128,.24);border:.5px solid rgba(255,255,255,.055);transition:background .18s ease,border-color .18s ease;box-shadow:inset 0 .5px 0 rgba(255,255,255,.11)}
-.ios-search:focus-within{background:rgba(118,118,128,.31);border-color:rgba(255,255,255,.16)}
-.ios-search-symbol{width:16px;height:16px;object-fit:contain;flex-shrink:0;filter:brightness(0) invert(1);opacity:.58}
-.ios-search input{height:100%;background:none;border:none;outline:none;color:var(--ios-label);font-size:var(--ios-fs-body);font-family:inherit;flex:1;min-width:0;-webkit-appearance:none}
-.ios-search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
-.ios-search input::placeholder{color:var(--ios-label2)}
-.ios-search-clear{width:22px;height:22px;padding:0;border:0;background:none;color:rgba(255,255,255,.5);display:none;align-items:center;justify-content:center;cursor:pointer}
-.ios-search-clear svg{width:18px;height:18px;display:block}
-.ios-search.has-query .ios-search-clear{display:flex}
-
 .ios-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 16px 20px}
 .ios-hero-name{font-size:var(--ios-fs-title2);line-height:var(--ios-lh-title2);font-weight:700;color:var(--ios-label);letter-spacing:-.35px;margin-top:17px}
 .ios-hero-sub{font-size:var(--ios-fs-subhead);color:var(--ios-label2);margin-top:4px;display:flex;align-items:center;gap:6px}
 .ios-hero-note{max-width:290px;font-size:var(--ios-fs-footnote);line-height:19px;color:var(--ios-label2);margin-top:10px}
 
-.ios-detail-cover{height:236px;margin:8px 14px 16px;border-radius:30px;position:relative;overflow:hidden;background:#222;box-shadow:0 18px 46px rgba(0,0,0,.34);border:.5px solid rgba(255,255,255,.16)}
-.ios-detail-cover::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.02) 35%,rgba(5,5,8,.88) 100%),radial-gradient(circle at 20% 0,rgba(255,255,255,.25),transparent 36%)}
-.ios-detail-cover>img{width:100%;height:100%;object-fit:cover;display:block;opacity:.7;filter:saturate(1.15);transform:scale(1.04)}
-.ios-detail-cover>.ios-detail-brand{position:absolute;z-index:2;top:16px;left:16px;width:44px;height:44px;border-radius:13px;object-fit:cover;opacity:1;filter:none;transform:none;box-shadow:0 8px 22px rgba(0,0,0,.32),inset 0 0 0 .5px rgba(255,255,255,.45)}
-.ios-detail-cover-copy{position:absolute;z-index:2;left:18px;right:18px;bottom:17px;text-shadow:0 2px 14px rgba(0,0,0,.9)}
-.ios-detail-overline{font-size:11px;line-height:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.68);margin-bottom:3px}
-.ios-detail-name{font-size:28px;line-height:33px;font-weight:750;color:#fff;letter-spacing:-.65px}
-.ios-detail-sub{font-size:var(--ios-fs-subhead);line-height:var(--ios-lh-subhead);color:rgba(255,255,255,.75);margin-top:2px}
-.ios-detail-meta{display:flex;gap:7px;flex-wrap:wrap;margin:0 16px 14px}
-.ios-meta-pill{font-size:12px;line-height:17px;color:var(--ios-label2);padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.075);border:.5px solid rgba(255,255,255,.1)}
-.ios-detail-desc{font-size:var(--ios-fs-subhead);line-height:1.58;color:var(--ios-label2);font-weight:400;padding:16px;margin:0 16px 14px;border-radius:20px;background:rgba(31,31,34,.78);border:.5px solid rgba(255,255,255,.08)}
-.ios-detail-tags{padding:0 16px 20px!important;margin:0!important;gap:7px!important}
-.ios-detail-tags .t{font-size:12px;padding:6px 10px;border-radius:12px}
 .ios-screens{display:flex;flex-direction:column;gap:14px;padding:0 14px 30px}
 .ios-screens img{width:100%;border-radius:22px;border:.5px solid rgba(255,255,255,.11);display:block;background:rgba(255,255,255,.04);box-shadow:0 14px 34px rgba(0,0,0,.24)}
 
@@ -850,8 +795,43 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .ios-contact{padding:4px 16px 30px}.ios-contact .ml{min-height:62px;border-radius:20px;background:rgba(31,31,34,.78);border-color:rgba(255,255,255,.09);margin-bottom:9px}.ios-contact .ml-ic{width:38px;height:38px;border-radius:11px}.ios-contact .ml-lbl{font-size:15px}.ios-contact .ml-val{font-size:13px;color:var(--ios-label2)}
 
 .ios-footer{text-align:center;font-size:var(--ios-fs-caption1);line-height:var(--ios-lh-caption1);color:var(--ios-label3);padding:2px 20px 28px}
-.ios-home-indicator{position:absolute;z-index:80;left:50%;bottom:calc(6px + env(safe-area-inset-bottom) + var(--ios-keyboard-offset,0px));transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:rgba(255,255,255,.72);box-shadow:0 1px 5px rgba(0,0,0,.3);pointer-events:none;transition:opacity .15s ease}
-#mobile.keyboard-open .ios-home-indicator{opacity:0}
+/* ── PHONE: night in Ghent, then the work ── */
+.m-hero{position:relative;overflow:hidden;padding:26px 20px 176px;color:#fff;background:
+  radial-gradient(1.2px 1.2px at 12% 9%,#fff,transparent),radial-gradient(1px 1px at 31% 22%,#cfe0ff,transparent),radial-gradient(1.4px 1.4px at 47% 7%,#fff,transparent),radial-gradient(1px 1px at 58% 30%,#fff,transparent),radial-gradient(1.2px 1.2px at 71% 15%,#cfe0ff,transparent),radial-gradient(1px 1px at 88% 36%,#fff,transparent),radial-gradient(1px 1px at 94% 58%,#cfe0ff,transparent),radial-gradient(1px 1px at 6% 52%,#fff,transparent),
+  linear-gradient(180deg,#0b1226 0,#16244a 62%,#2b3a63 100%)}
+.m-hero-top{display:flex;align-items:flex-start;justify-content:space-between}.m-hero-top img{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:50% 30%;box-shadow:0 0 0 2px rgba(255,255,255,.22)}
+.m-free{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:16px;background:rgba(255,255,255,.1);font-size:13px;font-weight:600}
+.m-hero h1{margin:20px 0 6px;font-size:clamp(36px,11vw,44px);line-height:1.05;font-weight:700;letter-spacing:-.04em}
+.m-role{margin:0;font-size:15px;line-height:1.4;font-weight:600;color:rgba(255,255,255,.86)}.m-copy{margin:14px 0 0;max-width:34em;font-size:17px;line-height:1.5;color:rgba(255,255,255,.74)}
+.m-cta{display:flex;gap:10px;margin-top:22px}.m-cta>*{appearance:none;display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 20px;border:0;border-radius:24px;font-family:inherit;font-size:16px;line-height:1;font-weight:600;color:#fff;background:rgba(255,255,255,.14);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.m-cta>a{background:#fff;color:#10172c}.m-cta svg{width:19px;height:19px}.m-cta>*:active{transform:scale(.97)}
+.m-street{position:absolute;left:0;right:0;bottom:0;height:172px;pointer-events:none}.m-street i{position:absolute;left:0;right:0;bottom:22px;height:128px;background:url('wallpaper/street/walls.webp') 30% 100%/auto 100% repeat-x;filter:brightness(.5) saturate(.75)}
+.m-street i+i{background-image:url('wallpaper/street/lit.webp');filter:none}.m-street i+i+i{background-image:url('wallpaper/street/lit2.webp');animation:m-lights 17s steps(1) infinite}@keyframes m-lights{0%,100%{opacity:1}22%{opacity:0}37%{opacity:1}61%{opacity:0}70%{opacity:1}}
+.m-street::after{content:'';position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(180deg,#1c2744,#08080a)}
+.m-work,.m-what{padding:0 16px}.m-work{padding-top:26px}.m-work h2,.m-what h2{margin:0 4px 16px;font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.03em;color:#fff}
+#m-cards{display:grid;grid-template-columns:1fr 1fr;gap:28px 12px;margin-bottom:36px}
+.m-card{appearance:none;min-width:0;padding:0;border:0;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}.m-card.is-big{grid-column:1/-1}
+.m-card-media{display:block;position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#15151a;transition:transform .25s cubic-bezier(.2,.8,.2,1)}.is-big .m-card-media{aspect-ratio:5/4;border-radius:26px}.m-card:active .m-card-media{transform:scale(.98)}
+.m-card-media>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.m-card b,.m-card small{display:block;margin:0 4px}.m-card b{margin-top:12px;font-size:17px;line-height:1.25;font-weight:650;letter-spacing:-.02em}.m-card small{margin-top:3px;font-size:13.5px;line-height:1.4;color:var(--ios-label2)}.is-big b{font-size:21px}.is-big small{font-size:15px}
+.m-card:focus-visible,.m-cta>*:focus-visible,.m-next:focus-visible{outline:2.5px solid #7db4ff;outline-offset:3px}
+.m-work>.ios-group-label{margin:0 4px 10px}.m-work .ios-group{margin:0 0 36px}
+.game-card.m-game{width:calc(100% - 32px);height:212px;margin:0 16px 44px}.m-game b{font-size:19px}.m-game small{font-size:14px}.m-game i{font-size:15px;padding:14px 20px}
+.m-what{margin-bottom:44px}.m-what p{margin:0 4px;font-size:16px;line-height:1.55;color:var(--ios-label2)}.m-what dl{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 4px 0}.m-what dt{font-size:28px;line-height:1.1;font-weight:700;letter-spacing:-.03em}.m-what dd{margin:4px 0 0;font-size:13.5px;color:var(--ios-label2)}
+/* project on the phone */
+.m-head{padding:14px 20px 30px}.m-head>img{display:block;width:52px;height:52px;border-radius:14px;margin-bottom:18px;object-fit:cover}.m-head h1{margin:0;font-size:36px;line-height:1.06;font-weight:700;letter-spacing:-.04em}
+.m-head p{margin:0}.m-head .m-sub{margin-top:8px;font-size:17px;line-height:1.4;font-weight:550;color:rgba(255,255,255,.86)}.m-head .m-meta{margin-top:4px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.56)}.m-head .m-desc{margin-top:18px;font-size:16.5px;line-height:1.58;color:rgba(255,255,255,.76)}
+.m-next{appearance:none;display:block;width:calc(100% - 32px);margin:0 16px 12px;padding:0;border:0;border-radius:26px;overflow:hidden;position:relative;aspect-ratio:16/11;background:#15151a;color:#fff;font:inherit;text-align:left;cursor:pointer}.m-next img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.m-next::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,12,0) 34%,rgba(8,8,12,.88))}.m-next span{position:absolute;z-index:1;left:20px;right:20px;bottom:18px;font-size:14.5px;color:rgba(255,255,255,.8)}.m-next b{display:block;margin-top:2px;font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.03em;color:#fff}
+/* cases on the phone: one step between blocks, one kind of caption */
+.yh-case.yh-mobile-case{padding:0 16px 20px;gap:0}.yh-mobile-case .yh-story{max-width:none;padding:0 4px;margin:0 0 56px}.yh-mobile-case .yh-story-kicker,.yh-mobile-case .scr-label{display:none}.yh-mobile-case .yh-story h3,.yh-mobile-case .yh-story-intro h3{font-size:25px;line-height:1.18;letter-spacing:-.03em;font-weight:650;margin:0 0 12px;text-wrap:balance}.yh-mobile-case .yh-story p,.yh-mobile-case .yh-story-intro p,.yh-mobile-case .hl-text p{font-size:16px;line-height:1.6;color:rgba(255,255,255,.7)}
+.yh-mobile-case .yh-story:has(+.yh-capture),.yh-mobile-case .yh-story:has(+.scr-label){margin-bottom:24px}
+.yh-mobile-case .yh-capture{margin:0 0 56px;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}.yh-mobile-case .yh-capture>img,.yh-mobile-case .yh-capture>video{border-radius:18px}
+.yh-mobile-case .yh-capture figcaption,.yh-mobile-case .sf figcaption,.yh-mobile-case.hl figcaption,.yh-mobile-case .hl figcaption{display:block;padding:0 4px;margin-top:12px;background:none;text-align:left;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.6)}.yh-mobile-case .yh-capture figcaption strong,.yh-mobile-case .yh-capture figcaption span{font-size:inherit;letter-spacing:0;text-transform:none;color:inherit}.yh-mobile-case .yh-capture figcaption strong{color:rgba(255,255,255,.86);font-weight:600}.yh-mobile-case .yh-capture figcaption strong::after{content:'. '}
+.yh-mobile-case .screens-wide{display:grid;gap:12px;margin:0 0 56px}.yh-mobile-case .screens-wide img{width:100%;border-radius:18px}
+.yh-mobile-case .yh-source-bar{min-height:48px;margin:0 0 20px;padding:0 4px;border:0;background:none}.yh-mobile-case .yh-source-bar span{font-size:14px;color:rgba(255,255,255,.6)}.yh-mobile-case .yh-source-bar a{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:22px;background:rgba(255,255,255,.12);color:#fff;font-size:14.5px}
+.yh-mobile-case .yh-case-note,.yh-mobile-case .hl-note p{padding:0 4px;font-size:13px;line-height:1.55;color:rgba(255,255,255,.5)}.yh-mobile-case .yh-case-note{margin:0 0 40px}.yh-mobile-case .hl .hl-note,.yh-mobile-case.hl .hl-note{padding:0;margin-top:40px}
+#ios-detail-body .ios-bar-track{display:none}#ios-detail-body .ios-skillrow-top{margin:0;font-size:17px}#ios-detail-body .gb-form input:not(.gb-hp),#ios-detail-body .gb-form textarea{font-size:16px;min-height:48px;border-radius:14px}#ios-detail-body .gb-form button{min-height:48px;padding:0 22px;border-radius:24px;font-size:16px}
+@media (min-width:640px) and (max-width:900px){.m-hero,.m-work,.m-what,.m-head{padding-left:max(24px,calc(50vw - 340px));padding-right:max(24px,calc(50vw - 340px))}.ios-home-static,#ios-detail-body>*:not(.m-head){max-width:712px;margin-left:auto;margin-right:auto}.game-card.m-game{width:min(680px,calc(100% - 48px));margin-left:auto;margin-right:auto;height:280px}.is-big .m-card-media{aspect-ratio:16/9}.m-next{width:min(680px,calc(100% - 48px))}}
+@media(prefers-reduced-motion:reduce){.m-street i{animation:none!important}}#mobile.reduce-motion .m-street i{animation:none!important}
 
 @media (max-width:900px){
   #welcome{display:none !important}
@@ -1191,7 +1171,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 @container cv (max-width:560px){.cv-stats{grid-template-columns:1fr 1fr}.cv-sec{grid-template-columns:1fr}.cv-id{flex-basis:150px}.cv-photo{width:68px;height:68px}}
 @media (max-height:760px) and (min-width:901px){.desk-work{top:308px}.desk-cases{padding-bottom:18px}.desk-case-sub{margin-bottom:10px}}
 .sf .sf-stage{border-radius:24px;overflow:hidden}
-.yh-mobile-case .sf{margin:0 0 44px}.yh-mobile-case .hl-text+.sf{margin-top:-20px}
+.yh-mobile-case .sf{margin:0 0 56px}.yh-mobile-case .hl-text+.sf{margin-top:-20px}
 </style>
 <link rel="stylesheet" href="wallpaper/wallpaper.css?v=9">
 </head>
@@ -1619,67 +1599,33 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 
 <!-- ══ MOBILE — iOS Settings-style adaptation ══ -->
 <div id="mobile">
-  <div class="ios-status">
-    <span id="ios-time">9:41</span>
-    <span class="ios-status-icons">
-      <svg class="ios-si" width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1" fill="#fff"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#fff"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg>
-      <img class="ios-si" src="icons/ui/mbx-wifi.svg" style="width:17px;height:auto;filter:brightness(0) invert(1)" alt="" aria-hidden="true">
-      <svg class="ios-si" width="27" height="13" viewBox="0 0 27 13" fill="none" aria-hidden="true"><rect x=".6" y=".6" width="23" height="11.8" rx="3.5" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/><rect x="2.3" y="2.3" width="17" height="8.4" rx="2" fill="#fff"/><path d="M25 4.25v4.5c.9-.28 1.5-1.12 1.5-2.25S25.9 4.53 25 4.25Z" fill="#fff" opacity=".5"/></svg>
-    </span>
-  </div>
-
   <div id="ios-stack">
     <!-- HOME -->
     <div class="ios-screen home active" id="ios-home">
       <div class="ios-page-scroll">
-        <section class="ios-landing ios-home-static" aria-labelledby="ios-intro-title">
-          <div class="ios-photo-card">
-            <img src="images/roman-portrait.jpg" alt="Roman working at a café with his MacBook" fetchpriority="high">
-            <div class="ios-photo-availability ios-liquid"><span class="ios-dot"></span><span data-i18n="mobile.home.available">Available</span></div>
-            <div class="ios-photo-role" data-i18n="hero.eyebrow">Product / UI Designer · Belgium and remote</div>
-          </div>
-
-          <h1 class="ios-intro-title" id="ios-intro-title" data-i18n="mobile.home.title">Hi, I’m Roman</h1>
-          <p class="ios-intro-copy" data-i18n="hero.paragraph">I turn complex fintech, crypto, and mobile products into clear interfaces that feel fast, intentional, and human.</p>
-          <a class="ios-email-cta ios-liquid" href="mailto:contact@oleksieienko.com">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="m5.5 7.5 6.5 5 6.5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>contact@oleksieienko.com</span>
-          </a>
+        <section class="m-hero" aria-labelledby="ios-intro-title">
+          <div class="m-hero-top"><img src="images/roman-portrait.jpg" width="88" height="88" alt="Roman working at a café with his MacBook" fetchpriority="high"><span class="m-free"><span class="ios-dot"></span><span data-i18n="mobile.home.available">Available</span></span></div>
+          <h1 id="ios-intro-title" data-i18n="mobile.home.title">Hi, I’m Roman</h1>
+          <p class="m-role" data-i18n="hero.eyebrow">Product / UI Designer · Belgium and remote</p>
+          <p class="m-copy" data-i18n="hero.paragraph">I design fintech and crypto products that feel obvious the moment you open them.</p>
+          <div class="m-cta"><a href="mailto:contact@oleksieienko.com"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="m5.5 7.5 6.5 5 6.5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="common.contact">Contact</span></a><button type="button" onclick="openMobileDetail('resume')">Resume</button></div>
+          <div class="m-street" aria-hidden="true"><i></i><i></i><i></i></div>
         </section>
 
-        <div class="ios-stats ios-home-static" aria-label="Experience highlights">
-          <div class="ios-stat"><div class="ios-stat-value">5+</div><div class="ios-stat-label" data-i18n="mobile.home.statYears">Years</div></div>
-          <div class="ios-stat"><div class="ios-stat-value">12+</div><div class="ios-stat-label" data-i18n="mobile.home.statProducts">Products</div></div>
-          <div class="ios-stat"><div class="ios-stat-value">20M+</div><div class="ios-stat-label" data-i18n="mobile.home.statUsers">Users</div></div>
-        </div>
-
-        <section class="ios-what ios-home-static" aria-labelledby="ios-what-title">
-          <h2 class="ios-what-title" id="ios-what-title" data-i18n="mobile.home.whatIDesign">What I design</h2>
-          <p class="ios-what-copy" data-i18n="mobile.home.whatIDesignBody">From discovery and product flows to polished UI, prototypes, design systems, and engineering handoff.</p>
-          <div class="ios-capabilities">
-            <span class="ios-capability" data-i18n="mobile.home.chip.fintech">Fintech</span><span class="ios-capability" data-i18n="mobile.home.chip.crypto">Crypto &amp; Web3</span><span class="ios-capability" data-i18n="mobile.home.chip.mobile">Mobile apps</span><span class="ios-capability" data-i18n="mobile.home.chip.telegram">Telegram mini-apps</span><span class="ios-capability" data-i18n="mobile.home.chip.designSystems">Design systems</span>
-          </div>
-        </section>
-
-        <div class="ios-search" id="ios-search-shell">
-          <img class="ios-search-symbol" src="icons/ui/mbx-spotlight.svg" alt="" aria-hidden="true">
-          <input id="ios-search-input" type="search" data-i18n-attr="placeholder:mobile.home.searchPlaceholder;aria-label:mobile.home.searchPlaceholder" placeholder="Search projects" oninput="filterMobile(this.value)" autocomplete="off" aria-label="Search projects">
-          <button type="button" class="ios-search-clear" onclick="clearMobileSearch(event)" data-i18n-attr="aria-label:mobile.home.clearAria" aria-label="Clear search">
-            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="currentColor"/><path d="m7.4 7.4 5.2 5.2m0-5.2-5.2 5.2" stroke="#202024" stroke-width="1.8" stroke-linecap="round"/></svg>
-          </button>
-        </div>
-
-        <div id="ios-section-work">
-          <div class="ios-group-label" data-i18n="mobile.home.experience">Experience</div>
-          <div class="ios-group" id="ios-group-work"></div>
-        </div>
-
-        <div id="ios-section-projects">
-          <div class="ios-group-label" data-i18n="common.projects">Projects</div>
+        <section class="m-work" aria-labelledby="m-work-title">
+          <h2 id="m-work-title" data-i18n="common.selectedWork">Selected Work</h2>
+          <div id="m-cards"></div>
+          <h3 class="ios-group-label" data-i18n="mobile.home.more">More projects</h3>
           <div class="ios-group" id="ios-group-projects"></div>
-        </div>
+        </section>
 
-        <div class="ios-footer" id="ios-no-results" style="display:none"><span data-i18n="mobile.home.noResults">No projects match</span> "<span id="ios-no-results-q"></span>"</div>
+        <button type="button" class="game-card m-game" onclick="openMobileGame()"><img src="images/game-card.webp" width="876" height="504" alt="" loading="lazy"><span class="game-card-row"><span><b data-i18n="game.title">Ghent night drive</b><small data-i18n="game.meta">Small arcade game</small></span><i data-i18n="game.play">Play</i></span></button>
+
+        <section class="m-what" aria-labelledby="ios-what-title">
+          <h2 id="ios-what-title" data-i18n="mobile.home.whatIDesign">What I design</h2>
+          <p data-i18n="mobile.home.whatIDesignBody">From discovery and product flows to polished UI, prototypes, design systems, and engineering handoff.</p>
+          <dl><div><dt>5+</dt><dd data-i18n="mobile.home.statYears">Years</dd></div><div><dt>12+</dt><dd data-i18n="mobile.home.statProducts">Products</dd></div><div><dt>20M+</dt><dd data-i18n="mobile.home.statUsers">Users</dd></div></dl>
+        </section>
 
         <div class="ios-home-static">
           <div class="ios-group-label" data-i18n="common.about">About</div>
@@ -1703,10 +1649,6 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
             <button type="button" class="ios-row tappable" onclick="openMobileDetail('guestbook')">
               <img class="ios-row-icon-img" src="icons/apps/messages.svg" alt="">
               <span class="ios-row-label" data-i18n="guestbook.title">Guestbook</span><span class="ios-chev" aria-hidden="true"></span>
-            </button>
-            <button type="button" class="ios-row tappable" onclick="openMobileGame()">
-              <img class="ios-row-icon-img" src="icons/game.png" alt="">
-              <span class="ios-row-label" data-i18n="game.title">Ghent night drive</span><span class="ios-chev" aria-hidden="true"></span>
             </button>
           </div>
 
@@ -1739,8 +1681,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
       <div class="ios-page-scroll" id="ios-detail-body"></div>
     </div>
   </div>
-  <div class="ios-home-indicator"></div>
-</div>
+  </div>
 
 <div id="game-m" hidden></div>
 <script src="animations/vendor/lottie.min.js"></script>
@@ -1836,7 +1777,7 @@ const I18N={
     'mobile.home.searchPlaceholder':'Search projects','mobile.home.clearAria':'Clear search',
     'mobile.home.experience':'Experience','mobile.home.noResults':'No projects match','mobile.home.preferences':'Preferences',
     'mobile.home.reduceMotion':'Reduce Motion','mobile.home.footer':'Portfolio OS · Roman, 2026',
-    'mobile.prefs.language':'Language','mobile.detail.selectedWork':'Selected work',
+    'mobile.prefs.language':'Language','mobile.home.more':'More projects','mobile.next':'Next project',
     'lock.unlock':'Click to enter','lock.footer':'Portfolio OS · press any key','lock.aria':"Enter Roman's portfolio",
     'languages.nativeCap':'Native','languages.fluentCap':'B2','languages.learningCap':'A1 · Learning',
     'mobile.home.title':"Hi, I'm Roman",
@@ -1906,7 +1847,7 @@ const I18N={
     'mobile.home.searchPlaceholder':'Поиск проектов','mobile.home.clearAria':'Очистить поиск',
     'mobile.home.experience':'Опыт','mobile.home.noResults':'Ничего не найдено по запросу','mobile.home.preferences':'Настройки',
     'mobile.home.reduceMotion':'Меньше анимации','mobile.home.footer':'Portfolio OS · Роман, 2026',
-    'mobile.prefs.language':'Язык','mobile.detail.selectedWork':'Избранная работа',
+    'mobile.prefs.language':'Язык','mobile.home.more':'Ещё проекты','mobile.next':'Следующий проект',
     'lock.unlock':'Нажмите, чтобы войти','lock.footer':'Portfolio OS · нажмите любую клавишу','lock.aria':'Войти в портфолио Романа',
     'languages.nativeCap':'Родной','languages.fluentCap':'B2','languages.learningCap':'A1 · Учу',
     'mobile.home.title':'Привет, я Роман',
@@ -1976,7 +1917,7 @@ const I18N={
     'mobile.home.searchPlaceholder':'Zoek projecten','mobile.home.clearAria':'Zoeken wissen',
     'mobile.home.experience':'Ervaring','mobile.home.noResults':'Geen projecten gevonden voor','mobile.home.preferences':'Voorkeuren',
     'mobile.home.reduceMotion':'Beweging beperken','mobile.home.footer':'Portfolio OS · Roman, 2026',
-    'mobile.prefs.language':'Taal','mobile.detail.selectedWork':'Uitgelicht werk',
+    'mobile.prefs.language':'Taal','mobile.home.more':'Meer projecten','mobile.next':'Volgend project',
     'lock.unlock':'Klik om te starten','lock.footer':'Portfolio OS · druk op een toets','lock.aria':"Start Romans portfolio",
     'languages.nativeCap':'Moedertaal','languages.fluentCap':'B2','languages.learningCap':'A1 · Leren',
     'mobile.home.title':'Hoi, ik ben Roman',
@@ -2085,11 +2026,7 @@ function applyLangDynamic(){
   if(typeof renderDeskCases==='function'){renderDeskCases();playDeskVideos()}
   const activeRow=document.querySelector('.sb-row.active[data-project]');
   if(activeRow) showProj(activeRow.dataset.project, activeRow);
-  const gw=document.getElementById('ios-group-work'),gp=document.getElementById('ios-group-projects');
-  if(gw) gw.innerHTML=MOBILE_GROUPS.work.map(k=>mobRow(k,'experience')).join('');
-  if(gp) gp.innerHTML=MOBILE_GROUPS.projects.map(k=>mobRow(k)).join('');
-  const searchInput=document.getElementById('ios-search-input');
-  if(searchInput&&searchInput.value) filterMobile(searchInput.value);
+  renderMobileHome();
   if(currentDetail) openMobileDetail(currentDetail.type, currentDetail.key, true);
   const lv=document.getElementById('ios-lang-value');
   if(lv) lv.textContent={en:'English',ru:'Русский',nl:'Nederlands'}[LANG];
@@ -2918,7 +2855,6 @@ function tick(){
   document.getElementById('mb-dt').innerHTML=d.slice(0,3)+' '+day+' '+mon+'  '+h+':'+m;
   const lockTime=document.getElementById('lock-time');if(lockTime)lockTime.textContent=h+':'+m;
   const lockDate=document.getElementById('lock-date');if(lockDate)lockDate.textContent=d+', '+new Intl.DateTimeFormat('en',{month:'long',day:'numeric'}).format(now);
-  const iosT=document.getElementById('ios-time'); if(iosT) iosT.textContent=h+':'+m;
   const d2=new Date(now);d2.setDate(day+2);
   const d3=new Date(now);d3.setDate(day+3);
   document.getElementById('wc-l2').textContent=DAYS[d2.getDay()].slice(0,3)+', '+d2.getDate()+' '+MONS[d2.getMonth()];
@@ -3063,7 +2999,15 @@ document.querySelectorAll('.win').forEach((w,i)=>w.style.zIndex=10+i);
 document.querySelectorAll('.di[role="button"]').forEach(item=>item.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();item.click()}}));
 
 // ── MOBILE (iOS Settings-style) ────────────────────────
-const MOBILE_GROUPS={work:['youhodler','nexa'],projects:['homeletter','maisonvael','designscout','arctrade','motion3d','wagmio','coinflip','warriors','cherry']};
+// The phone home: three big cards, four small ones, the rest as a list. The same order is used for "next project".
+const M_CARDS=[
+  {key:'youhodler',video:'screens/films/scene-orbit.mp4',img:'screens/films/scene-orbit.webp'},
+  {key:'homeletter',video:'screens/homeletter/film-mobile.mp4',img:'screens/homeletter/poster-name.jpg'},
+  {key:'coinflip',img:'screens/coinflip/m-phones-tall.webp'},
+  {key:'maisonvael',img:'screens/maisonvael/home.jpg'},{key:'designscout',img:'screens/designscout/library.jpg'},
+  {key:'arctrade',img:'screens/arctrade/platform.png'},{key:'wagmio',img:'screens/wagmio_hero-orbit-poster.jpg'}];
+const M_MORE=['nexa','motion3d','warriors','cherry'],M_ORDER=[...M_CARDS.map(c=>c.key),...M_MORE];
+const mCover=key=>M_CARDS.find(c=>c.key===key)?.img||(key==='motion3d'&&'screens/coinflip/3d/coin-loop.webp')||P[key].mobileCover||P[key].screens?.[0]||P[key].logo||'';
 
 const SKILLS_DATA=[
   {group:'Design', items:[['Figma',100,'Expert'],['Prototyping',83,'Advanced'],['Design Systems',75,'Advanced'],['UX Research',67,'Solid'],['Motion Design',58,'Solid']]},
@@ -3548,69 +3492,24 @@ renderCvDesktop(cvLang);
 syncCvLangButtons(cvLang);
 
 const MOBILE_MARKS={youhodler:'YH',nexa:'N',wagmio:'W',coinflip:'C',warriors:'WC',cherry:'CH',arctrade:'AT',maisonvael:'MV',homeletter:'HL',designscout:'DS',motion3d:'3D'};
-const MOBILE_SHORT_PERIODS={youhodler:'2024–Now',nexa:'2021–24'};
-
-function mobRow(key,kind='project'){
-  const p=P[key];
-  const yr=(p.period.match(/\d{4}/g)||[]).slice(-1)[0]||'';
-  const copy=kind==='experience'
-    ?`<span class="ios-row-copy"><span class="ios-row-label">${p.name}</span><span class="ios-row-sub">${p.role}</span></span>`
-    :`<span class="ios-row-label">${p.name}</span>`;
-  const icon=p.logo
-    ?`<img class="ios-row-icon-img" src="${p.logo}" alt="${p.name} logo">`
-    :`<span class="ios-row-icon" style="background:${p.bg}">${MOBILE_MARKS[key]||p.name.slice(0,1)}</span>`;
-  return `<button type="button" class="ios-row tappable mob-proj-row" data-key="${key}" data-search="${p.name.toLowerCase()} ${p.sub.toLowerCase()} ${projSub(key).toLowerCase()} ${p.role.toLowerCase()}" onclick="openMobileDetail('project','${key}')">
-    ${icon}
-    ${copy}
-    <span class="ios-row-value">${kind==='experience'?(MOBILE_SHORT_PERIODS[key]||yr):yr}</span>
-    <span class="ios-chev" aria-hidden="true"></span>
-  </button>`;
+function mobRow(key){
+  const p=P[key],yr=(p.period.match(/\d{4}/g)||[]).slice(-1)[0]||'';
+  const icon=p.logo?`<img class="ios-row-icon-img" src="${p.logo}" alt="">`:`<span class="ios-row-icon" style="background:${p.bg}" aria-hidden="true">${MOBILE_MARKS[key]||p.name.slice(0,1)}</span>`;
+  return `<button type="button" class="ios-row tappable" onclick="openMobileDetail('project','${key}')">${icon}<span class="ios-row-label">${p.name}</span><span class="ios-row-value">${yr}</span><span class="ios-chev" aria-hidden="true"></span></button>`;
 }
-(function renderMobileHome(){
-  const w=document.getElementById('ios-group-work');
-  const pr=document.getElementById('ios-group-projects');
-  if(w) w.innerHTML=MOBILE_GROUPS.work.map(k=>mobRow(k,'experience')).join('');
-  if(pr) pr.innerHTML=MOBILE_GROUPS.projects.map(mobRow).join('');
-})();
-
-// live search — filters project rows, hides empty groups/sections
-function filterMobile(qRaw){
-  const mobile=document.getElementById('mobile');
-  mobile.scrollTop=0;
-  requestAnimationFrame(()=>{ mobile.scrollTop=0; });
-  const q=qRaw.trim().toLowerCase();
-  let anyVisible=false;
-  const searchShell=document.getElementById('ios-search-shell');
-  searchShell.classList.toggle('has-query',!!q);
-  document.querySelectorAll('.ios-home-static').forEach(el=>el.style.display=q?'none':'');
-  ['work','projects'].forEach(g=>{
-    const group=document.getElementById('ios-group-'+g);
-    const section=document.getElementById('ios-section-'+g);
-    let groupHas=false;
-    group.querySelectorAll('.mob-proj-row').forEach(row=>{
-      const match=!q || row.dataset.search.includes(q);
-      row.style.display=match?'':'none';
-      if(match) groupHas=true;
-    });
-    section.style.display=groupHas?'':'none';
-    if(groupHas) anyVisible=true;
-  });
-  const noRes=document.getElementById('ios-no-results');
-  if(q && !anyVisible){
-    noRes.style.display='block';
-    document.getElementById('ios-no-results-q').textContent=qRaw.trim();
-  } else {
-    noRes.style.display='none';
-  }
+let mCardIO=null;
+function renderMobileHome(){
+  const box=document.getElementById('m-cards'),still=()=>hlStill()||document.getElementById('mobile').classList.contains('detail-open');
+  box.innerHTML=M_CARDS.map((c,i)=>`<button type="button" class="m-card${i<3?' is-big':''}" onclick="openMobileDetail('project','${c.key}')"><span class="m-card-media">${c.video?`<video data-src="${c.video}" poster="${c.img}" muted loop playsinline preload="none" aria-hidden="true"></video>`:`<img src="${c.img}" alt="" loading="lazy" decoding="async">`}</span><b>${P[c.key].name}</b><small>${projSub(c.key)}</small></button>`).join('');
+  document.getElementById('ios-group-projects').innerHTML=M_MORE.map(mobRow).join('');
+  mCardIO?.disconnect();if(!('IntersectionObserver' in window))return;
+  mCardIO=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting})=>{v._seen=isIntersecting;isIntersecting&&!still()?hlPlay(v):v.pause()}),{threshold:.4});
+  box.querySelectorAll('video').forEach(v=>mCardIO.observe(v));
 }
+function syncMobileCards(){const stop=hlStill()||document.getElementById('mobile').classList.contains('detail-open');document.querySelectorAll('#m-cards video').forEach(v=>v._seen&&!stop?hlPlay(v):v.pause())}
+renderMobileHome();
 
-function clearMobileSearch(e){
-  e.preventDefault();e.stopPropagation();
-  const input=document.getElementById('ios-search-input');
-  input.value='';filterMobile('');input.focus();
-}
-
-// Keep the bottom search control above the software keyboard. The root reset
+// The root reset
 // prevents mobile browsers from panning the entire fixed app canvas.
 function syncMobileVisualViewport(){
   const mobile=document.getElementById('mobile');
@@ -3624,7 +3523,6 @@ if(window.visualViewport){
   visualViewport.addEventListener('resize',syncMobileVisualViewport,{passive:true});
   visualViewport.addEventListener('scroll',syncMobileVisualViewport,{passive:true});
 }
-document.getElementById('ios-search-input').addEventListener('focus',()=>requestAnimationFrame(syncMobileVisualViewport));
 syncMobileVisualViewport();
 
 // Reduce Motion — real accessibility toggle, wired to actually skip the
@@ -3634,6 +3532,7 @@ function setReduceMotion(on){
   document.getElementById('mobile').classList.toggle('reduce-motion',on);
   sw.classList.toggle('on',on);
   sw.setAttribute('aria-checked',String(on));
+  syncMobileCards();
 }
 function toggleReduceMotion(){
   document.getElementById('mobile').scrollTop=0;
@@ -3644,6 +3543,8 @@ setReduceMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 function openMobileDetail(type,key,isRefresh){
   currentDetail=(type==='project')?{type,key}:{type};
   if(!isRefresh) trackEvent(type==='project'?'project_open':'window_open',{key:type==='project'?key:type});
+  // The phone's own back button closes the screen instead of leaving the site.
+  if(!isRefresh&&!history.state?.m&&matchMedia('(max-width:900px)').matches)history.pushState({m:1},'');
   const mobile=document.getElementById('mobile');
   mobile.scrollTop=0;
   const title=document.getElementById('ios-detail-navtitle');
@@ -3651,24 +3552,18 @@ function openMobileDetail(type,key,isRefresh){
   releaseYouhodlerScrolls(detailBody);
   if(type==='project'){
     const p=P[key];
-    const tags=projTags(key).map(([tag,c])=>`<span class="t ${c}">${tag}</span>`).join('');
     const imgs=p.screens.map((s,i)=>`<img src="${s}" loading="lazy" alt="${p.name} design screen ${i+1}" onerror="this.style.display='none'">`).join('');
+    const next=M_ORDER[(M_ORDER.indexOf(key)+1)%M_ORDER.length];
     const projectContent=(p.caseRenderer&&CASE_RENDERERS[p.caseRenderer])?CASE_RENDERERS[p.caseRenderer](true):`<div class="ios-group-label" style="margin-bottom:9px">${tr('common.screens')}</div><div class="ios-screens">${imgs}</div>`;
     title.textContent=p.name;
     detailBody.innerHTML=`
-      <div class="ios-detail-cover" style="background:${p.bg}">
-        ${(p.mobileCover||p.screens?.[0]||p.logo)?`<img src="${p.mobileCover||p.screens[0]||p.logo}" alt="${p.name} cover" onerror="this.style.display='none'">`:''}
-        ${p.logo?`<img class="ios-detail-brand" src="${p.logo}" alt="${p.name} logo">`:''}
-        <div class="ios-detail-cover-copy">
-          <div class="ios-detail-overline">${MOBILE_MARKS[key]||tr('mobile.detail.selectedWork')} · ${tr('mobile.detail.selectedWork')}</div>
-          <div class="ios-detail-name">${p.name}</div>
-          <div class="ios-detail-sub">${projSub(key)}</div>
-        </div>
-      </div>
-      <div class="ios-detail-meta"><span class="ios-meta-pill">${p.role}</span><span class="ios-meta-pill">${p.period}</span></div>
-      <div class="ios-detail-desc">${p.desc}</div>
-      <div class="tags ios-detail-tags">${tags}</div>
-      ${projectContent}`;
+      <header class="m-head">
+        ${p.logo?`<img src="${p.logo}" width="52" height="52" alt="">`:''}
+        <h1>${p.name}</h1><p class="m-sub">${projSub(key)}</p><p class="m-meta">${p.role} · ${p.period}</p>
+        <p class="m-desc">${p.desc}</p>
+      </header>
+      ${projectContent}
+      <button type="button" class="m-next" onclick="openMobileDetail('project','${next}')"><img src="${mCover(next)}" alt="" loading="lazy" decoding="async"><span>${tr('mobile.next')}<b>${P[next].name}</b></span></button>`;
   } else if(type==='skills'){
     title.textContent=tr('common.skills');
     detailBody.innerHTML=skillsDataLang().map(g=>`
@@ -3711,22 +3606,29 @@ function openMobileDetail(type,key,isRefresh){
         ${LANG===code?'<span class="ios-lang-check" aria-hidden="true">✓</span>':''}
       </button>`).join('')}</div>`;
   }
-  detailBody.scrollTop=0;
+  if(!isRefresh)detailBody.scrollTop=0;
   document.activeElement?.blur();
-  document.getElementById('ios-detail').classList.add('active');
-  document.getElementById('ios-home').classList.add('behind');
-  mobile.classList.add('detail-open');
+  const screen=document.getElementById('ios-detail'),home=document.getElementById('ios-home'),edge=type==='project'?120:8;
+  screen.classList.toggle('has-head',type==='project');
+  detailBody.onscroll=()=>screen.classList.toggle('is-scrolled',detailBody.scrollTop>edge);detailBody.onscroll();
+  screen.inert=false;home.inert=true;screen.classList.add('active');home.classList.add('behind');
+  mobile.classList.add('detail-open');syncMobileCards();
   observeYouhodlerScrolls(detailBody);
   initYouhodlerLotties(detailBody);
 }
-function closeMobileDetail(){
+function closeMobileDetail(fromBack){
+  if(!currentDetail)return;
+  if(!fromBack&&history.state?.m){history.back();return}
   currentDetail=null;
   const mobile=document.getElementById('mobile');
   mobile.scrollTop=0;
-  document.getElementById('ios-detail').classList.remove('active');
-  document.getElementById('ios-home').classList.remove('behind');
-  mobile.classList.remove('detail-open');
+  const screen=document.getElementById('ios-detail'),home=document.getElementById('ios-home');
+  screen.classList.remove('active');screen.inert=true;home.inert=false;home.classList.remove('behind');
+  mobile.classList.remove('detail-open');releaseYouhodlerScrolls(screen);screen.querySelectorAll('video').forEach(v=>v.pause());syncMobileCards();
 }
+document.getElementById('ios-detail').inert=true;
+if(history.state?.m)history.replaceState(null,'');
+addEventListener('popstate',()=>{if(!document.getElementById('game-m').hidden)closeMobileGame(true);closeMobileDetail(true)});
 
 // A restrained interactive highlight gives the glass a tactile response.
 document.addEventListener('pointermove',e=>{
@@ -3736,18 +3638,6 @@ document.addEventListener('pointermove',e=>{
   glass.style.setProperty('--gy',`${((e.clientY-r.top)/r.height)*100}%`);
 },{passive:true});
 
-// Native-feeling edge swipe to return from a detail screen.
-let mobileSwipeStart=null;
-const mobileDetail=document.getElementById('ios-detail');
-mobileDetail.addEventListener('touchstart',e=>{
-  const t=e.touches[0];mobileSwipeStart=t.clientX<34?{x:t.clientX,y:t.clientY}:null;
-},{passive:true});
-mobileDetail.addEventListener('touchend',e=>{
-  if(!mobileSwipeStart)return;
-  const t=e.changedTouches[0];
-  if(t.clientX-mobileSwipeStart.x>72&&Math.abs(t.clientY-mobileSwipeStart.y)<60)closeMobileDetail();
-  mobileSwipeStart=null;
-},{passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileDetail()});
 
 // ── GAME (game/ is a separate page; source: chart-racer) ─
@@ -3763,18 +3653,19 @@ function startGame(host){
 function stopGame(){gameFrame?.remove();gameFrame=null}
 function openMobileGame(){
   const host=document.getElementById('game-m'),close=document.createElement('button');
-  close.type='button';close.textContent='×';close.setAttribute('aria-label',tr('game.close'));close.onclick=closeMobileGame;
+  close.type='button';close.textContent='×';close.setAttribute('aria-label',tr('game.close'));close.onclick=()=>closeMobileGame();
+  if(!history.state?.m)history.pushState({m:1},'');
   host.replaceChildren(close);host.hidden=false;
   startGame(host);
   trackEvent('window_open',{key:'win-game'});
 }
-function closeMobileGame(){stopGame();document.getElementById('game-m').hidden=true}
+function closeMobileGame(fromBack){stopGame();document.getElementById('game-m').hidden=true;if(!fromBack&&history.state?.m)history.back()}
 addEventListener('message',e=>{
   if(!gameFrame||e.origin!==location.origin||e.source!==gameFrame.contentWindow||e.data?.game!=='ghent')return;
   const {do:action,key,text}=e.data,mobile=!document.getElementById('game-m').hidden;
   if(action==='case'&&!Object.hasOwn(P,key))return;
   if(!['case','comment','close'].includes(action))return;
-  mobile?closeMobileGame():closeWin('win-game');
+  mobile?closeMobileGame(action!=='close'):closeWin('win-game');
   if(action==='case')mobile?openMobileDetail('project',key):openProjectDesktop(key);
   if(action==='comment'){
     mobile?openMobileDetail('guestbook'):openWin('win-guestbook');
