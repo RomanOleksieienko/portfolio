@@ -34,7 +34,7 @@
 {"@context":"https://schema.org","@type":"Person","name":"Roman Oleksieienko","alternateName":"Roman","url":"https://oleksieienko.com/","image":"https://oleksieienko.com/images/roman-portrait.jpg","jobTitle":"Product / UX-UI Designer","email":"mailto:contact@oleksieienko.com","worksFor":{"@type":"Organization","name":"YouHodler"},"address":{"@type":"PostalAddress","addressLocality":"Ghent","addressCountry":"BE"},"sameAs":["https://www.linkedin.com/in/roman-oleksieienko-b03606228/","https://t.me/olexmar"]}
 </script>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&amp;family=Caveat:wght@500..700&amp;display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--theme-x:85vw;--theme-y:15vh}
@@ -451,22 +451,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display'
 #game-m[hidden]{display:none}
 #game-m button{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));width:44px;height:44px;border:0;border-radius:50%;background:rgba(12,13,26,.66);color:#fff;font:500 22px/1 -apple-system,BlinkMacSystemFont,'Inter',sans-serif;cursor:pointer}
 /* ── GUESTBOOK ────────────────────────────────────────── */
-.gb-form{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-bottom:.5px solid rgba(255,255,255,.1)}
-.gb-form input,.gb-form textarea{appearance:none;border:.5px solid rgba(255,255,255,.16);border-radius:9px;background:rgba(0,0,0,.22);color:rgba(255,255,255,.92);font:400 13px/1.4 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',sans-serif;padding:8px 10px;resize:none}
-.gb-form input::placeholder,.gb-form textarea::placeholder{color:rgba(255,255,255,.34)}
-.gb-form textarea{min-height:56px}
-.gb-form button{appearance:none;align-self:flex-end;border:0;border-radius:9px;padding:7px 14px;background:#0a84ff;color:#fff;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',sans-serif;cursor:pointer}
-.gb-form button:disabled{opacity:.5;cursor:default}
-.gb-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
-.gb-list{padding:6px 16px 16px}
-.gb-entry{padding:10px 0;border-bottom:.5px solid rgba(255,255,255,.1)}
-.gb-entry:last-child{border-bottom:0}
-.gb-entry-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:3px}
-.gb-entry-name{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.9)}
-.gb-entry-time{font-size:10.5px;color:rgba(255,255,255,.34)}
-.gb-entry-msg{font-size:13px;line-height:1.5;color:rgba(255,255,255,.62);white-space:pre-wrap;word-break:break-word}
-.gb-empty{padding:20px 16px;font-size:12.5px;color:rgba(255,255,255,.4);text-align:center}
-.gb-status{padding:0 16px 10px;font-size:11.5px;color:rgba(255,255,255,.4)}
+
 
 /* ── DOCK ───────────────────────────────────────── */
 #dock{
@@ -831,7 +816,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .yh-mobile-case .screens-wide{display:grid;gap:12px;margin:0 0 56px}.yh-mobile-case .screens-wide img{width:100%;border-radius:18px}
 .yh-mobile-case .yh-source-bar{min-height:48px;margin:0 0 20px;padding:0 4px;border:0;background:none}.yh-mobile-case .yh-source-bar span{font-size:14px;color:rgba(255,255,255,.6)}.yh-mobile-case .yh-source-bar a{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:22px;background:rgba(255,255,255,.12);color:#fff;font-size:14.5px}
 .yh-mobile-case .yh-case-note,.yh-mobile-case .hl-note p{padding:0 4px;font-size:13px;line-height:1.55;color:rgba(255,255,255,.5)}.yh-mobile-case .yh-case-note{margin:0 0 40px}.yh-mobile-case .hl .hl-note,.yh-mobile-case.hl .hl-note{padding:0;margin-top:40px}
-#ios-detail-body .ios-bar-track{display:none}#ios-detail-body .ios-skillrow-top{margin:0;font-size:17px}#ios-detail-body .gb-form input:not(.gb-hp),#ios-detail-body .gb-form textarea{font-size:16px;min-height:48px;border-radius:14px}#ios-detail-body .gb-form button{min-height:48px;padding:0 22px;border-radius:24px;font-size:16px}
+#ios-detail-body .ios-bar-track{display:none}#ios-detail-body .ios-skillrow-top{margin:0;font-size:17px}
 @media (min-width:640px) and (max-width:900px){.m-hero,.m-work,.m-what,.m-head{padding-left:max(24px,calc(50vw - 340px));padding-right:max(24px,calc(50vw - 340px))}.ios-home-static,#ios-detail-body>*:not(.m-head){max-width:712px;margin-left:auto;margin-right:auto}.game-card.m-game{width:min(680px,calc(100% - 48px));margin-left:auto;margin-right:auto;height:280px}.is-big .m-card-media{aspect-ratio:16/9}.m-next{width:min(680px,calc(100% - 48px))}}
 @media(prefers-reduced-motion:reduce){.m-street i{animation:none!important}}#mobile.reduce-motion .m-street i{animation:none!important}
 
@@ -859,16 +844,16 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 #desktop.wall-canvas .desk-case-win{background:#fff;border-color:rgba(20,32,48,.1);backdrop-filter:none;-webkit-backdrop-filter:none}#desktop.wall-canvas[data-theme="dark"] .desk-case-win{background:#2a2a2d;border-color:rgba(255,255,255,.12)}
 .desk-case-bar{display:flex;align-items:center;gap:4px;height:20px;padding:0 8px}
 .desk-case-bar i{width:7px;height:7px;border-radius:50%;background:rgba(22,33,50,.18)}
-.desk-case:hover .desk-case-bar i:nth-child(1),.desk-case.is-ghost .desk-case-bar i:nth-child(1){background:#ff5f57}
-.desk-case:hover .desk-case-bar i:nth-child(2),.desk-case.is-ghost .desk-case-bar i:nth-child(2){background:#febc2e}
-.desk-case:hover .desk-case-bar i:nth-child(3),.desk-case.is-ghost .desk-case-bar i:nth-child(3){background:#28c840}
+.desk-case:hover .desk-case-bar i:nth-child(1){background:#ff5f57}
+.desk-case:hover .desk-case-bar i:nth-child(2){background:#febc2e}
+.desk-case:hover .desk-case-bar i:nth-child(3){background:#28c840}
 .desk-case-bar span{margin-left:auto;font-size:8.5px;font-weight:650;letter-spacing:.02em;color:var(--desk-muted)}
 .desk-case-media{position:relative;aspect-ratio:16/10;margin:0 5px 5px;border-radius:8px;overflow:hidden;background:#0d1320}
 .desk-case-media img,.desk-case-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .desk-case-media.is-phone img{object-fit:contain;object-position:center;padding:6px 0;background:radial-gradient(circle at 50% 40%,#3a1a08,#0d0703)}
 .desk-case-name{margin:0;padding:7px 14px 0;font-size:16px;font-weight:650;letter-spacing:-.02em}
 .desk-case-sub{margin:3px 14px 14px;font-size:12.5px;line-height:1.35;color:var(--desk-muted);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-.desk-case:hover,.desk-case:focus-visible,.desk-case.is-ghost{transform:translateY(-6px)}
+.desk-case:hover,.desk-case:focus-visible{transform:translateY(-6px)}
 .desk-case:hover .desk-case-media img,.desk-case:hover .desk-case-media video{transform:scale(1.04)}
 .desk-case:focus-visible .desk-case-win{outline:2px solid #0a84ff;outline-offset:2px}
 #desktop[data-theme="dark"] .desk-case-win{background:rgba(40,46,58,.62);border-color:rgba(255,255,255,.16)}
@@ -883,13 +868,6 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .languages-widget .language-meter,.languages-widget .language-footer{display:none}.languages-widget{padding:14px 16px 10px}.languages-widget .widget-kicker{font-size:13px;letter-spacing:-.01em;text-transform:none;font-weight:600;color:var(--surface-ink);margin:0 0 4px}
 .languages-widget .language-name{font-size:12.5px;font-weight:550}.languages-widget .language-level{font-size:11.5px;color:var(--surface-ink);opacity:.72}.languages-widget .language-row{padding:5px 0;border:0}
 
-/* Roman's guide cursor */
-.guide-cursor{position:fixed;left:0;top:0;z-index:99997;pointer-events:none;color:#0a84ff;opacity:0;transition:opacity .3s}
-.guide-cursor.on{opacity:1}
-.guide-cursor svg{display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
-.guide-cursor .live-cursor-tag{background:#0a84ff}
-.guide-cursor .guide-say{display:block;margin:4px 0 0 14px;padding:5px 9px;border-radius:9px;background:#fff;color:#162132;font:600 11px/1.3 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.16);white-space:nowrap;opacity:0;transform:translateY(-3px);transition:opacity .25s,transform .25s}
-.guide-cursor .guide-say.on{opacity:1;transform:none}
 
 @media (max-width:1180px) and (min-width:901px){.desk-cases{grid-auto-columns:calc((100% - 16px)/2)}}
 @media (max-height:760px) and (min-width:901px){.desk-work{top:292px}.desk-case-media{aspect-ratio:16/9!important}}
@@ -1146,7 +1124,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 }
 @container hl (max-width:620px){.hl-open{grid-template-columns:1fr;gap:28px;margin-bottom:52px}.hl-open .hl-intro{padding:0}}
 
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.lang-strip em{font-style:normal}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* ── GAME on the desktop ── */
 .game-card{appearance:none;position:relative;display:block;width:100%;height:168px;padding:0;border:0;border-radius:24px;overflow:hidden;cursor:pointer;color:#fff;text-align:left;font-family:inherit;background:#2a1a12;box-shadow:0 16px 44px rgba(0,0,0,.16)}
 .game-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.game-card:hover>img,.game-card:focus-visible>img{transform:scale(1.05)}
@@ -1155,9 +1133,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .game-card b{display:block;font-size:15px;font-weight:650;letter-spacing:-.02em}.game-card small{display:block;margin-top:2px;font-size:11.5px;opacity:.86}
 .game-card i{font:600 12.5px/1 inherit;font-family:inherit;font-style:normal;padding:10px 15px;border-radius:99px;background:#fff;color:#1c0f08}
 .game-card:focus-visible{outline:2.5px solid #0a84ff;outline-offset:2px}
-.lang-strip{list-style:none;margin:0;display:grid;grid-template-columns:repeat(5,1fr);border-radius:20px;padding:11px 8px 10px}.lang-strip li{text-align:center;font-size:11px;font-weight:550;line-height:1.2}.lang-strip span{display:block;font-size:17px;margin-bottom:4px}
 @media (max-height:760px) and (min-width:901px){.game-card{height:128px}.game-card>img{object-position:50% 100%}}
-@media (max-height:690px) and (min-width:901px){.lang-strip{display:none}}
 
 /* ── RESUME as a sheet of paper ── */
 #win-cv>.wb{background:#8a8f98}:root:has(#desktop[data-theme="light"]) #win-cv>.wb{background:#dfe2e7}
@@ -1183,7 +1159,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .rec-card:hover{transform:translateY(-2px)}.rec-card:focus-visible,.rec-all:focus-visible{outline:2.5px solid #0a84ff;outline-offset:2px}
 .rec-card q{display:block;font-size:14.5px;line-height:1.35;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
 .rec-card small{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:11.5px;line-height:1.3;color:#5b6272}.rec-card small b{font-weight:600;color:#0a63c9;white-space:nowrap}
-@media (max-height:850px) and (min-width:901px){.desktop-widgets .lang-strip{display:none}.rec-card{padding:11px 14px 10px}.rec-card q{font-size:12.5px}.rec-card small{margin-top:4px;font-size:11px}}
+@media (max-height:850px) and (min-width:901px){.rec-card{padding:11px 14px 10px}.rec-card q{font-size:12.5px}.rec-card small{margin-top:4px;font-size:11px}}
 .rec-doc{container:rec/inline-size;min-height:100%;background:#fff;color:#14171f}.rec-in{padding:clamp(24px,6cqi,52px)}
 .rec-in h2{margin:0 0 clamp(22px,4cqi,34px);font-size:clamp(24px,4.4cqi,34px);line-height:1.1;letter-spacing:-.03em;font-weight:700}
 .rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5cqi,40px) clamp(24px,5cqi,44px)}.rec-one{margin:0}.rec-one:first-child{grid-column:1/-1;padding-bottom:clamp(26px,5cqi,40px);border-bottom:1px solid #e4e6eb}
@@ -1195,7 +1171,8 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .cv-rec{margin:0 0 14px}.cv-rec:last-child{margin:0}.cv-rec p{margin:0}.cv-rec figcaption{margin-top:3px;font-size:13px;color:#5b6272}
 @media (prefers-reduced-motion:reduce){.rec-card{transition:none}.rec-card:hover{transform:none}}
 </style>
-<link rel="stylesheet" href="wallpaper/wallpaper.css?v=10">
+<link rel="stylesheet" href="wallpaper/wallpaper.css?v=12">
+<link rel="stylesheet" href="guestbook/guestbook.css?v=2">
 </head>
 <body>
 <div id="welcome" data-theme="light" data-i18n-attr="aria-label:lock.aria" aria-label="Enter Roman's portfolio">
@@ -1250,11 +1227,14 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
     <div class="profile-actions">
       <button class="profile-action primary" type="button" onclick="openWin('win-finder')"><span data-i18n="hero.viewWork">View selected work</span></button>
       <a class="profile-action" href="mailto:contact@oleksieienko.com"><svg class="pa-mail" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.25" y="4" width="15.5" height="12" rx="2.75"/><path d="m3 6 5.9 4.7a1.75 1.75 0 0 0 2.2 0L17 6"/></svg>contact@oleksieienko.com</a>
+      <button class="profile-action leave-note" type="button" onclick="openWin('win-guestbook')" data-i18n="guestbook.invite">Leave me a note</button>
     </div>
   </div>
 </section>
 
 <!-- PERSONAL WIDGETS -->
+<button type="button" class="note-stack" onclick="openWin('win-guestbook')"><span class="note-back" aria-hidden="true"></span><span class="note-front"><b data-i18n="guestbook.invite">Leave me a note</b><svg viewBox="0 0 62 54" aria-hidden="true"><path pathLength="1" d="M17 9c-1 5-1 8 0 13"/><path pathLength="1" d="M42 7c-1 5-1 9 1 13"/><path pathLength="1" d="M5 31c8 19 39 21 50-4"/></svg><span data-i18n="guestbook.inviteSub">Draw or write</span></span></button>
+
 <aside class="desktop-widgets" aria-label="Profile highlights">
   <div class="appearance-widget">
     <div class="appearance-copy">
@@ -1306,13 +1286,6 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
       <a class="np-open" href="https://music.apple.com/us/album/astroworld/1421658111" target="_blank" rel="noopener" data-i18n="widgets.music.open">Apple Music ↗</a>
     </div>
   </section>
-  <ul class="lang-strip desk-glass" aria-label="Languages">
-    <li><span aria-hidden="true">🇬🇧</span><b class="sr-only" data-i18n="widgets.languages.english">English</b>B2</li>
-    <li><span aria-hidden="true">🇳🇱</span><b class="sr-only" data-i18n="widgets.languages.dutch">Dutch</b>A1</li>
-    <li><span aria-hidden="true">🇳🇴</span><b class="sr-only" data-i18n="widgets.languages.norwegian">Norwegian</b>B1</li>
-    <li><span aria-hidden="true">🇺🇦</span><b class="sr-only" data-i18n="widgets.languages.ukrainian">Ukrainian</b><em data-i18n="widgets.languages.native">native</em></li>
-    <li><span aria-hidden="true">🇷🇺</span><b class="sr-only" data-i18n="widgets.languages.russian">Russian</b><em data-i18n="widgets.languages.native">native</em></li>
-  </ul>
 </aside>
 
 <!-- Kept for the lightweight clock/date runtime used by both layouts. -->
@@ -1404,7 +1377,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 <div class="tl2" style="color:#888">  <span class="tk">Webflow</span>          <span class="tv">████████░░░░</span>  <span data-i18n="terminal.level.solid">solid</span></div>
 <br>
 <div class="tl2"><span class="ts" data-i18n="terminal.groupTools">## Tools</span></div>
-<div class="tl2" style="color:#888">  <span class="tk">Notion</span> · <span class="tk">Linear</span> · <span class="tk">Jira</span> · <span class="tk">After Effects</span></div>
+<div class="tl2" style="color:#888">  <span class="tk">Notion</span> · <span class="tk">Linear</span> · <span class="tk">Jira</span> · <span class="tk">After Effects</span> · <span class="tk">Procreate</span> · <span class="tk">Blender</span> · <span class="tk">Cinema 4D</span> · <span class="tk">FL Studio</span> · <span class="tk">Gemini</span></div>
 <br>
 <div class="tl2"><span class="tp2">roman@macbook</span> <span style="color:#555">~</span> <span style="color:#ccc">%</span> <span class="tc"></span></div>
     </div>
@@ -1582,11 +1555,15 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
   <div class="di" role="img" aria-label="Figma" title="Figma"><img class="tech-app" src="icons/tools/figma-dock.png" alt=""><div class="di-tip" data-i18n="dock.figmaTip">Figma · product design</div></div>
   <div class="di" role="img" aria-label="Webflow" title="Webflow"><img class="tech-app" src="icons/tools/webflow.png" alt=""><div class="di-tip" data-i18n="dock.webflowTip">Webflow · visual development</div></div>
   <div class="di" role="img" aria-label="Framer" title="Framer"><img class="tech-app" src="icons/tools/framer.png" alt=""><div class="di-tip" data-i18n="dock.framerTip">Framer · websites & prototypes</div></div>
-  <div class="di" role="img" aria-label="Claude" title="Claude"><img class="tech-app" src="icons/tools/claude-dock.png" alt=""><div class="di-tip" data-i18n="dock.claudeTip">Claude · AI collaborator</div></div>
-  <div class="di" role="img" aria-label="Codex" title="Codex"><img class="tech-app" src="icons/tools/codex-dock.png" alt=""><div class="di-tip" data-i18n="dock.codexTip">Codex · product engineering</div></div>
   <div class="di" role="img" aria-label="Adobe Photoshop" title="Adobe Photoshop"><img class="tech-app" src="icons/tools/photoshop.svg" alt=""><div class="di-tip" data-i18n="dock.psTip">Photoshop · image craft</div></div>
   <div class="di" role="img" aria-label="Adobe Illustrator" title="Adobe Illustrator"><img class="tech-app" src="icons/tools/illustrator.svg" alt=""><div class="di-tip" data-i18n="dock.aiTip">Illustrator · vector craft</div></div>
-  <div class="di" role="button" tabindex="0" aria-label="Ghent night drive" title="Ghent night drive" onclick="toggleWin('win-game')"><img class="tech-app" src="icons/game.png" alt=""><div class="di-tip" data-i18n="dock.gameTip">Ghent night drive · play</div></div>
+  <div class="di" role="img" aria-label="Procreate" title="Procreate"><img class="tech-app" src="icons/tools/procreate.svg" alt=""><div class="di-tip" data-i18n="dock.procreateTip">Procreate · sketches</div></div>
+  <div class="di" role="img" aria-label="Blender" title="Blender"><img class="tech-app" src="icons/tools/blender.png" alt=""><div class="di-tip" data-i18n="dock.blenderTip">Blender · 3D scenes</div></div>
+  <div class="di" role="img" aria-label="Cinema 4D" title="Cinema 4D"><img class="tech-app" src="icons/tools/cinema4d.svg" alt=""><div class="di-tip" data-i18n="dock.c4dTip">Cinema 4D · 3D and motion</div></div>
+  <div class="di" role="img" aria-label="FL Studio" title="FL Studio"><img class="tech-app" src="icons/tools/flstudio.svg" alt=""><div class="di-tip" data-i18n="dock.flTip">FL Studio · music</div></div>
+  <div class="di" role="img" aria-label="Claude" title="Claude"><img class="tech-app" src="icons/tools/claude-dock.png" alt=""><div class="di-tip" data-i18n="dock.claudeTip">Claude · AI collaborator</div></div>
+  <div class="di" role="img" aria-label="Codex" title="Codex"><img class="tech-app" src="icons/tools/codex-dock.png" alt=""><div class="di-tip" data-i18n="dock.codexTip">Codex · product engineering</div></div>
+  <div class="di" role="img" aria-label="Gemini" title="Gemini"><img class="tech-app" src="icons/tools/gemini.svg" alt=""><div class="di-tip" data-i18n="dock.geminiTip">Gemini · AI collaborator</div></div>
 </div>
 
 <!-- ══ GAME WINDOW ══ -->
@@ -1608,22 +1585,13 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
   </div>
   <div class="wb scroll" style="height:100%"><div class="rec-doc" id="rec-doc"></div></div>
 </div>
-<div class="win" id="win-guestbook" style="left:130px;top:60px;width:480px;height:560px;display:none">
+<div class="win" id="win-guestbook" style="left:max(20px,calc(50vw - 500px));top:56px;width:min(1000px,calc(100vw - 40px));height:min(700px,calc(100vh - 150px));display:none">
   <div class="wh">
     <div class="tl tl-r" onclick="closeWin('win-guestbook')"></div>
     <div class="tl tl-y"></div><div class="tl tl-g"></div>
     <div class="wh-title" data-i18n="guestbook.title">Guestbook</div>
   </div>
-  <div class="wb scroll" style="height:100%">
-    <form class="gb-form" id="gb-form" onsubmit="return submitGuestbook(event)">
-      <input type="text" id="gb-name" maxlength="40" data-i18n-attr="placeholder:guestbook.namePlaceholder" placeholder="Your name" autocomplete="off" required>
-      <textarea id="gb-message" maxlength="300" data-i18n-attr="placeholder:guestbook.messagePlaceholder" placeholder="Leave a note…" required></textarea>
-      <input type="text" id="gb-hp" class="gb-hp" tabindex="-1" autocomplete="off">
-      <button type="submit" id="gb-submit" data-i18n="guestbook.send">Send</button>
-    </form>
-    <div class="gb-status" id="gb-status"></div>
-    <div class="gb-list" id="gb-list"><div class="gb-empty" data-i18n="guestbook.loading">Loading…</div></div>
-  </div>
+  <div id="gb-host" style="flex:1;min-height:0;height:calc(100% - 40px)"></div>
 </div>
 
 <div id="live-cursors" aria-hidden="true"></div>
@@ -1651,6 +1619,8 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
           <h3 class="ios-group-label" data-i18n="mobile.home.more">More projects</h3>
           <div class="ios-group" id="ios-group-projects"></div>
         </section>
+
+        <button type="button" class="m-note" onclick="openMobileDetail('guestbook')"><span class="note-back" aria-hidden="true"></span><span class="note-front"><b data-i18n="guestbook.invite">Leave me a note</b><svg viewBox="0 0 62 54" aria-hidden="true"><path pathLength="1" d="M17 9c-1 5-1 8 0 13"/><path pathLength="1" d="M42 7c-1 5-1 9 1 13"/><path pathLength="1" d="M5 31c8 19 39 21 50-4"/></svg><span data-i18n="guestbook.inviteSub">Draw or write</span></span></button>
 
         <button type="button" class="rec-card m-rec" onclick="openMobileDetail('recs')"><q lang="en">He quickly became my <span style="white-space:nowrap">go-to</span> person for anything visual.</q><small><span>Davide Cervetto</span><b data-i18n="rec.read">Read recommendations</b></small></button>
 
@@ -1724,6 +1694,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 
 <div id="game-m" hidden></div>
 <script src="animations/vendor/lottie.min.js"></script>
+<script src="guestbook/guestbook.js?v=1"></script>
 <script>
 // ── LOCK SCREEN → PERSONAL DESKTOP ────────────────────────
 (function(){
@@ -1737,7 +1708,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
     wel.classList.add('gone');
     wel.setAttribute('aria-hidden','true');
     try{sessionStorage.setItem('unlocked','1')}catch(e){}
-    setTimeout(()=>{if(typeof playDeskVideos==='function')playDeskVideos();if(typeof runGuideCursor==='function')setTimeout(runGuideCursor,900)},350);
+    setTimeout(()=>{if(typeof playDeskVideos==='function')playDeskVideos()},350);
   }
   window.unlockDesktop=toDesktop;
   window.lockDesktop=function(){
@@ -1757,7 +1728,7 @@ let LANG='en';
 const I18N={
   en:{
     'common.work':'Work','common.about':'About','common.contact':'Contact','common.skills':'Skills',
-    'common.aboutMe':'About Me','common.projects':'Projects','common.screens':'Screens','common.selectedWork':'Selected Work','widgets.music.onRepeat':'On repeat','widgets.music.playing':'Now playing','widgets.music.play':'Play preview','widgets.music.pause':'Pause','widgets.music.open':'Apple Music ↗','weather.high':'H','weather.low':'L','weather.condition.mostlyCloudy':'Mostly cloudy','common.allWork':'All work','guide.open':'Click any project to open it','guide.hi':'Have a look around 👋',
+    'common.aboutMe':'About Me','common.projects':'Projects','common.screens':'Screens','common.selectedWork':'Selected Work','widgets.music.onRepeat':'On repeat','widgets.music.playing':'Now playing','widgets.music.play':'Play preview','widgets.music.pause':'Pause','widgets.music.open':'Apple Music ↗','weather.high':'H','weather.low':'L','weather.condition.mostlyCloudy':'Mostly cloudy','common.allWork':'All work',
     'menubar.lockAria':"Lock portfolio",'menubar.search':"Search Roman's portfolio",
     'menubar.wifiTitle':'Wi-Fi','menubar.spotlightTitle':'Spotlight Search','menubar.controlCenterTitle':'Control Center',
     'menubar.langTitle':'Language',
@@ -1820,15 +1791,15 @@ const I18N={
     'lock.unlock':'Click to enter','lock.footer':'Portfolio OS · press any key','lock.aria':"Enter Roman's portfolio",
     'languages.nativeCap':'Native','languages.fluentCap':'B2','languages.learningCap':'A1 · Learning',
     'mobile.home.title':"Hi, I'm Roman",
-    'game.title':'Ghent night drive','game.play':'Play','game.meta':'Small arcade game','dock.gameTip':'Ghent night drive · play','game.close':'Close',
+    'game.title':'Ghent night drive','game.play':'Play','game.meta':'Small arcade game','dock.procreateTip':'Procreate · sketches','dock.blenderTip':'Blender · 3D scenes','dock.c4dTip':'Cinema 4D · 3D and motion','dock.flTip':'FL Studio · music','dock.geminiTip':'Gemini · AI collaborator','game.close':'Close',
     'rec.title':'Recommendations','rec.read':'Read recommendations','rec.meta':'What teammates say','rec.all':'All six on LinkedIn',
-    'guestbook.title':'Guestbook','guestbook.namePlaceholder':'Your name','guestbook.messagePlaceholder':'Leave a note…',
-    'guestbook.send':'Send','guestbook.sending':'Sending…','guestbook.loading':'Loading…','guestbook.empty':'Be the first to leave a note.',
+    'guestbook.title':'Guestbook','guestbook.invite':'Leave me a note','guestbook.inviteSub':'Draw or write','guestbook.draw':'Draw here','guestbook.messagePlaceholder':'or write a few words','guestbook.namePlaceholder':'Your name','guestbook.send':'Pin it','guestbook.sent':'Thank you! Your note will appear here once I have seen it.','guestbook.blank':'The note is empty. Draw or write something first.','guestbook.slow':'One note a minute. Try again in a moment.','guestbook.noLinks':'Links are not allowed here.','guestbook.undo':'Undo','guestbook.thick':'Thick line','guestbook.pen':'Pen colour','guestbook.paper':'Paper colour','guestbook.empty':'No notes yet. Yours can be the first.',
+    'guestbook.sending':'Sending…','guestbook.loading':'Loading…',
     'guestbook.error':"Couldn't load the guestbook.",'guestbook.sendError':"Couldn't send — try again.",'guestbook.spotlightMeta':'Leave a public note'
   },
   ru:{
     'common.work':'Работа','common.about':'Обо мне','common.contact':'Контакты','common.skills':'Навыки',
-    'common.aboutMe':'Обо мне','common.projects':'Проекты','common.screens':'Скриншоты','common.selectedWork':'Избранные проекты','widgets.music.onRepeat':'На повторе','widgets.music.playing':'Сейчас играет','widgets.music.play':'Включить превью','widgets.music.pause':'Пауза','widgets.music.open':'Apple Music ↗','weather.high':'Макс.','weather.low':'мин.','weather.condition.mostlyCloudy':'В основном облачно','common.allWork':'Все работы','guide.open':'Кликни на проект, чтобы открыть','guide.hi':'Осматривайся 👋',
+    'common.aboutMe':'Обо мне','common.projects':'Проекты','common.screens':'Скриншоты','common.selectedWork':'Избранные проекты','widgets.music.onRepeat':'На повторе','widgets.music.playing':'Сейчас играет','widgets.music.play':'Включить превью','widgets.music.pause':'Пауза','widgets.music.open':'Apple Music ↗','weather.high':'Макс.','weather.low':'мин.','weather.condition.mostlyCloudy':'В основном облачно','common.allWork':'Все работы',
     'menubar.lockAria':'Заблокировать портфолио','menubar.search':'Поиск по портфолио Романа',
     'menubar.wifiTitle':'Wi-Fi','menubar.spotlightTitle':'Поиск Spotlight','menubar.controlCenterTitle':'Пункт управления',
     'menubar.langTitle':'Язык',
@@ -1891,15 +1862,15 @@ const I18N={
     'lock.unlock':'Нажмите, чтобы войти','lock.footer':'Portfolio OS · нажмите любую клавишу','lock.aria':'Войти в портфолио Романа',
     'languages.nativeCap':'Родной','languages.fluentCap':'B2','languages.learningCap':'A1 · Учу',
     'mobile.home.title':'Привет, я Роман',
-    'game.title':'Ночной Гент','game.play':'Играть','game.meta':'Маленькая аркада','dock.gameTip':'Ночной Гент · поиграть','game.close':'Закрыть',
+    'game.title':'Ночной Гент','game.play':'Играть','game.meta':'Маленькая аркада','dock.procreateTip':'Procreate · скетчи','dock.blenderTip':'Blender · 3D-сцены','dock.c4dTip':'Cinema 4D · 3D и анимация','dock.flTip':'FL Studio · музыка','dock.geminiTip':'Gemini · AI-помощник','game.close':'Закрыть',
     'rec.title':'Рекомендации','rec.read':'Читать рекомендации','rec.meta':'Что говорят коллеги','rec.all':'Все шесть в LinkedIn',
-    'guestbook.title':'Гостевая книга','guestbook.namePlaceholder':'Твоё имя','guestbook.messagePlaceholder':'Оставь заметку…',
-    'guestbook.send':'Отправить','guestbook.sending':'Отправка…','guestbook.loading':'Загрузка…','guestbook.empty':'Будь первым, кто оставит заметку.',
+    'guestbook.title':'Гостевая книга','guestbook.invite':'Оставь мне заметку','guestbook.inviteSub':'Нарисуй или напиши','guestbook.draw':'Рисуй тут','guestbook.messagePlaceholder':'или напиши пару слов','guestbook.namePlaceholder':'Твоё имя','guestbook.send':'Приколоть','guestbook.sent':'Спасибо! Заметка появится здесь, когда я её посмотрю.','guestbook.blank':'Заметка пустая. Сначала нарисуй или напиши что-нибудь.','guestbook.slow':'Одна заметка в минуту. Попробуй чуть позже.','guestbook.noLinks':'Ссылки здесь нельзя.','guestbook.undo':'Отменить','guestbook.thick':'Толстая линия','guestbook.pen':'Цвет ручки','guestbook.paper':'Цвет бумаги','guestbook.empty':'Заметок пока нет. Твоя может быть первой.',
+    'guestbook.sending':'Отправка…','guestbook.loading':'Загрузка…',
     'guestbook.error':'Не удалось загрузить гостевую книгу.','guestbook.sendError':'Не получилось отправить — попробуй ещё раз.','guestbook.spotlightMeta':'Оставить публичную заметку'
   },
   nl:{
     'common.work':'Werk','common.about':'Over mij','common.contact':'Contact','common.skills':'Vaardigheden',
-    'common.aboutMe':'Over mij','common.projects':'Projecten','common.screens':'Schermen','common.selectedWork':'Uitgelicht werk','widgets.music.onRepeat':'Op repeat','widgets.music.playing':'Speelt nu','widgets.music.play':'Preview afspelen','widgets.music.pause':'Pauze','widgets.music.open':'Apple Music ↗','weather.high':'H','weather.low':'L','weather.condition.mostlyCloudy':'Overwegend bewolkt','common.allWork':'Alle werk','guide.open':'Klik op een project om het te openen','guide.hi':'Kijk gerust rond 👋',
+    'common.aboutMe':'Over mij','common.projects':'Projecten','common.screens':'Schermen','common.selectedWork':'Uitgelicht werk','widgets.music.onRepeat':'Op repeat','widgets.music.playing':'Speelt nu','widgets.music.play':'Preview afspelen','widgets.music.pause':'Pauze','widgets.music.open':'Apple Music ↗','weather.high':'H','weather.low':'L','weather.condition.mostlyCloudy':'Overwegend bewolkt','common.allWork':'Alle werk',
     'menubar.lockAria':'Portfolio vergrendelen','menubar.search':"Zoek in Romans portfolio",
     'menubar.wifiTitle':'Wifi','menubar.spotlightTitle':'Spotlight-zoekfunctie','menubar.controlCenterTitle':'Bedieningspaneel',
     'menubar.langTitle':'Taal',
@@ -1962,10 +1933,10 @@ const I18N={
     'lock.unlock':'Klik om te starten','lock.footer':'Portfolio OS · druk op een toets','lock.aria':"Start Romans portfolio",
     'languages.nativeCap':'Moedertaal','languages.fluentCap':'B2','languages.learningCap':'A1 · Leren',
     'mobile.home.title':'Hoi, ik ben Roman',
-    'game.title':'Nachtrit door Gent','game.play':'Spelen','game.meta':'Klein arcadespel','dock.gameTip':'Nachtrit door Gent · spelen','game.close':'Sluiten',
+    'game.title':'Nachtrit door Gent','game.play':'Spelen','game.meta':'Klein arcadespel','dock.procreateTip':'Procreate · schetsen','dock.blenderTip':'Blender · 3D-scènes','dock.c4dTip':'Cinema 4D · 3D en motion','dock.flTip':'FL Studio · muziek','dock.geminiTip':'Gemini · AI-samenwerking','game.close':'Sluiten',
     'rec.title':'Aanbevelingen','rec.read':'Lees aanbevelingen','rec.meta':'Wat collega’s zeggen','rec.all':'Alle zes op LinkedIn',
-    'guestbook.title':'Gastenboek','guestbook.namePlaceholder':'Je naam','guestbook.messagePlaceholder':'Laat een berichtje achter…',
-    'guestbook.send':'Versturen','guestbook.sending':'Versturen…','guestbook.loading':'Laden…','guestbook.empty':'Wees de eerste die een berichtje achterlaat.',
+    'guestbook.title':'Gastenboek','guestbook.invite':'Laat een briefje achter','guestbook.inviteSub':'Teken of schrijf iets','guestbook.draw':'Teken hier','guestbook.messagePlaceholder':'of schrijf een paar woorden','guestbook.namePlaceholder':'Je naam','guestbook.send':'Prik het op','guestbook.sent':'Dank je! Je briefje verschijnt hier zodra ik het gezien heb.','guestbook.blank':'Het briefje is leeg. Teken of schrijf eerst iets.','guestbook.slow':'Eén briefje per minuut. Probeer het zo opnieuw.','guestbook.noLinks':'Links zijn hier niet toegestaan.','guestbook.undo':'Terug','guestbook.thick':'Dikke lijn','guestbook.pen':'Kleur van de pen','guestbook.paper':'Kleur van het papier','guestbook.empty':'Nog geen briefjes. Dat van jou kan het eerste zijn.',
+    'guestbook.sending':'Versturen…','guestbook.loading':'Laden…',
     'guestbook.error':'Kon het gastenboek niet laden.','guestbook.sendError':'Versturen mislukt — probeer opnieuw.','guestbook.spotlightMeta':'Laat een openbaar berichtje achter'
   }
 };
@@ -2772,7 +2743,7 @@ showProj('youhodler', document.querySelector('.sb-row.active'));
 
 function openProjectDesktop(key){
   const row=document.querySelector(`.sb-row[data-project="${key}"]`);
-  window.__caseOpen=true;window.__stopGuide?.();
+  window.__caseOpen=true;
   if(row)showProj(key,row);
   openWin('win-finder');
   trackEvent('project_open',{key});
@@ -2807,40 +2778,11 @@ function renderDeskCases(){
   box.onscroll=edge;edge();
   if(REDUCED.matches)return;
   const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!document.getElementById('welcome')?.matches(':not(.gone)'))v.play().catch(()=>{});else v.pause()}),{threshold:.2});
-  box.querySelectorAll('video').forEach(v=>{io.observe(v);});
-  window.__deskVideosIO=io;
+  // the card films run slower than in the cases: the first screen should stay calm
+  box.querySelectorAll('video').forEach(v=>{v.defaultPlaybackRate=v.playbackRate=.7;io.observe(v)});
 }
 renderDeskCases();
 function playDeskVideos(){if(REDUCED.matches)return;document.querySelectorAll('.desk-case video').forEach(v=>v.play().catch(()=>{}))}
-
-// Roman's cursor: once per visit, shows that the cards are clickable — then gets out of the way.
-function runGuideCursor(){
-  if(REDUCED.matches||window.matchMedia('(max-width:900px)').matches)return;
-  try{if(sessionStorage.getItem('guideSeen'))return;sessionStorage.setItem('guideSeen','1')}catch(e){}
-  const cards=[...document.querySelectorAll('.desk-case')];if(cards.length<2)return;
-  const el=document.createElement('div');el.className='guide-cursor';el.setAttribute('aria-hidden','true');
-  el.innerHTML='<svg width="18" height="24" viewBox="0 0 18 24" fill="none"><path d="M1 1l6.5 20 3-8 8-3L1 1z" fill="currentColor" stroke="white" stroke-width="1.2" stroke-linejoin="round"/></svg><span class="live-cursor-tag">Roman</span><span class="guide-say"></span>';
-  document.body.appendChild(el);
-  const say=el.querySelector('.guide-say');
-  let alive=true;const stop=()=>{if(!alive)return;alive=false;el.classList.remove('on');cards.forEach(c=>c.classList.remove('is-ghost'));setTimeout(()=>el.remove(),400)};
-  if(window.__caseOpen)return el.remove();window.__stopGuide=stop;window.addEventListener('pointerdown',stop,{once:true});
-  const at=(c,dx=.62,dy=.55)=>{const r=c.getBoundingClientRect();return [r.left+r.width*dx,r.top+r.height*dy]};
-  const move=(x,y,ms)=>el.animate([{transform:getComputedStyle(el).transform==='none'?`translate(${x}px,${y}px)`:getComputedStyle(el).transform},{transform:`translate(${x}px,${y}px)`}],{duration:ms,easing:'cubic-bezier(.45,.05,.25,1)',fill:'forwards'}).finished;
-  const wait=ms=>new Promise(r=>setTimeout(r,ms));
-  (async()=>{
-    el.style.transform=`translate(${innerWidth+30}px,${innerHeight*.62}px)`;el.classList.add('on');
-    const [x1,y1]=at(cards[0]);await move(x1,y1,1100);if(!alive)return;
-    cards[0].classList.add('is-ghost');say.textContent=tr('guide.open');say.classList.add('on');
-    const ring=cards[0].querySelector('.desk-case-click');ring.classList.remove('go');void ring.offsetWidth;ring.classList.add('go');UISound.tap?.();
-    await wait(1500);if(!alive)return;
-    cards[0].classList.remove('is-ghost');say.classList.remove('on');
-    const [x2,y2]=at(cards[1]);await move(x2,y2,700);if(!alive)return;cards[1].classList.add('is-ghost');
-    await wait(500);cards[1].classList.remove('is-ghost');
-    const [x3,y3]=at(cards[2]);await move(x3,y3,600);if(!alive)return;cards[2].classList.add('is-ghost');
-    await wait(500);cards[2].classList.remove('is-ghost');
-    say.textContent=tr('guide.hi');say.classList.add('on');await wait(1600);stop();
-  })();
-}
 
 // ── REMINDERS TOGGLE ──────────────────────────────────
 function toggle(item){
@@ -3014,7 +2956,6 @@ function closeWin(id){
   setTimeout(()=>{el.style.display='none';el.style.transform='';el.style.opacity='';el.style.transition=''},140);
 }
 function openWin(id){
-  window.__stopGuide?.();
   const el=document.getElementById(id);
   if(el.style.display==='none'||getComputedStyle(el).display==='none'){
     UISound.open();
@@ -3655,7 +3596,7 @@ function openMobileDetail(type,key,isRefresh){
           <div class="ios-bar-track"><div class="ios-bar-fill" style="width:${pct}%"></div></div>
         </div>`).join('')}</div>`).join('')
       +`<div class="ios-group-label" style="margin-top:20px">${tr('terminal.groupTools')}</div>
-        <div class="ios-group"><div class="ios-row"><span style="font-size:14px;color:rgba(255,255,255,.6)">Notion · Linear · Jira · After Effects</span></div></div>`;
+        <div class="ios-group"><div class="ios-row"><span style="font-size:14px;color:rgba(255,255,255,.6)">Notion · Linear · Jira · After Effects · Procreate · Blender · Cinema 4D · FL Studio · Gemini</span></div></div>`;
   } else if(type==='about'){
     title.textContent=tr('common.aboutMe');
     detailBody.innerHTML=aboutHeroHtml()+aboutHtml();
@@ -3670,17 +3611,7 @@ function openMobileDetail(type,key,isRefresh){
     detailBody.innerHTML=`<div class="rec-doc" style="min-height:0;border-radius:20px;overflow:hidden">${recsHTML()}</div>`;
   } else if(type==='guestbook'){
     title.textContent=tr('guestbook.title');
-    detailBody.innerHTML=`
-      <form class="gb-form" id="gb-form-m" onsubmit="return submitGuestbook(event,true)">
-        <input type="text" id="gb-name-m" maxlength="40" data-i18n-attr="placeholder:guestbook.namePlaceholder" placeholder="Your name" autocomplete="off" required>
-        <textarea id="gb-message-m" maxlength="300" data-i18n-attr="placeholder:guestbook.messagePlaceholder" placeholder="Leave a note…" required></textarea>
-        <input type="text" id="gb-hp-m" class="gb-hp" tabindex="-1" autocomplete="off">
-        <button type="submit" id="gb-submit-m" data-i18n="guestbook.send">Send</button>
-      </form>
-      <div class="gb-status" id="gb-status-m"></div>
-      <div class="gb-list" id="gb-list-m"><div class="gb-empty" data-i18n="guestbook.loading">Loading…</div></div>`;
-    applyLangStatic();
-    loadGuestbook(true);
+    detailBody.innerHTML='';mountGuestbook(detailBody,'-m');
   } else if(type==='language'){
     title.textContent=tr('mobile.prefs.language');
     const names={en:'English',ru:'Русский',nl:'Nederlands'};
@@ -3761,41 +3692,6 @@ addEventListener('message',e=>{
 
 // ── GUESTBOOK (Cloudflare Worker + KV) ──────────────────
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function timeAgo(ts){
-  const s=Math.max(1,Math.floor((Date.now()-ts)/1000));
-  if(s<60)return 'just now';
-  if(s<3600)return Math.floor(s/60)+'m ago';
-  if(s<86400)return Math.floor(s/3600)+'h ago';
-  return Math.floor(s/86400)+'d ago';
-}
-function loadGuestbook(mobile=false){
-  const list=document.getElementById(mobile?'gb-list-m':'gb-list');
-  if(!list)return;
-  fetch(LIVE_API+'/guestbook').then(r=>r.json()).then(entries=>{
-    list.innerHTML=(!entries||!entries.length)
-      ?`<div class="gb-empty" data-i18n="guestbook.empty">Be the first to leave a note.</div>`
-      :entries.map(e=>`<div class="gb-entry"><div class="gb-entry-head"><span class="gb-entry-name">${escapeHtml(e.name)}</span><span class="gb-entry-time">${timeAgo(e.ts)}</span></div><div class="gb-entry-msg">${escapeHtml(e.message)}</div></div>`).join('');
-    applyLangStatic();
-  }).catch(()=>{
-    list.innerHTML=`<div class="gb-empty" data-i18n="guestbook.error">Couldn't load the guestbook.</div>`;
-    applyLangStatic();
-  });
-}
-function submitGuestbook(e,mobile=false){
-  e.preventDefault();
-  const suf=mobile?'-m':'';
-  const nameEl=document.getElementById('gb-name'+suf),msgEl=document.getElementById('gb-message'+suf),hpEl=document.getElementById('gb-hp'+suf);
-  const btn=document.getElementById('gb-submit'+suf),status=document.getElementById('gb-status'+suf);
-  const name=nameEl.value.trim(),message=msgEl.value.trim();
-  if(!name||!message)return false;
-  btn.disabled=true;
-  fetch(LIVE_API+'/guestbook',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,message,hp:hpEl.value})})
-    .then(r=>{if(!r.ok)throw new Error('failed');UISound.pop();nameEl.value='';msgEl.value='';status.textContent='';loadGuestbook(mobile)})
-    .catch(()=>{status.textContent=tr('guestbook.sendError')})
-    .finally(()=>{btn.disabled=false});
-  return false;
-}
-
 // ── ANALYTICS (fire-and-forget, never blocks the UI) ────
 const LIVE_API='https://roman-portfolio-live.romanoleksieienko.workers.dev';
 // ?notrack=1 once on your own devices → you're never counted again; ?notrack=0 undoes it.
@@ -3865,7 +3761,7 @@ function connectLiveCursors(){
   },{passive:true});
 }
 
-loadGuestbook();
+if(matchMedia('(max-width:900px)').matches)loadGuestbook();else mountGuestbook(document.getElementById('gb-host'),'');
 connectLiveCursors();
 restoreLang();
 trackEvent('view',{});
@@ -3873,7 +3769,7 @@ trackEvent('view',{});
 (()=>{let from=document.hidden?0:Date.now(),sum=0;const stop=()=>{if(!from)return;sum+=Date.now()-from;from=0;trackEvent('time',{key:String(Math.round(sum/1000))})};
 document.addEventListener('visibilitychange',()=>document.hidden?stop():from=Date.now());addEventListener('pagehide',stop)})();
 </script>
-<script src="wallpaper/designer.js?v=1"></script>
+<script src="wallpaper/designer.js?v=3"></script>
 <script src="wallpaper/wallpaper.js?v=10"></script>
 </body>
 </html>

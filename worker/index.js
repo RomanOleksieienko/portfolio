@@ -260,25 +260,40 @@ async function handleTrack(request, env, origin) {
 }
 
 // ── Guestbook: simple append-only list in KV ──
+// A drawing is only numbers: {p: paper 0-4, s: [[pen 0-4, size 0-1, x, y, …], …]} on a 400 × 300 sheet.
+function drawing(d) {
+  const int = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
+  if (!d || typeof d !== "object" || !int(d.p, 4) || !Array.isArray(d.s) || d.s.length > 121) return null;
+  let total = 0;
+  for (const s of d.s) {
+    if (!Array.isArray(s) || s.length < 4 || s.length > 802 || s.length % 2 || !int(s[0], 4) || !int(s[1], 1)) return null;
+    for (let i = 2; i < s.length; i++) if (!int(s[i], i % 2 ? 300 : 400)) return null;
+    total += s.length;
+  }
+  return total <= 4800 ? { p: d.p, s: d.s } : null;
+}
 const entriesOf = async (env) => JSON.parse((await env.GUESTBOOK.get("entries")) || "[]");
 
 async function handleGuestbook(request, env, origin) {
   const headers = corsHeaders(origin);
-  if (request.method === "GET") return json((await entriesOf(env)).slice(-200).reverse(), 200, headers);
+  if (request.method === "GET") return json((await entriesOf(env)).filter((e) => e.ok !== false).slice(-60).reverse().map(({ ok, ...e }) => e), 200, headers);
   if (request.method !== "POST") return json({ error: "method not allowed" }, 405, headers);
   if (!ALLOWED_ORIGINS.has(origin)) return json({ error: "forbidden" }, 403, headers);
-  const body = await readJson(request, 4000);
+  const body = await readJson(request, 40000);
   if (!body) return json({ error: "bad json" }, 400, headers);
   // a hidden field a real visitor never fills in: pretend success, drop silently
   if (body.hp) return json({ ok: true }, 200, headers);
   const name = clean(body.name, 40);
   const message = clean(body.message, 300);
-  if (!name || !message) return json({ error: "name and message required" }, 400, headers);
+  const d = body.d === undefined ? null : drawing(body.d);
+  if (body.d !== undefined && !d) return json({ error: "bad drawing" }, 400, headers);
+  if (!message && !d?.s.length) return json({ error: "empty note" }, 400, headers);
   if (/https?:|www\.|<a\s|\[url/i.test(name + " " + message)) return json({ error: "links are not allowed" }, 400, headers);
   const ip = ipOf(request);
   if (!(await stats(env, "limit", { kind: "gb", ip, max: 1, ms: 60e3 })) || !(await stats(env, "limit", { kind: "gbday", ip, max: 10, ms: DAY }))) return json({ error: "slow down" }, 429, headers);
   const entries = await entriesOf(env);
-  entries.push({ name, message, ts: Date.now() });
+  // ok:false keeps the note off the site until Roman approves it in the admin
+  entries.push({ name, message, ts: Date.now(), ...(d ? { d } : {}), ok: false });
   while (entries.length > 500) entries.shift();
   await env.GUESTBOOK.put("entries", JSON.stringify(entries));
   return json({ ok: true }, 200, headers);
@@ -329,6 +344,15 @@ async function handleAdmin(request, env, url) {
       await stats(env, "unlink", { code: String(form.get("code") || "") });
       return back();
     }
+    if (url.pathname === "/admin/note-show" || url.pathname === "/admin/note-hide") {
+      const entries = await entriesOf(env);
+      const note = entries.find((e) => e.ts === Number(form.get("ts")));
+      if (note) {
+        note.ok = url.pathname.endsWith("show");
+        await env.GUESTBOOK.put("entries", JSON.stringify(entries));
+      }
+      return back();
+    }
     if (url.pathname === "/admin/note-delete") {
       const ts = Number(form.get("ts"));
       const entries = await entriesOf(env);
@@ -360,9 +384,18 @@ const when = (ts) => new Date(ts).toLocaleString("ru-RU", { timeZone: "Europe/Br
 const long = (s) => (s < 1 ? "меньше секунды" : s < 60 ? `${Math.round(s)} с` : `${Math.floor(s / 60)} мин ${Math.round(s % 60)} с`);
 const CASES = { youhodler: "YouHodler", homeletter: "Homeletter", coinflip: "CoinFlip", maisonvael: "Maison Vael", designscout: "Design Scout", arctrade: "ARC.TRADE", wagmio: "Wagmio", nexa: "Nexa Agency", motion3d: "3D & Motion", warriors: "Warriors Cats", cherry: "Cherry" };
 const WINDOWS = { resume: "Резюме", "win-cv": "Резюме", about: "Обо мне", "win-about": "Обо мне", contact: "Контакты", "win-contact": "Контакты", skills: "Навыки", "win-skills": "Навыки", guestbook: "Гостевая", "win-guestbook": "Гостевая", "win-game": "Игра", "win-finder": "Все работы", language: "Язык" };
-const did = (e) => e.event === "project_open" ? CASES[e.key] || e.key : e.event === "window_open" ? WINDOWS[e.key] || e.key : e.event === "cv_download" ? "Скачал(а) резюме" : e.event === "wallpaper" ? "Сменил(а) обои" : e.event === "lang_switch" ? `Язык ${e.key.toUpperCase()}` : `${e.event} ${e.key}`;
+const did = (e) => e.event === "project_open" ? CASES[e.key] || e.key : e.event === "window_open" ? WINDOWS[e.key] || e.key : e.event === "guestbook_post" ? "Оставил(а) заметку" : e.event === "cv_download" ? "Скачал(а) резюме" : e.event === "wallpaper" ? "Сменил(а) обои" : e.event === "lang_switch" ? `Язык ${e.key.toUpperCase()}` : `${e.event} ${e.key}`;
+
+const PAPERS = ["#ffe27a", "#ffc9d6", "#c4ecd0", "#c9e1ff", "#fffdf6"], PENS = ["#22232a", "#2457f5", "#e5362b", "#12915a", "#8a3ffc"];
+const noteHtml = (n) => {
+  const d = drawing(n.d), ts = Number(n.ts), act = (path, label, cls = "") => `<form method="post" action="/admin/${path}"><input type="hidden" name="ts" value="${ts}"><button${cls}>${label}</button></form>`;
+  const line = (s) => { let p = `M${s[2]} ${s[3]}`; for (let i = 4; i < s.length; i += 2) p += `L${s[i]} ${s[i + 1]}`; return s.length === 4 ? p + "h.1" : p; };
+  const pic = d?.s.length ? `<svg viewBox="0 0 400 300" role="img" aria-label="Рисунок"><rect width="400" height="300" rx="10" fill="${PAPERS[d.p]}"/>${d.s.map((s) => `<path d="${line(s)}" fill="none" stroke="${PENS[s[0]]}" stroke-width="${s[1] ? 10 : 4}" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}</svg>` : "";
+  return `<article>${pic}<header><b>${esc(n.name || "Без имени")}</b><time>${when(ts)}</time></header><p>${esc(n.message)}</p><div class="acts">${n.ok === false ? act("note-show", "Показать на сайте") : act("note-hide", "Скрыть", ' class="quiet"')}${act("note-delete", "Удалить навсегда", ' class="quiet"')}</div></article>`;
+};
 
 function adminHtml(r, notes, online, days) {
+  const waiting = notes.filter((n) => n.ok === false).length;
   const names = Object.fromEntries(r.links.map((l) => [l.code, l.name]));
   const from = (ref) => (!ref ? "Напрямую" : ref.startsWith("tag:") ? names[ref.slice(4)] || ref.slice(4) : ref.replace(/^www\./, ""));
   const list = (title, rows, label) => {
@@ -386,7 +419,7 @@ function adminHtml(r, notes, online, days) {
     ${r.links.map((l) => `<div class="link"><b>${esc(l.name)}</b><code>https://oleksieienko.com/?ref=${esc(l.code)}</code><span>${l.n ? `Открыли: ${l.n}, последний раз ${when(l.last)}` : "Ещё не открывали"}</span><form method="post" action="/admin/unlink"><input type="hidden" name="code" value="${esc(l.code)}"><button class="quiet">Убрать</button></form></div>`).join("")}</section>
   <div class="lists">${list("Откуда пришли", r.refs, from)}${list("Какие кейсы открывали", r.cases, (k) => CASES[k] || k)}${list("Что ещё открывали", r.windows, (k) => WINDOWS[k] || k)}${list("Страны", r.countries, (k) => `${flag(k)} ${land(k)}`)}${list("Сеть или компания", r.orgs, (k) => k)}${list("Устройства", r.devices, (k) => (k === "mobile" ? "Телефон" : "Компьютер"))}</div>
   <section class="visits"><h2>Последние заходы</h2>${visits || `<p class="none">Пока никого</p>`}</section>
-  <section class="notes"><h2>Гостевая книга</h2>${notes.slice(-50).reverse().map((n) => `<article><header><b>${esc(n.name)}</b><time>${when(n.ts)}</time></header><p>${esc(n.message)}</p><form method="post" action="/admin/note-delete"><input type="hidden" name="ts" value="${Number(n.ts)}"><button class="quiet">Удалить навсегда</button></form></article>`).join("") || `<p class="none">Записей нет</p>`}</section>
+  <section class="notes"><h2>Гостевая книга${waiting ? ` <mark>ждут тебя: ${waiting}</mark>` : ""}</h2><div class="wall">${[...notes].reverse().sort((a, b) => (a.ok === false ? 0 : 1) - (b.ok === false ? 0 : 1)).slice(0, 80).map(noteHtml).join("") || `<p class="none">Записей нет</p>`}</div></section>
   <footer>Без куки и без IP-адресов. Подробности заходов хранятся ${KEEP_DAYS} дней, потом остаются только числа по дням.</footer></main>`;
 }
 
@@ -399,7 +432,7 @@ button,input{font:inherit}button{min-height:44px;padding:0 18px;border:0;border-
 .chart{margin:0 0 44px}.chart svg{display:block;width:100%;height:180px}.chart rect{fill:#2457f5}.chart .hit{fill:transparent}.chart g:hover .hit{fill:rgba(36,87,245,.08)}figcaption{display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid #d9d9d4;color:#6a6c74;font-size:13px}
 section{min-width:0}.links,.visits,.notes{margin-bottom:44px}.links>p{margin:-8px 0 14px;color:#6a6c74}.links>form{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.links>form input{flex:1 1 220px;max-width:340px}.link{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:12px 0;border-top:1px solid #d9d9d4}.link code{user-select:all;font:13px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}.link span{margin-left:auto;color:#6a6c74}
 .lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px 36px;margin-bottom:44px}.row{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:6px 0}.row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row svg{grid-column:1/-1;width:100%;height:4px;margin-top:4px}.row rect{fill:#2457f5}.none{color:#6a6c74}
-article{padding:16px 0;border-top:1px solid #d9d9d4}article header{display:flex;justify-content:space-between;gap:12px}article time{color:#6a6c74;white-space:nowrap}article p{color:#4c4e56;overflow-wrap:anywhere}.path{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.path span{padding:3px 10px;border-radius:8px;background:#e3e9ff;color:#1b3fb8;font-size:13.5px;font-weight:600}.path i,.path em{padding:3px 0;font-style:normal;color:#6a6c74;font-size:13.5px}.notes article form{margin-top:10px}footer{color:#6a6c74;font-size:13px}
+article{padding:16px 0;border-top:1px solid #d9d9d4}article header{display:flex;justify-content:space-between;gap:12px}article time{color:#6a6c74;white-space:nowrap}article p{color:#4c4e56;overflow-wrap:anywhere}.path{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.path span{padding:3px 10px;border-radius:8px;background:#e3e9ff;color:#1b3fb8;font-size:13.5px;font-weight:600}.path i,.path em{padding:3px 0;font-style:normal;color:#6a6c74;font-size:13.5px}.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px 28px}.wall svg{display:block;width:100%;margin-bottom:12px}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}mark{margin-left:8px;padding:3px 10px;border-radius:8px;background:#ffe27a;color:#22232a;font-size:14px}footer{color:#6a6c74;font-size:13px}
 .login{max-width:380px;padding-top:18vh}.login h1{margin-bottom:22px}.login form{display:grid;gap:10px}.login label{font-weight:600}.login [role=alert]{color:#b3261e}
 @media(prefers-color-scheme:dark){body{background:#121316;color:#f1f1ee}nav,button.quiet,.top button{background:#25272c;color:#f1f1ee}nav a{color:#a2a5ae}nav a[aria-current]{background:#3a3d45;color:#fff}button{background:#f1f1ee;color:#121316}input{background:#1b1d21;border-color:#3a3d45}.chart rect,.row rect{fill:#6f93ff}.chart .hit{fill:transparent}figcaption,article,.link{border-color:#2b2d33}article p{color:#c3c5cc}.nums dt,figcaption,.links>p,.link span,article time,.none,.path i,.path em,footer{color:#9a9da6}.path span{background:#22305e;color:#c5d3ff}.login [role=alert]{color:#ff8f86}}`;
 
