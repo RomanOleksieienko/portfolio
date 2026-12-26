@@ -853,11 +853,15 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 }
 
 /* ── DESKTOP CASE CARDS — work is the first thing you see ── */
-.desktop-icons{display:flex!important;align-items:flex-start;gap:18px}
-.desk-cases{display:grid;grid-template-columns:repeat(7,clamp(96px,7.55vw,136px));gap:clamp(10px,1vw,16px)}
-.desk-files{display:flex;flex-direction:column;gap:2px}
+.desk-work{--left:clamp(48px,8vw,126px);position:absolute;z-index:2;left:var(--left);top:clamp(322px,40vh,440px);width:min(calc(100vw - var(--left) - 292px - clamp(22px,3.2vw,50px) - 36px),1240px)}
+.desk-work-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--desk-ink)}
+.desk-work-head h2{margin:0 auto 0 0;font-size:19px;font-weight:650;letter-spacing:-.02em}
+.desk-link,.desk-arrow{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:34px;padding:0 13px 0 9px;border:.5px solid var(--action-border);border-radius:17px;background:var(--action-bg);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);color:var(--desk-ink);font:600 12px/1 inherit;font-family:inherit;cursor:pointer}
+.desk-link img{height:19px;width:auto}.desk-arrow{width:34px;padding:0}.desk-arrow svg{width:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.desk-arrow:disabled{opacity:.4;cursor:default}
+.desk-link:focus-visible,.desk-arrow:focus-visible{outline:2px solid #0a84ff;outline-offset:2px}
+.desk-cases{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -14px;padding:10px 14px 34px;scroll-padding:14px}.desk-cases::-webkit-scrollbar{display:none}.desk-case{scroll-snap-align:start;min-width:0}
 .desk-case{appearance:none;border:0;padding:0;margin:0;font:inherit;text-align:left;color:var(--desk-ink);cursor:pointer;background:transparent;
-  transform:rotate(var(--tilt,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s;outline:none}
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s;outline:none}
 .desk-case-win{border-radius:12px;overflow:hidden;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.7);
   box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 14px 34px rgba(20,32,48,.18),0 2px 6px rgba(20,32,48,.1);
   backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);transition:box-shadow .35s}
@@ -870,9 +874,9 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .desk-case-media{position:relative;aspect-ratio:16/10;margin:0 5px 5px;border-radius:8px;overflow:hidden;background:#0d1320}
 .desk-case-media img,.desk-case-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .desk-case-media.is-phone img{object-fit:contain;object-position:center;padding:6px 0;background:radial-gradient(circle at 50% 40%,#3a1a08,#0d0703)}
-.desk-case-name{margin:9px 2px 0;font-size:12px;font-weight:700;letter-spacing:-.1px}
-.desk-case-sub{margin:2px 2px 0;font-size:10px;line-height:1.35;color:var(--desk-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.desk-case:hover,.desk-case:focus-visible,.desk-case.is-ghost{transform:rotate(0deg) translateY(-8px)}
+.desk-case-name{margin:0;padding:7px 14px 0;font-size:16px;font-weight:650;letter-spacing:-.02em}
+.desk-case-sub{margin:3px 14px 14px;font-size:12.5px;line-height:1.35;color:var(--desk-muted);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.desk-case:hover,.desk-case:focus-visible,.desk-case.is-ghost{transform:translateY(-6px)}
 .desk-case:hover .desk-case-win,.desk-case:focus-visible .desk-case-win,.desk-case.is-ghost .desk-case-win{box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 26px 50px rgba(20,32,48,.26),0 4px 10px rgba(20,32,48,.12)}
 .desk-case:hover .desk-case-media img,.desk-case:hover .desk-case-media video{transform:scale(1.04)}
 .desk-case:focus-visible .desk-case-win{outline:2px solid #0a84ff;outline-offset:2px}
@@ -882,6 +886,11 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .desk-case-click.go{animation:deskClick .7s ease-out}
 @keyframes deskClick{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.5)}}
 
+.desktop-eyebrow{font-size:15px!important;letter-spacing:-.01em!important;text-transform:none!important;font-weight:550!important}
+/* languages: a quiet list, no meters */
+.languages-widget .language-meter,.languages-widget .language-footer{display:none}.languages-widget{padding:14px 16px 10px}.languages-widget .widget-kicker{font-size:13px;letter-spacing:-.01em;text-transform:none;font-weight:600;color:var(--surface-ink);margin:0 0 4px}
+.languages-widget .language-name{font-size:12.5px;font-weight:550}.languages-widget .language-level{font-size:11.5px;color:var(--surface-ink);opacity:.72}.languages-widget .language-row{padding:5px 0;border:0}
+
 /* Roman's guide cursor */
 .guide-cursor{position:fixed;left:0;top:0;z-index:99997;pointer-events:none;color:#0a84ff;opacity:0;transition:opacity .3s}
 .guide-cursor.on{opacity:1}
@@ -890,8 +899,8 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .guide-cursor .guide-say{display:block;margin:4px 0 0 14px;padding:5px 9px;border-radius:9px;background:#fff;color:#162132;font:600 11px/1.3 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.16);white-space:nowrap;opacity:0;transform:translateY(-3px);transition:opacity .25s,transform .25s}
 .guide-cursor .guide-say.on{opacity:1;transform:none}
 
-@media (max-width:1180px) and (min-width:901px){.desk-cases{grid-template-columns:repeat(7,clamp(80px,7.9vw,102px))}.desk-files{display:none}}
-@media (max-height:760px) and (min-width:901px){.desk-case-sub{display:none}.desk-files{display:none}}
+@media (max-width:1180px) and (min-width:901px){.desk-cases{grid-auto-columns:calc((100% - 16px)/2)}}
+@media (max-height:760px) and (min-width:901px){.desk-work{top:292px}.desk-case-media{aspect-ratio:16/9!important}}
 @media(prefers-reduced-motion:reduce){.desk-case,.desk-case-win,.desk-case-media img,.desk-case-media video{transition:none!important}.desk-case{transform:none}}
 
 /* ── WEATHER — macOS desktop widget look ── */
@@ -1077,7 +1086,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
   .hl-numbers{grid-template-columns:1fr 1fr;gap:32px 20px;margin-bottom:56px}
 }
 </style>
-<link rel="stylesheet" href="wallpaper/wallpaper.css?v=6">
+<link rel="stylesheet" href="wallpaper/wallpaper.css?v=7">
 </head>
 <body>
 <div id="welcome" data-theme="light" data-i18n-attr="aria-label:lock.aria" aria-label="Enter Roman's portfolio">
@@ -1130,7 +1139,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
     <h1 id="desktop-profile-title" data-i18n="hero.title">Hi, I’m Roman.</h1>
     <p data-i18n="hero.paragraph">I turn complex fintech, crypto, and mobile products into clear interfaces that feel fast, intentional, and human.</p>
     <div class="profile-actions">
-      <button class="profile-action primary" type="button" onclick="openWin('win-finder')"><span data-i18n="hero.viewWork">View selected work</span>&nbsp; →</button>
+      <button class="profile-action primary" type="button" onclick="openWin('win-finder')"><span data-i18n="hero.viewWork">View selected work</span></button>
       <a class="profile-action" href="mailto:contact@oleksieienko.com">✉&nbsp; contact@oleksieienko.com</a>
     </div>
   </div>
@@ -1201,14 +1210,16 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 <div class="desktop-runtime" aria-hidden="true"><canvas id="clock-canvas" width="304" height="304"></canvas><span id="wc-dn"></span><span id="wc-d"></span><span id="wc-l2"></span><span id="wc-l3"></span></div>
 
 <!-- DESKTOP FOLDERS — real macOS folder, NO border-radius -->
-<div class="desktop-icons-label" data-i18n="common.selectedWork" aria-hidden="true">Selected Work</div>
-<div class="desktop-icons" aria-label="Selected work">
-  <div class="desk-cases" id="desk-cases"></div>
-  <div class="desk-files">
-    <button type="button" class="desk-ic" onclick="openWin('win-finder')"><img src="icons/Folder.svg" alt=""><span class="fi-lbl" data-i18n="common.allWork">All work</span></button>
-    <button type="button" class="desk-ic" onclick="openWin('win-cv')"><img src="icons/document.png" alt=""><span class="fi-lbl">Resume</span></button>
+<section class="desk-work" aria-labelledby="desk-work-title">
+  <div class="desk-work-head">
+    <h2 id="desk-work-title" data-i18n="common.selectedWork">Selected Work</h2>
+    <button type="button" class="desk-link" onclick="openWin('win-finder')"><img src="icons/Folder.svg" alt=""><span data-i18n="common.allWork">All work</span></button>
+    <button type="button" class="desk-link" onclick="openWin('win-cv')"><img src="icons/document.png" alt=""><span>Resume</span></button>
+    <button type="button" class="desk-arrow" data-dir="-1" aria-label="Previous projects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+    <button type="button" class="desk-arrow" data-dir="1" aria-label="Next projects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
   </div>
-</div>
+  <div class="desk-cases" id="desk-cases"></div>
+</section>
 
 <!-- ══ FINDER WINDOW ══ -->
 <div class="win" id="win-finder" style="left:calc(50% - 470px);top:76px;width:940px;height:650px;display:none">
@@ -2658,13 +2669,13 @@ function openProjectDesktop(key){
 
 // ── DESKTOP CASE CARDS ────────────────────────────────
 const DESK_CASES=[
-  {key:'homeletter',video:'screens/homeletter/film-mobile',mp4Only:true,center:true,poster:'screens/homeletter/poster-name.jpg',tilt:1.2},
-  {key:'youhodler',img:'screens/youhodler/live-hero.png',tilt:-1.6},
-  {key:'maisonvael',img:'screens/maisonvael/home.jpg',tilt:1.1},
-  {key:'designscout',img:'screens/designscout/library.jpg',tilt:-1.2},
-  {key:'arctrade',video:'screens/arctrade/live-motion',poster:'screens/arctrade/live-motion-poster.jpg',tilt:-.6},
-  {key:'wagmio',video:'screens/wagmio_hero-orbit',poster:'screens/wagmio_hero-orbit-poster.jpg',tilt:-.8},
-  {key:'coinflip',img:'screens/coinflip/v2-home.webp',phone:true,tilt:1.5},
+  {key:'homeletter',video:'screens/homeletter/film-mobile',mp4Only:true,center:true,poster:'screens/homeletter/poster-name.jpg'},
+  {key:'youhodler',img:'screens/youhodler/live-hero.png'},
+  {key:'coinflip',img:'screens/coinflip/m-phones-wide.webp',center:true},
+  {key:'maisonvael',img:'screens/maisonvael/home.jpg'},
+  {key:'designscout',img:'screens/designscout/library.jpg'},
+  {key:'arctrade',video:'screens/arctrade/live-motion',poster:'screens/arctrade/live-motion-poster.jpg'},
+  {key:'wagmio',video:'screens/wagmio_hero-orbit',poster:'screens/wagmio_hero-orbit-poster.jpg'},
 ];
 const REDUCED=window.matchMedia('(prefers-reduced-motion: reduce)');
 function renderDeskCases(){
@@ -2674,11 +2685,14 @@ function renderDeskCases(){
     const media=c.video
       ?`<video muted loop playsinline preload="none" poster="${c.poster}">${c.mp4Only?'':`<source src="${c.video}.webm" type="video/webm">`}<source src="${c.video}.mp4" type="video/mp4"></video>`
       :`<img src="${c.img}" alt="" loading="lazy" decoding="async">`;
-    return `<button type="button" class="desk-case" data-case="${c.key}" style="--tilt:${c.tilt}deg" onclick="openProjectDesktop('${c.key}')" aria-label="${p.name} — ${projSub(c.key)}">
-      <div class="desk-case-win"><div class="desk-case-bar"><i></i><i></i><i></i><span>${(p.period.match(/\d{4}/)||[''])[0]}</span></div>
-      <div class="desk-case-media${c.phone?' is-phone':''}${c.center?' is-center':''}">${media}<span class="desk-case-click"></span></div></div>
-      <div class="desk-case-name">${p.name}</div><div class="desk-case-sub">${projSub(c.key)}</div></button>`;
+    return `<button type="button" class="desk-case" data-case="${c.key}" onclick="openProjectDesktop('${c.key}')" aria-label="${p.name} — ${projSub(c.key)}">
+      <div class="desk-case-win"><div class="desk-case-bar"><i></i><i></i><i></i><span>${(p.period.match(/\d{4}/g)||['']).pop()}</span></div>
+      <div class="desk-case-media${c.phone?' is-phone':''}${c.center?' is-center':''}">${media}<span class="desk-case-click"></span></div>
+      <div class="desk-case-name">${p.name}</div><div class="desk-case-sub">${projSub(c.key)}</div></div></button>`;
   }).join('');
+  const arrows=[...document.querySelectorAll('.desk-arrow')],edge=()=>{arrows[0].disabled=box.scrollLeft<8;arrows[1].disabled=box.scrollLeft+box.clientWidth>box.scrollWidth-8};
+  arrows.forEach(b=>b.onclick=()=>box.scrollBy({left:+b.dataset.dir*(box.clientWidth-12),behavior:REDUCED.matches?'auto':'smooth'}));
+  box.onscroll=edge;edge();
   if(REDUCED.matches)return;
   const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!document.getElementById('welcome')?.matches(':not(.gone)'))v.play().catch(()=>{});else v.pause()}),{threshold:.2});
   box.querySelectorAll('video').forEach(v=>{io.observe(v);});
@@ -3506,6 +3520,6 @@ connectLiveCursors();
 restoreLang();
 trackEvent('view',{});
 </script>
-<script src="wallpaper/wallpaper.js?v=7"></script>
+<script src="wallpaper/wallpaper.js?v=8"></script>
 </body>
 </html>
