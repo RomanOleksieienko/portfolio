@@ -3632,7 +3632,7 @@ connectLiveCursors();
 restoreLang();
 trackEvent('view',{});
 trackReading(()=>{
-  if(matchMedia('(max-width:900px)').matches)return currentDetail?.type==='project'?{key:currentDetail.key,el:document.getElementById('mobile')}:null;
+  if(matchMedia('(max-width:900px)').matches)return currentDetail?.type==='project'?{key:currentDetail.key,el:document.getElementById('ios-detail-body')}:null;
   const win=document.getElementById('win-finder'),row=document.querySelector('.sb-row.active[data-project]');
   return row&&getComputedStyle(win).display!=='none'?{key:row.dataset.project,el:document.getElementById('fc')}:null;
 });
