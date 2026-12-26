@@ -25,13 +25,18 @@ export async function say(env, stats, text, buttons) {
   await call(env, "sendMessage", { chat_id: chat, text: text.slice(0, 4000), link_preview_options: { is_disabled: true }, ...(buttons ? { reply_markup: { inline_keyboard: buttons } } : {}) });
 }
 
+// The list of commands is shown only in Roman's chat. A stranger who finds the bot sees no commands and gets no answer.
+export async function menu(env, chat) {
+  await call(env, "deleteMyCommands", {});
+  await call(env, "setMyCommands", { scope: { type: "chat", chat_id: chat }, commands: [{ command: "today", description: "Сегодня" }, { command: "week", description: "Последние 7 дней" }, { command: "link", description: "Ссылка для компании: /link Название" }, { command: "admin", description: "Открыть админку" }] });
+}
+
 // Called from the admin: points Telegram at this worker and returns a link that connects Roman's chat.
 export async function connect(env, stats, origin) {
   const me = await call(env, "getMe", {});
   if (!me.ok) return { error: "Telegram не принял токен. Проверь его и задай ещё раз." };
   const hook = await call(env, "setWebhook", { url: origin + "/telegram", secret_token: await hookSecret(env), allowed_updates: ["message", "callback_query"], drop_pending_updates: true });
   if (!hook.ok) return { error: "Telegram не смог подключиться к серверу. Попробуй ещё раз." };
-  await call(env, "setMyCommands", { commands: [{ command: "today", description: "Сегодня" }, { command: "week", description: "Последние 7 дней" }, { command: "link", description: "Ссылка для компании: /link Название" }] });
   const code = crypto.randomUUID().replace(/-/g, "");
   await stats(env, "bot_code", { code });
   return { url: `https://t.me/${me.result.username}?start=${code}` };
@@ -56,7 +61,7 @@ export async function handleTelegram(request, env, stats, { readText, notes, rep
   const text = String(u.message?.text || "");
   const start = text.match(/^\/start ([0-9a-f]{32})$/);
   if (start) {
-    if (await stats(env, "bot_pair", { code: start[1], chat: String(chat.id) })) await reply("Готово, бот подключён.\n\nКаждое утро пришлю сводку за вчера, если кто-то заходил. Сразу напишу, когда откроют ссылку компании или оставят заметку.\n\n/today: сегодня\n/week: последние 7 дней\n/link Название: ссылка для компании");
+    if (await stats(env, "bot_pair", { code: start[1], chat: String(chat.id) })) { await menu(env, chat.id); await reply("Готово, бот подключён.\n\nКаждое утро пришлю сводку за вчера, если кто-то заходил. Сразу напишу, когда откроют ссылку компании или оставят заметку.\n\n/today: сегодня\n/week: последние 7 дней\n/link Название: ссылка для компании\n/admin: открыть админку"); }
     else await reply("Код устарел. Открой админку и нажми «Подключить» ещё раз.");
     return done;
   }
@@ -79,6 +84,13 @@ export async function handleTelegram(request, env, stats, { readText, notes, rep
   else if (/^\/link\b/.test(text)) {
     const name = text.slice(5).trim();
     await reply(name ? await link(name) : "Напиши название компании: /link Название");
-  } else if (text) await reply("/today: сегодня\n/week: последние 7 дней\n/link Название: ссылка для компании");
+  } else if (/^\/admin\b/.test(text)) {
+    // only the address: the password is still asked for, so a stolen phone or chat does not open the admin
+    await menu(env, chat.id);
+    await reply("Админка портфолио. Вход по паролю.", { reply_markup: { inline_keyboard: [[{ text: "Открыть админку", url: new URL("/admin", request.url).href }]] } });
+  } else if (text) {
+    await menu(env, chat.id);
+    await reply("/today: сегодня\n/week: последние 7 дней\n/link Название: ссылка для компании\n/admin: открыть админку");
+  }
   return done;
 }
