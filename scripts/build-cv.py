@@ -16,14 +16,13 @@ CV = {
   name='Roman Oleksieienko', title='Product &amp; UI Designer, Design Lead', download='Download', hint='PDF · text-based, ATS-safe.',
   location='Ghent, Belgium', badge='EU Work Permit',
   labels=dict(summary='Summary', experience='Experience', projects='Own projects', skills='Skills and tools', education='Education', courses='Courses', languages='Languages'),
-  summary='Product and UI designer with 5+ years in fintech, SaaS and Web3. I came to Nexa Agency as a junior and became Lead Designer there. Now I lead website design at YouHodler, from the first idea to the page in production. In my own projects I also build what I design, with AI tools. I live in Ghent and look for a role in Belgium. I am also open to remote work.',
+  summary='Product and UI designer with 5+ years in fintech, SaaS and Web3. I came to Nexa Agency as a junior and became Lead Designer there. Now I design the Argentine site of YouHodler together with a second designer, from the first idea to the page in production. In my own projects I also build what I design, with AI tools. I live in Ghent and look for a role in Belgium. I am also open to remote work.',
   stats=[['2–3×', 'faster design production with AI tools and templates'], ['4 hours', 'for a Webflow landing page. It used to take 1 day'], ['~60%', 'less manual work for the acquisition team'], ['20M+', 'users of a Telegram Mini App I worked on']],
   experience=[
    dict(company='YouHodler', role='UX/UI Designer &amp; Design Lead', date='May 2024 — Present · Montenegro · Remote', about='Fintech platform for crypto loans and yield products.', bullets=[
-    'Own the website design roadmap, with A/B tests and analytics behind the decisions',
-    'Led the move of the marketing site from Webflow to a custom-coded stack',
+    'Design youhodler.ar, the site for Argentina, together with a second designer: home, exchange, CVU and QR payment pages',
     'Grew from EU-only work to design for worldwide markets, as Design Lead for several departments',
-    'Designed the CVU and exchange pages for YouHodler Argentina, app store screens in Spanish and 3D campaign art',
+    'Made app store screens in Spanish, animations and 3D campaign art for YouHodler Argentina',
     "Built Make and Zapier automations and a CMS bot that solved Webflow's import limits",
     'Designed event pages, dashboards and landing pages for the EU, LATAM, Italy and other markets']),
    dict(company='Nexa Agency', role='Lead Designer, joined as Junior', date='Jul 2021 — May 2024 · Germany · Remote', about='Software agency for Web3 and Telegram Mini Apps, a team of 10.', bullets=[
@@ -47,14 +46,13 @@ CV = {
   name='Roman Oleksieienko', title='Product &amp; UI Designer, Design Lead', download='Downloaden', hint='PDF · op tekst gebaseerd, ATS-veilig.',
   location='Gent, België', badge='EU-werkvergunning',
   labels=dict(summary='Profiel', experience='Werkervaring', projects='Eigen projecten', skills='Vaardigheden en tools', education='Opleiding', courses='Cursussen', languages='Talen'),
-  summary='Product- en UI-designer met 5+ jaar ervaring in fintech, SaaS en Web3. Ik begon bij Nexa Agency als junior en werd er Lead Designer. Nu leid ik het websitedesign bij YouHodler, van het eerste idee tot de pagina in productie. In mijn eigen projecten bouw ik ook wat ik ontwerp, met AI-tools. Ik woon in Gent en zoek een functie in België. Ik sta ook open voor remote werk.',
+  summary='Product- en UI-designer met 5+ jaar ervaring in fintech, SaaS en Web3. Ik begon bij Nexa Agency als junior en werd er Lead Designer. Nu ontwerp ik samen met een tweede designer de Argentijnse site van YouHodler, van het eerste idee tot de pagina in productie. In mijn eigen projecten bouw ik ook wat ik ontwerp, met AI-tools. Ik woon in Gent en zoek een functie in België. Ik sta ook open voor remote werk.',
   stats=[['2–3×', 'snellere designproductie met AI-tools en templates'], ['4 uur', 'voor een landingspagina in Webflow. Vroeger 1 dag'], ['~60%', 'minder handmatig werk voor het acquisitieteam'], ['20M+', 'gebruikers van een Telegram Mini App waaraan ik werkte']],
   experience=[
    dict(company='YouHodler', role='UX/UI Designer &amp; Design Lead', date='Mei 2024 — Heden · Montenegro · Remote', about='Fintechplatform voor cryptoleningen en yield-producten.', bullets=[
-    'Verantwoordelijk voor de designroadmap van de website, met A/B-tests en analytics als basis',
-    'Leidde de overstap van de marketingsite van Webflow naar een eigen codebase',
+    "Ontwerp samen met een tweede designer youhodler.ar, de site voor Argentinië: home, exchange, CVU en de pagina voor QR-betalingen",
     'Groeide van werk voor alleen de EU naar design voor markten wereldwijd, als Design Lead voor meerdere afdelingen',
-    "Ontwierp de CVU- en wisselpagina's voor YouHodler Argentina, app-storebeelden in het Spaans en 3D-campagnebeelden",
+    'Maakte app-storebeelden in het Spaans, animaties en 3D-campagnebeelden voor YouHodler Argentina',
     'Bouwde automatiseringen in Make en Zapier en een CMS-bot die de importlimieten van Webflow oploste',
     "Ontwierp eventpagina's, dashboards en landingspagina's voor de EU, LATAM, Italië en andere markten"]),
    dict(company='Nexa Agency', role='Lead Designer, begonnen als Junior', date='Jul 2021 — Mei 2024 · Duitsland · Remote', about='Softwarebureau voor Web3 en Telegram Mini Apps, een team van 10.', bullets=[
@@ -78,14 +76,13 @@ CV = {
   name='Роман Олексиенко', title='Продуктовый и UI-дизайнер, Design Lead', download='Скачать', hint='PDF · текстовый, совместим с ATS.',
   location='Гент, Бельгия', badge='Разрешение на работу в ЕС',
   labels=dict(summary='Профиль', experience='Опыт работы', projects='Свои проекты', skills='Навыки и инструменты', education='Образование', courses='Курсы', languages='Языки'),
-  summary='Продуктовый и UI-дизайнер, 5+ лет в финтехе, SaaS и Web3. В Nexa Agency пришёл джуном и стал лид-дизайнером. Сейчас веду дизайн сайта YouHodler, от первой идеи до страницы в продакшене. В своих проектах не только рисую, но и собираю продукт с помощью AI-инструментов. Живу в Генте, ищу работу в Бельгии, рассматриваю и удалёнку.',
+  summary='Продуктовый и UI-дизайнер, 5+ лет в финтехе, SaaS и Web3. В Nexa Agency пришёл джуном и стал лид-дизайнером. Сейчас вместе со вторым дизайнером делаю аргентинский сайт YouHodler, от первой идеи до страницы в продакшене. В своих проектах не только рисую, но и собираю продукт с помощью AI-инструментов. Живу в Генте, ищу работу в Бельгии, рассматриваю и удалёнку.',
   stats=[['2–3×', 'быстрее дизайн-производство с AI-инструментами и шаблонами'], ['4 часа', 'на лендинг в Webflow. Раньше уходил 1 день'], ['~60%', 'минус ручной работы у команды acquisition'], ['20M+', 'пользователей у Telegram Mini App, над которым я работал']],
   experience=[
    dict(company='YouHodler', role='UX/UI дизайнер и Design Lead', date='Май 2024 — по настоящее время · Черногория · Удалённо', about='Финтех-платформа: криптокредиты и доходные продукты.', bullets=[
-    'Веду план дизайна сайта, решения проверяю A/B-тестами и аналитикой',
-    'Руководил переносом маркетингового сайта с Webflow на собственный код',
+    'Вместе со вторым дизайнером делаю youhodler.ar, сайт для Аргентины: главная, обмен, CVU и страница оплаты по QR',
     'Вырос от работы только на ЕС до дизайна для рынков по всему миру, как Design Lead нескольких отделов',
-    'Сделал страницы CVU и обмена для YouHodler Argentina, экраны для магазинов приложений на испанском и 3D-графику для кампаний',
+    'Сделал экраны для App Store на испанском, анимации и 3D-графику кампаний для YouHodler Argentina',
     'Собрал автоматизации в Make и Zapier и CMS-бота, который обошёл ограничения импорта Webflow',
     'Делал страницы событий, дашборды и лендинги для ЕС, Латинской Америки, Италии и других рынков']),
    dict(company='Nexa Agency', role='Лид-дизайнер, начинал джуном', date='Июль 2021 — Май 2024 · Германия · Удалённо', about='Агентство разработки: Web3 и Telegram Mini Apps, команда из 10 человек.', bullets=[
