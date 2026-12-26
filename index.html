@@ -28,8 +28,9 @@
 <meta name="twitter:description" content="I design fintech apps, websites, motion and 3D. I also notice bad kerning on restaurant menus. It’s a gift. It’s a curse. It’s a job.">
 <meta name="twitter:image" content="https://oleksieienko.com/images/og-cover-3.jpg">
 
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a84ff'/%3E%3Ctext x='50' y='68' font-family='-apple-system,BlinkMacSystemFont,Arial,sans-serif' font-size='58' font-weight='700' fill='white' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a84ff'/%3E%3Ctext x='50' y='68' font-family='-apple-system,BlinkMacSystemFont,Arial,sans-serif' font-size='58' font-weight='700' fill='white' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=1">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=1">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfilePage","url":"https://oleksieienko.com/","mainEntity":{"@type":"Person","name":"Roman Oleksieienko","alternateName":"Роман Олексиенко","url":"https://oleksieienko.com/","image":"https://oleksieienko.com/images/roman-lilac.jpg","jobTitle":"Product & UI Designer","description":"Product and UI designer with 5+ years in fintech, SaaS and Web3, based in Ghent, Belgium. Open to roles in Belgium and remote.","email":"mailto:contact@oleksieienko.com","worksFor":{"@type":"Organization","name":"YouHodler"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Odessa National Maritime University"},"address":{"@type":"PostalAddress","addressLocality":"Ghent","addressCountry":"BE"},"knowsLanguage":["en","nl","no","uk","ru"],"knowsAbout":["Product design","UI design","UX design","Web design","Design systems","Fintech","Cryptocurrency","Telegram Mini Apps","Motion design","3D","Figma","Webflow"],"sameAs":["https://www.linkedin.com/in/roman-oleksieienko-b03606228/","https://t.me/olexmar"]}}
@@ -1109,6 +1110,10 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 @media(max-width:1020px){.mb-search{display:none}}
 @media(max-width:1000px){.ab-win{grid-template-columns:168px minmax(0,1fr)}.ab-nums{grid-template-columns:1fr 1fr}}
 .m-doc{--p:#1c1c1f;--p2:#1f1f22;--ink:#fff;--ink2:#b4b4bd;--line:#333338;--btn:#fff;--btn-ink:#14171f;padding:4px 20px 36px;color:var(--ink)}.m-doc .ab-doc{padding:26px 0;border-top:1px solid var(--line)}.m-doc .ab-doc:first-child{border-top:0;padding-top:8px}.m-doc .ab-doc h2{font-size:26px}.m-doc .ab-lead{grid-template-columns:1fr}.m-doc .ab-lead img{display:none}.m-doc .ab-doc p,.m-doc .ab-doc li,.m-doc .ab-rows dd{font-size:16px}.m-doc .ab-nums{grid-template-columns:1fr 1fr}.m-doc .ct{padding:0}.m-doc .ct-mail{flex-direction:column;align-items:stretch;padding:18px}.m-doc .ct-mail>a{text-align:center;font-size:19px}.m-doc .ct>p{margin:0 0 20px;font-size:16px}.m-doc .ct-links :is(a,button){min-height:44px;font-size:17px}.m-doc .ct-free{font-size:16px}
+/* languages: one thin line under the right column */
+.lang-strip{list-style:none;margin:0;display:flex;justify-content:space-between;align-items:center;height:36px;padding:0 9px;border-radius:14px;font-size:11px;font-weight:600;color:var(--surface-ink)}
+.lang-strip li{display:flex;align-items:center;gap:4px;white-space:nowrap}.lang-strip span{font-size:13px;line-height:1}.lang-strip em{font-style:normal}
+@media (max-height:712px),(max-width:1180px){.lang-strip{display:none}}
 </style>
 <link rel="stylesheet" href="wallpaper/wallpaper.css?v=12">
 <link rel="stylesheet" href="guestbook/guestbook.css?v=4">
@@ -1213,6 +1218,13 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
       <a class="np-open" href="https://music.apple.com/us/album/astroworld/1421658111" target="_blank" rel="noopener" data-i18n="widgets.music.open">Apple Music ↗</a>
     </div>
   </section>
+  <ul class="lang-strip desk-glass" aria-label="Languages">
+    <li><span aria-hidden="true">🇬🇧</span><b class="sr-only" data-i18n="widgets.languages.english">English</b> B2</li>
+    <li><span aria-hidden="true">🇳🇱</span><b class="sr-only" data-i18n="widgets.languages.dutch">Dutch</b> A1</li>
+    <li><span aria-hidden="true">🇳🇴</span><b class="sr-only" data-i18n="widgets.languages.norwegian">Norwegian</b> B1</li>
+    <li><span aria-hidden="true">🇺🇦</span><b class="sr-only" data-i18n="widgets.languages.ukrainian">Ukrainian</b> <em data-i18n="widgets.languages.native">native</em></li>
+    <li><span aria-hidden="true">🇷🇺</span><b class="sr-only" data-i18n="widgets.languages.russian">Russian</b> <em data-i18n="widgets.languages.native">native</em></li>
+  </ul>
 </aside>
 
 <!-- Kept for the lightweight clock/date runtime used by both layouts. -->

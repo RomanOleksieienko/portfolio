@@ -60,7 +60,9 @@ ${csp}
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/${c.cover}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../images/roman-lilac.jpg">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="../icons/favicon.svg?v=1">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=1">
 ${fonts.join('\n')}
 <link rel="stylesheet" href="case.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
