@@ -293,7 +293,9 @@ async function handleGuestbook(request, env, origin) {
   if (!(await stats(env, "limit", { kind: "gb", ip, max: 1, ms: 60e3 })) || !(await stats(env, "limit", { kind: "gbday", ip, max: 10, ms: DAY }))) return json({ error: "slow down" }, 429, headers);
   const entries = await entriesOf(env);
   // ok:false keeps the note off the site until Roman approves it in the admin
-  entries.push({ name, message, ts: Date.now(), ...(d ? { d } : {}), ok: false });
+  // ts is also the note's number in the admin, so two notes never share one
+  const ts = Math.max(Date.now(), ...entries.map((e) => (Number(e.ts) || 0) + 1));
+  entries.push({ name, message, ts, ...(d ? { d } : {}), ok: false });
   while (entries.length > 500) entries.shift();
   await env.GUESTBOOK.put("entries", JSON.stringify(entries));
   return json({ ok: true }, 200, headers);
