@@ -40,3 +40,15 @@ document.addEventListener('click',e=>{
   if(a.protocol==='mailto:'||a.protocol==='tel:')trackEvent('link',{key:a.protocol.slice(0,-1)});
   else if(/^https?:$/.test(a.protocol)&&a.host!==location.host)trackEvent('link',{key:a.hostname.replace(/^www\./,'')});
 },true);
+// The mail link opens the mail app; not everyone has one, so the address is copied as well.
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(!a||!navigator.clipboard)return;
+  navigator.clipboard.writeText(a.getAttribute('href').slice(7).split('?')[0]).then(()=>{
+    document.getElementById('mail-copied')?.remove();
+    const t=document.createElement('div'),lang=typeof LANG==='string'?LANG:'en';
+    t.id='mail-copied';t.setAttribute('role','status');
+    t.style.cssText='position:fixed;left:50%;bottom:max(104px,calc(env(safe-area-inset-bottom) + 28px));transform:translateX(-50%);z-index:100001;padding:12px 18px;border-radius:14px;background:#1d1d1f;color:#fff;font:600 14px/1.3 -apple-system,BlinkMacSystemFont,Inter,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.28);white-space:nowrap;pointer-events:none';
+    document.body.append(t);t.textContent={ru:'Адрес почты скопирован',nl:'E-mailadres gekopieerd'}[lang]||'Email address copied';
+    setTimeout(()=>t.remove(),2600);
+  }).catch(()=>{});
+});

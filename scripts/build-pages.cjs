@@ -69,7 +69,7 @@ ${fonts.join('\n')}
 <header class="pg-bar"><a class="pg-me" href="../"><img src="../images/roman-lilac.jpg" width="32" height="32" alt="">Roman Oleksieienko</a><a href="../cv/roman-oleksieienko-cv-en.html">Resume</a><a href="mailto:contact@oleksieienko.com">Contact</a></header>
 <main class="fc cs" id="fc">${rel}</main>
 <footer class="pg-end"><nav aria-label="Other work">${cases.filter(o=>o.key!==c.key).map(o=>`<a href="${o.key}.html">${esc(strip(o.name))}</a>`).join('')}</nav></footer>
-<script src="../track.js?v=1"></script>
+<script src="../track.js?v=2"></script>
 <script src="case.js"></script>
 </body>
 </html>
