@@ -854,7 +854,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 
 /* ── DESKTOP CASE CARDS — work is the first thing you see ── */
 .desktop-icons{display:flex!important;align-items:flex-start;gap:18px}
-.desk-cases{display:grid;grid-template-columns:repeat(6,clamp(112px,8.9vw,160px));gap:clamp(12px,1.1vw,18px)}
+.desk-cases{display:grid;grid-template-columns:repeat(7,clamp(96px,7.55vw,136px));gap:clamp(10px,1vw,16px)}
 .desk-files{display:flex;flex-direction:column;gap:2px}
 .desk-case{appearance:none;border:0;padding:0;margin:0;font:inherit;text-align:left;color:var(--desk-ink);cursor:pointer;background:transparent;
   transform:rotate(var(--tilt,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s;outline:none}
@@ -890,7 +890,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .guide-cursor .guide-say{display:block;margin:4px 0 0 14px;padding:5px 9px;border-radius:9px;background:#fff;color:#162132;font:600 11px/1.3 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.16);white-space:nowrap;opacity:0;transform:translateY(-3px);transition:opacity .25s,transform .25s}
 .guide-cursor .guide-say.on{opacity:1;transform:none}
 
-@media (max-width:1180px) and (min-width:901px){.desk-cases{grid-template-columns:repeat(6,clamp(96px,9.4vw,120px))}.desk-files{display:none}}
+@media (max-width:1180px) and (min-width:901px){.desk-cases{grid-template-columns:repeat(7,clamp(80px,7.9vw,102px))}.desk-files{display:none}}
 @media (max-height:760px) and (min-width:901px){.desk-case-sub{display:none}.desk-files{display:none}}
 @media(prefers-reduced-motion:reduce){.desk-case,.desk-case-win,.desk-case-media img,.desk-case-media video{transition:none!important}.desk-case{transform:none}}
 
@@ -1001,6 +1001,71 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .fc.cs .scr-label{max-width:560px;margin:0 auto 14px;color:var(--cs-ink3)}
 .fc.cs .screens-phone,.fc.cs .screens-wide{margin:0 auto 64px;justify-content:center}
 .fc.cs .screens-phone img,.fc.cs .screens-wide img{border-radius:12px}
+
+/* ── HOMELETTER ───────────────────────────────────────────── */
+.desk-case-media.is-center video{object-position:center 50%}
+.fc.cs .cs-page:has(.hl){max-width:1040px}
+.hl{--hl-ink:var(--cs-ink,#fff);--hl-ink2:var(--cs-ink2,rgba(255,255,255,.64));--hl-gap:16px;container:hl/inline-size}
+.fc.cs .yh-case.hl{gap:0}
+.hl img,.hl video{display:block}
+.hl figure{margin:0}
+.hl figcaption{margin-top:14px;text-align:center;font-size:12.5px;line-height:1.5;color:var(--hl-ink2)}
+.hl-film{display:grid;grid-template-columns:1fr auto 1fr;gap:var(--hl-gap);overflow:hidden;border-radius:24px;background:#0D0A16;margin-bottom:96px}
+.hl-film-main{position:relative;height:min(82vh,820px);min-height:520px;aspect-ratio:9/16}
+.hl-film-main video{width:100%;height:100%;object-fit:cover;background:#0D0A16}
+.hl-film-side{width:100%;height:0;min-height:100%;object-fit:cover;opacity:.5}
+.hl-toggle{position:absolute;right:14px;bottom:14px;width:40px;height:40px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#E9DFCF;background:rgba(13,10,22,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .2s}
+.hl-toggle:hover{background:rgba(13,10,22,.85)}.hl-toggle:focus-visible{outline:2px solid #C9C0FF;outline-offset:2px}
+.hl-toggle svg{width:16px;height:16px;fill:currentColor}.hl-toggle .i-pause,.hl-toggle.is-playing .i-play{display:none}.hl-toggle.is-playing .i-pause{display:block}
+.hl-intro{max-width:820px;margin:0 auto 96px}
+.hl-intro h2{margin:0 0 40px;font-size:clamp(30px,5.4cqi,52px);line-height:1.06;letter-spacing:-.035em;font-weight:600;color:var(--hl-ink);text-wrap:balance}
+.hl-two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.hl h3{margin:0 0 10px;font-size:17px;line-height:1.35;letter-spacing:-.2px;font-weight:600;color:var(--hl-ink)}
+.hl p{margin:0;font-size:15px;line-height:1.65;color:var(--hl-ink2)}
+.hl-text{max-width:560px;margin:0 auto 96px;width:100%}
+.hl-text h3{font-size:clamp(22px,3cqi,30px);line-height:1.15;letter-spacing:-.025em;text-wrap:balance}
+.hl-lilac{background:#C9C0FF}.hl-mint{background:#BFEFE7}.hl-sky{background:#C5DCFF}
+.hl-phones{display:flex;justify-content:center;gap:clamp(26px,4cqi,40px);border-radius:24px;padding:clamp(28px,5cqi,56px) clamp(20px,4cqi,44px) 26px}
+.hl-phone{flex:0 1 270px;min-width:0}
+.hl-phone img{width:100%;height:auto;border-radius:clamp(18px,3cqi,30px);box-shadow:0 0 0 6px #15111F,0 30px 60px rgba(21,17,31,.22)}
+.hl-phone figcaption{margin-top:22px;color:#15111F;font-weight:500}
+.hl-half{display:grid;grid-template-columns:1fr 1fr;gap:var(--hl-gap);margin:var(--hl-gap) 0 96px}
+.hl-screen{border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(21,17,31,.1),0 30px 70px rgba(21,17,31,.16)}
+.hl-laptop{margin-bottom:96px!important}.hl-screen img,.hl-form{width:100%;height:auto}
+.hl-form{border-radius:24px;margin:-48px 0 40px}
+.hl-address,.hl-logo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5cqi,56px);align-items:center;margin-bottom:96px}
+.hl-address .hl-text,.hl-logo .hl-text{margin:0}
+.hl-address>img{width:100%;height:auto;border-radius:24px}
+.hl-logo-big{aspect-ratio:1;border-radius:24px;display:grid;place-items:center;background:#C9C0FF}
+.hl-logo-big img{height:56%;width:auto}
+.hl-sizes{display:flex;align-items:flex-end;gap:14px;margin-top:28px}.hl-sizes img{border-radius:22%}
+.hl-mocks{margin-bottom:96px!important}
+.hl-mocks>div{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--hl-gap)}
+.hl-mocks img{width:100%;height:100%;object-fit:cover;border-radius:20px;grid-column:span 2;aspect-ratio:3/4;background:#0D0A16}
+.hl-mocks .hl-m-wall{object-position:50% 34%;grid-column:span 4;aspect-ratio:auto;height:0;min-height:100%}
+.hl-mocks .hl-m-billboard{grid-column:span 6;aspect-ratio:16/8;object-position:50% 45%}
+.hl-mocks .hl-m-seal,.hl-mocks .hl-m-cap{grid-column:span 3;aspect-ratio:1}
+.hl-mocks .hl-m-cap{object-position:50% 48%}
+.hl-numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:0 0 72px}
+.hl-numbers dt{font-size:clamp(38px,6.4cqi,64px);line-height:1;letter-spacing:-.045em;font-weight:600;color:var(--hl-ink);font-variant-numeric:tabular-nums}
+.hl-numbers dd{margin:12px 0 0;font-size:13px;line-height:1.45;color:var(--hl-ink2);max-width:170px}
+.fc.cs .hl .hl-note{max-width:none}.hl .hl-note p{font-size:12px;line-height:1.6;max-width:620px}.hl .hl-note p+p{margin-top:8px}
+@container hl (max-width:620px){
+  .hl-film{grid-template-columns:1fr;margin-bottom:56px}.hl-film-side{display:none}
+  .hl-film-main{height:auto;min-height:0;width:100%;max-width:460px;margin:0 auto}
+  .hl-intro,.hl-laptop,.hl-address,.hl-logo,.hl-mocks{margin-bottom:64px!important}.hl-text{margin-bottom:64px}
+  .hl-two,.hl-address,.hl-logo{grid-template-columns:1fr;gap:28px}
+  .hl-phones.hl-lilac{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:30px 24px 22px;scroll-padding:24px}
+  .hl-phones.hl-lilac::-webkit-scrollbar{display:none}
+  .hl-phones.hl-lilac .hl-phone{flex:0 0 72%;scroll-snap-align:center}
+  .hl-phone{flex-basis:72%}.hl-phone img{border-radius:28px}
+  .hl-half{grid-template-columns:1fr;margin-bottom:64px}
+  .hl-form{margin:-28px 0 28px;border-radius:18px}
+  .hl-mocks>div{gap:10px}.hl-mocks img{grid-column:span 3;aspect-ratio:3/4;border-radius:16px}
+  .hl-mocks .hl-m-wall{grid-column:span 6;aspect-ratio:4/5;height:100%;min-height:0}.hl-mocks .hl-m-billboard{aspect-ratio:4/3}
+  .hl-mocks .hl-m-tote{order:0}
+  .hl-numbers{grid-template-columns:1fr 1fr;gap:32px 20px;margin-bottom:56px}
+}
 </style>
 <link rel="stylesheet" href="wallpaper/wallpaper.css?v=6">
 </head>
@@ -1155,6 +1220,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
         <div class="sb-row" data-project="cherry" onclick="showProj('cherry',this);trackEvent('project_open',{key:'cherry'})"><img src="icons/Folder.svg">Cherry</div>
         <div class="sb-row" data-project="arctrade" onclick="showProj('arctrade',this);trackEvent('project_open',{key:'arctrade'})"><img src="icons/Folder.svg">ARC.TRADE</div>
         <div class="sb-row" data-project="maisonvael" onclick="showProj('maisonvael',this);trackEvent('project_open',{key:'maisonvael'})"><img src="icons/Folder.svg">Maison Vael</div>
+        <div class="sb-row" data-project="homeletter" onclick="showProj('homeletter',this);trackEvent('project_open',{key:'homeletter'})"><img src="icons/Folder.svg">Homeletter</div>
         <div class="sb-row" data-project="designscout" onclick="showProj('designscout',this);trackEvent('project_open',{key:'designscout'})"><img src="icons/Folder.svg">Design Scout</div>
         <div class="sb-row" data-project="motion3d" onclick="showProj('motion3d',this);trackEvent('project_open',{key:'motion3d'})"><img src="icons/Folder.svg">3D &amp; Motion</div>
         <div class="sb-label" data-i18n="finder.sb.me">Me</div>
@@ -1365,6 +1431,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
       <button class="spotlight-result" type="button" data-search="cherry telegram token rewards mini app" onclick="runSpotlight('project','cherry')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Cherry</span><span class="spotlight-result-meta" data-i18n="spotlight.cherry.meta">Telegram mini app · Token rewards</span></span></button>
       <button class="spotlight-result" type="button" data-search="arc.trade arctrade crypto trading platform nextjs" onclick="runSpotlight('project','arctrade')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">ARC.TRADE</span><span class="spotlight-result-meta" data-i18n="spotlight.arctrade.meta">Trading platform · Product & front-end</span></span></button>
       <button class="spotlight-result" type="button" data-search="maison vael fashion luxury e-commerce shop catalogue nextjs ai photography" onclick="runSpotlight('project','maisonvael')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Maison Vael</span><span class="spotlight-result-meta" data-i18n="spotlight.maisonvael.meta">Fashion e-commerce · Brand & front-end</span></span></button>
+      <button class="spotlight-result" type="button" data-search="homeletter rental search belgium letter brand logo website browser extension 3d mockups" onclick="runSpotlight('project','homeletter')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Homeletter</span><span class="spotlight-result-meta" data-i18n="spotlight.homeletter.meta">Rental search · Product, brand & website</span></span></button>
       <button class="spotlight-result" type="button" data-search="design scout references library inspiration gallery screenshots scraper playwright saas node security" onclick="runSpotlight('project','designscout')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Design Scout</span><span class="spotlight-result-meta" data-i18n="spotlight.designscout.meta">Reference library · Product & engineering</span></span></button>
       <button class="spotlight-result" type="button" data-search="3d motion blender coin logo neon animation" onclick="runSpotlight('project','motion3d')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">3D &amp; Motion</span><span class="spotlight-result-meta" data-i18n="spotlight.motion3d.meta">Personal practice · Blender</span></span></button>
       <button class="spotlight-result" type="button" data-search="about roman biography notes" onclick="runSpotlight('window','win-notes')"><img src="icons/apps/notes.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="notes.aboutTitle">About Roman</span><span class="spotlight-result-meta" data-i18n="spotlight.about.meta">Background, principles and tools</span></span></button>
@@ -1615,7 +1682,7 @@ const I18N={
     'spotlight.placeholder':'Search work, about or contact…','spotlight.empty':'Nothing found. Try "work", "skills" or "contact".',
     'spotlight.selectedWork.meta':'Open all case studies','spotlight.about.meta':'Background, principles and tools','spotlight.skills.meta':'Design, code and daily stack',
     'spotlight.youhodler.meta':'Fintech · Product design','spotlight.nexa.meta':'12+ products · Lead Product Designer',
-    'spotlight.wagmio.meta':'Crypto education · UI/UX','spotlight.arctrade.meta':'Trading platform · Product & front-end','spotlight.maisonvael.meta':'Fashion e-commerce · Brand & front-end','spotlight.designscout.meta':'Reference library · Product & engineering',
+    'spotlight.wagmio.meta':'Crypto education · UI/UX','spotlight.arctrade.meta':'Trading platform · Product & front-end','spotlight.maisonvael.meta':'Fashion e-commerce · Brand & front-end','spotlight.homeletter.meta':'Rental search · Product, brand & website','spotlight.designscout.meta':'Reference library · Product & engineering',
     'spotlight.motion3d.meta':'Personal practice · Blender',
     'mobile.home.available':'Available','mobile.home.statYears':'Years','mobile.home.statProducts':'Products','mobile.home.statUsers':'Users',
     'mobile.home.whatIDesign':'What I design','mobile.home.whatIDesignBody':'From discovery and product flows to polished UI, prototypes, design systems, and engineering handoff.',
@@ -1684,7 +1751,7 @@ const I18N={
     'spotlight.placeholder':'Поиск по работам, обо мне или контактам…','spotlight.empty':'Ничего не найдено. Попробуйте «работы», «навыки» или «контакты».',
     'spotlight.selectedWork.meta':'Открыть все кейсы','spotlight.about.meta':'Бэкграунд, принципы и инструменты','spotlight.skills.meta':'Дизайн, код и рабочий стек',
     'spotlight.youhodler.meta':'Финтех · Продуктовый дизайн','spotlight.nexa.meta':'12+ продуктов · Lead Product Designer',
-    'spotlight.wagmio.meta':'Крипто-образование · UI/UX','spotlight.arctrade.meta':'Трейдинг-платформа · Продукт и фронтенд','spotlight.maisonvael.meta':'Fashion e-commerce · Бренд и фронтенд','spotlight.designscout.meta':'Библиотека референсов · Продукт и разработка',
+    'spotlight.wagmio.meta':'Крипто-образование · UI/UX','spotlight.arctrade.meta':'Трейдинг-платформа · Продукт и фронтенд','spotlight.maisonvael.meta':'Fashion e-commerce · Бренд и фронтенд','spotlight.homeletter.meta':'Поиск аренды · Продукт, бренд и сайт','spotlight.designscout.meta':'Библиотека референсов · Продукт и разработка',
     'spotlight.motion3d.meta':'Личная практика · Blender',
     'mobile.home.available':'Открыт','mobile.home.statYears':'Года','mobile.home.statProducts':'Продукта','mobile.home.statUsers':'Пользователя',
     'mobile.home.whatIDesign':'Чем занимаюсь','mobile.home.whatIDesignBody':'От discovery и продуктовых флоу до полированного UI, прототипов, дизайн-систем и передачи в разработку.',
@@ -1753,7 +1820,7 @@ const I18N={
     'spotlight.placeholder':'Zoek werk, over mij of contact…','spotlight.empty':'Niets gevonden. Probeer "werk", "vaardigheden" of "contact".',
     'spotlight.selectedWork.meta':'Bekijk alle cases','spotlight.about.meta':'Achtergrond, principes en tools','spotlight.skills.meta':'Design, code en dagelijkse tools',
     'spotlight.youhodler.meta':'Fintech · Productdesign','spotlight.nexa.meta':'12+ producten · Lead Product Designer',
-    'spotlight.wagmio.meta':'Crypto-educatie · UI/UX','spotlight.arctrade.meta':'Tradingplatform · Product & front-end','spotlight.maisonvael.meta':'Mode-e-commerce · Merk & front-end','spotlight.designscout.meta':'Referentiebibliotheek · Product & engineering',
+    'spotlight.wagmio.meta':'Crypto-educatie · UI/UX','spotlight.arctrade.meta':'Tradingplatform · Product & front-end','spotlight.maisonvael.meta':'Mode-e-commerce · Merk & front-end','spotlight.homeletter.meta':'Huurwoningen zoeken · Product, merk & website','spotlight.designscout.meta':'Referentiebibliotheek · Product & engineering',
     'spotlight.motion3d.meta':'Persoonlijke praktijk · Blender',
     'mobile.home.available':'Beschikbaar','mobile.home.statYears':'Jaar','mobile.home.statProducts':'Producten','mobile.home.statUsers':'Gebruikers',
     'mobile.home.whatIDesign':'Wat ik ontwerp','mobile.home.whatIDesignBody':'Van discovery en productflows tot verfijnde UI, prototypes, design systems en overdracht naar engineering.',
@@ -1781,6 +1848,7 @@ const PROJ_I18N={
     cherry:{sub:'Telegram Mini App · Токен-награды',tags:['Telegram Mini App','Дизайн токена','Геймификация','Web3']},
     arctrade:{sub:'Крипто-трейдинговая платформа · Next.js',tags:['Next.js','UI трейдинга','i18n и SEO','Дизайн-система']},
     maisonvael:{sub:'Люксовый fashion-магазин · Next.js',tags:['E-commerce','Айдентика','Арт-дирекшн с AI','Next.js']},
+    homeletter:{sub:'Поиск аренды в Бельгии · Продукт, бренд и сайт',tags:['Продуктовый дизайн','Айдентика','Веб-приложение','3D и моушн']},
     designscout:{sub:'Приватная библиотека референсов · Node.js',tags:['Продуктовый дизайн','Автоматизация','Node.js','Безопасность']},
     motion3d:{sub:'Личная практика · Blender',tags:['3D','Моушн-дизайн','Blender','Личное']}
   },
@@ -1793,6 +1861,7 @@ const PROJ_I18N={
     cherry:{sub:'Telegram Mini App · Tokenbeloningen',tags:['Telegram Mini App','Tokendesign','Gamification','Web3']},
     arctrade:{sub:'Crypto-tradingplatform · Next.js',tags:['Next.js','Trading-UI','i18n & SEO','Design system']},
     maisonvael:{sub:'Luxe mode-webshop · Next.js',tags:['E-commerce','Huisstijl','AI-artdirection','Next.js']},
+    homeletter:{sub:'Huurwoningen in België · Product, merk & website',tags:['Productdesign','Huisstijl','Webapp','3D & motion']},
     designscout:{sub:'Privé referentiebibliotheek · Node.js',tags:['Productdesign','Automatisering','Node.js','Beveiliging']},
     motion3d:{sub:'Persoonlijke praktijk · Blender',tags:['3D','Motion design','Blender','Persoonlijk']}
   }
@@ -2102,6 +2171,15 @@ const P = {
     link:{url:'https://maison-vael.vercel.app', label:'Open live store ↗', note:'Live on Vercel · concept store'},
     screens:['screens/maisonvael/cover.jpg','screens/maisonvael/home.jpg','screens/maisonvael/shop.jpg','screens/maisonvael/pdp.jpg','screens/maisonvael/story.jpg']
   },
+  homeletter:{
+    emoji:'h', bg:'#C9C0FF', logo:'screens/homeletter/icon.svg', mobileCover:'screens/homeletter/door.webp',
+    name:'Homeletter', period:'2026', role:'Product & Design Direction',
+    sub:'Rental Search in Belgium · Product, Brand & Website',
+    desc:'Product, brand and website for a rental search that writes to the owner in the owner’s language, and follows every answer up to the day of the visit.',
+    tags:[['Product Design','tb'],['Brand Identity','tp'],['Web App','tg'],['3D & Motion','ty']],
+    layout:'case', caseRenderer:'homeletter',
+    screens:['screens/homeletter/m-home.webp','screens/homeletter/home.webp','screens/homeletter/wall.webp']
+  },
   designscout:{
     emoji:'🔭', bg:'linear-gradient(135deg,#2b3a8f,#0b0d18)',
     name:'Design Scout', period:'2026', role:'Product Design & Engineering',
@@ -2194,6 +2272,70 @@ function renderArcTradeCase(mobile=false){
     </section>
     <div class="yh-case-note">Self-directed project — Next.js 16, TypeScript, Tailwind CSS 4. Front-end and marketing simulation only: no backend, no real order execution, no custody of funds.</div>
   </div>`;
+}
+
+function renderHomeletterCase(mobile=false){
+  const D='screens/homeletter/';
+  const phone=(src,cap)=>`<figure class="hl-phone"><img src="${D}${src}.webp" width="975" height="2110" alt="Homeletter on a phone: ${cap}" loading="lazy" decoding="async"><figcaption>${cap}</figcaption></figure>`;
+  const mock=(src,alt)=>`<img class="hl-m-${src}" src="${D}${src}.webp" width="1080" height="1920" alt="${alt}, 3D render" loading="lazy" decoding="async">`;
+  const text=(title,...p)=>`<section class="hl-text"><h3>${title}</h3>${p.map(x=>`<p>${x}</p>`).join('')}</section>`;
+  return `<div class="yh-case hl${mobile?' yh-mobile-case':''}">
+    <div class="hl-film">
+      ${mobile?'':`<img class="hl-film-side" src="${D}silk.webp" alt="" loading="lazy">`}
+      <div class="hl-film-main">
+        <video data-hl-film data-src="${D}${mobile?'film-mobile':'film'}.mp4" poster="${D}poster-name.jpg" width="1080" height="1920" muted loop playsinline preload="none" aria-label="Homeletter brand film, no sound"></video>
+        <button type="button" class="hl-toggle" aria-label="Play or pause the film"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3.5h2.4v9H4.5zM9.1 3.5h2.4v9H9.1z"/></svg></button>
+      </div>
+      ${mobile?'':`<img class="hl-film-side" src="${D}key.webp" alt="" loading="lazy">`}
+    </div>
+    <section class="hl-intro">
+      <h2>Find a home in Belgium. Your letter is already written.</h2>
+      <div class="hl-two">
+        <div><h3>Problem</h3><p>Renting in Belgium starts with a message to a stranger. A good home gets many messages on its first day. Dutch works in Flanders, French in Wallonia, both in Brussels. You write the same facts again for every home, then try to remember who answered.</p></div>
+        <div><h3>Solution</h3><p>Homeletter asks once who moves in. It finds the homes that fit, writes each letter from those facts, helps to send it, and turns the answer into the next step.</p></div>
+      </div>
+    </section>
+    <div class="hl-phones hl-lilac">${phone('m-feed','Homes that fit')}${phone('m-home','One of them')}${phone('m-letter','Its letter')}</div>
+    <div class="hl-half">
+      <div class="hl-phones hl-mint">${phone('m-answer','What they say')}</div>
+      <div class="hl-phones hl-sky">${phone('m-visits','When to go')}</div>
+    </div>
+    <figure class="hl-laptop"><div class="hl-screen"><img src="${D}home.webp" width="2000" height="1250" alt="Homeletter on a laptop: the list of homes with one home open" loading="lazy" decoding="async"></div><figcaption>The home and its letter sit side by side</figcaption></figure>
+    ${text('You fill in your facts once.','The letter for each home is written from them, so nothing in it is invented.')}
+    <img class="hl-form" src="${D}form.webp" width="1880" height="830" alt="The letter in Homeletter next to the contact form it fills in" loading="lazy" decoding="async">
+    ${text('The form fills itself. You press send.','A browser extension puts the letter there. It never presses send and it does not read other tabs.')}
+    <div class="hl-address">
+      <img src="${D}mailbox.webp" width="768" height="960" alt="A letterbox in a blue door" loading="lazy" decoding="async">
+      <section class="hl-text"><h3>Every letter gets its own address.</h3><p>When the agency answers that address, Homeletter knows which home it is about. So the service never needs to open anyone’s mailbox.</p></section>
+    </div>
+    <div class="hl-logo">
+      <div class="hl-logo-big"><img src="${D}h-ink.svg" alt="The Homeletter h"></div>
+      <section class="hl-text"><h3>An h with a roof.</h3><p>The shoulder of the letter falls like the side of a roof. That is the whole idea, and it still reads at sixteen pixels.</p>
+        <div class="hl-sizes" aria-hidden="true">${[64,40,24,16].map(s=>`<img src="${D}icon.svg" width="${s}" height="${s}" alt="">`).join('')}</div></section>
+    </div>
+    <figure class="hl-mocks"><div>
+      ${mock('wall','Pasted posters')}${mock('tote','Tote bag')}${mock('door','Front door')}${mock('sign','Shop sign')}${mock('banner','Banner')}${mock('billboard','Billboard')}${mock('seal','Wax seal')}${mock('cap','Cap')}
+    </div><figcaption>Brand mockups, 3D</figcaption></figure>
+    <dl class="hl-numbers"><div><dt>3</dt><dd>languages for letters</dd></div><div><dt>4</dt><dd>languages for the interface</dd></div><div><dt>15</dt><dd>letters a day at most, so nobody spams</dd></div><div><dt>117</dt><dd>pages on the website</dd></div></dl>
+    <div class="yh-case-note hl-note"><p>Made by Roman Oleksieienko: product and design direction. Code written with Claude. 7 to 24 December 2026. Web app, browser extension, website, logo and interface style. Working build, before the public launch.</p><p>Made in Belgium. The homes, the people and the agency on the screens are examples.</p></div>
+  </div>`;
+}
+// The film loads only once it is on screen, and stays a still when motion is reduced.
+let hlFilmObserver=null;
+function hlStill(){return window.matchMedia('(prefers-reduced-motion: reduce)').matches||(document.getElementById('mobile')?.classList.contains('reduce-motion')??false)}
+function hlPlay(v){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}
+function initHomeletterFilm(scope){
+  scope.querySelectorAll('[data-hl-film]:not([data-ready])').forEach(v=>{
+    v.setAttribute('data-ready','');v.muted=true;
+    const btn=v.parentElement.querySelector('.hl-toggle');
+    const sync=()=>btn.classList.toggle('is-playing',!v.paused);
+    v.addEventListener('play',sync);v.addEventListener('pause',sync);
+    btn.addEventListener('click',()=>{if(v.paused){v._stopped=false;hlPlay(v)}else{v._stopped=true;v.pause()}});
+    if(!('IntersectionObserver' in window))return;
+    if(!hlFilmObserver)hlFilmObserver=new IntersectionObserver(es=>es.forEach(e=>{const f=e.target;if(!f.isConnected){hlFilmObserver.unobserve(f);return}
+      if(e.isIntersecting){if(!f._stopped&&!hlStill())hlPlay(f)}else f.pause()}),{threshold:.15});
+    hlFilmObserver.observe(v);
+  });
 }
 
 function renderDesignScoutCase(mobile=false){
@@ -2396,7 +2538,7 @@ function renderCherryCase(mobile=false){
 }
 
 const CASE_RENDERERS={
-  youhodler:renderYouhodlerCase, arctrade:renderArcTradeCase, maisonvael:renderMaisonVaelCase, designscout:renderDesignScoutCase, nexa:renderNexaCase,
+  youhodler:renderYouhodlerCase, arctrade:renderArcTradeCase, maisonvael:renderMaisonVaelCase, homeletter:renderHomeletterCase, designscout:renderDesignScoutCase, nexa:renderNexaCase,
   wagmio:renderWagmioCase, coinflip:renderCoinflipCase, warriors:renderWarriorsCase, cherry:renderCherryCase,
   motion3d:renderMotion3DCase
 };
@@ -2419,6 +2561,7 @@ function releaseYouhodlerLotties(scope){
   scope.querySelectorAll('[data-yh-lottie]').forEach(container=>{container._yhLottie?.destroy();delete container._yhLottie});
 }
 function observeYouhodlerScrolls(scope=document){
+  initHomeletterFilm(scope);
   const stages=scope.querySelectorAll('.yh-scroll-stage');
   if(!stages.length||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(!('IntersectionObserver' in window)){stages.forEach(stage=>stage.classList.add('is-playing'));return}
@@ -2495,6 +2638,7 @@ function openProjectDesktop(key){
 
 // ── DESKTOP CASE CARDS ────────────────────────────────
 const DESK_CASES=[
+  {key:'homeletter',video:'screens/homeletter/film-mobile',mp4Only:true,center:true,poster:'screens/homeletter/poster-name.jpg',tilt:1.2},
   {key:'youhodler',img:'screens/youhodler/live-hero.png',tilt:-1.6},
   {key:'maisonvael',img:'screens/maisonvael/home.jpg',tilt:1.1},
   {key:'designscout',img:'screens/designscout/library.jpg',tilt:-1.2},
@@ -2508,11 +2652,11 @@ function renderDeskCases(){
   box.innerHTML=DESK_CASES.map(c=>{
     const p=P[c.key];
     const media=c.video
-      ?`<video muted loop playsinline preload="none" poster="${c.poster}"><source src="${c.video}.webm" type="video/webm"><source src="${c.video}.mp4" type="video/mp4"></video>`
+      ?`<video muted loop playsinline preload="none" poster="${c.poster}">${c.mp4Only?'':`<source src="${c.video}.webm" type="video/webm">`}<source src="${c.video}.mp4" type="video/mp4"></video>`
       :`<img src="${c.img}" alt="" loading="lazy" decoding="async">`;
     return `<button type="button" class="desk-case" data-case="${c.key}" style="--tilt:${c.tilt}deg" onclick="openProjectDesktop('${c.key}')" aria-label="${p.name} — ${projSub(c.key)}">
       <div class="desk-case-win"><div class="desk-case-bar"><i></i><i></i><i></i><span>${(p.period.match(/\d{4}/)||[''])[0]}</span></div>
-      <div class="desk-case-media${c.phone?' is-phone':''}">${media}<span class="desk-case-click"></span></div></div>
+      <div class="desk-case-media${c.phone?' is-phone':''}${c.center?' is-center':''}">${media}<span class="desk-case-click"></span></div></div>
       <div class="desk-case-name">${p.name}</div><div class="desk-case-sub">${projSub(c.key)}</div></button>`;
   }).join('');
   if(REDUCED.matches)return;
@@ -2745,7 +2889,7 @@ document.querySelectorAll('.win').forEach((w,i)=>w.style.zIndex=10+i);
 document.querySelectorAll('.di[role="button"]').forEach(item=>item.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();item.click()}}));
 
 // ── MOBILE (iOS Settings-style) ────────────────────────
-const MOBILE_GROUPS={work:['youhodler','nexa'],projects:['maisonvael','designscout','arctrade','motion3d','wagmio','coinflip','warriors','cherry']};
+const MOBILE_GROUPS={work:['youhodler','nexa'],projects:['homeletter','maisonvael','designscout','arctrade','motion3d','wagmio','coinflip','warriors','cherry']};
 
 const SKILLS_DATA=[
   {group:'Design', items:[['Figma',100,'Expert'],['Prototyping',83,'Advanced'],['Design Systems',75,'Advanced'],['UX Research',67,'Solid'],['Motion Design',58,'Solid']]},
@@ -3029,7 +3173,7 @@ function setCvLang(lang){
 renderCvDesktop(cvLang);
 syncCvLangButtons(cvLang);
 
-const MOBILE_MARKS={youhodler:'YH',nexa:'N',wagmio:'W',coinflip:'C',warriors:'WC',cherry:'CH',arctrade:'AT',maisonvael:'MV',designscout:'DS',motion3d:'3D'};
+const MOBILE_MARKS={youhodler:'YH',nexa:'N',wagmio:'W',coinflip:'C',warriors:'WC',cherry:'CH',arctrade:'AT',maisonvael:'MV',homeletter:'HL',designscout:'DS',motion3d:'3D'};
 const MOBILE_SHORT_PERIODS={youhodler:'2024–Now',nexa:'2021–24'};
 
 function mobRow(key,kind='project'){
