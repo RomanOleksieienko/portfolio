@@ -440,6 +440,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display'
 .presence-dot{width:6px;height:6px;border-radius:50%;background:#30d158;flex-shrink:0}
 .presence-dot.is-off{background:rgba(255,255,255,.3)}
 
+/* ── GAME (iframe lives only while it is open) ────────── */
+#win-game{width:min(1080px,calc(100vw - 80px));height:min(680px,calc(100vh - 170px));left:max(40px,calc(50vw - 540px));top:62px}
+.game-host{position:relative;flex:1;min-height:0;background:#070912;overflow:hidden}
+.game-host iframe,#game-m iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+#game-m{position:fixed;inset:0;z-index:100000;background:#070912}
+#game-m[hidden]{display:none}
+#game-m button{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));width:44px;height:44px;border:0;border-radius:50%;background:rgba(12,13,26,.66);color:#fff;font:500 22px/1 -apple-system,BlinkMacSystemFont,'Inter',sans-serif;cursor:pointer}
 /* ── GUESTBOOK ────────────────────────────────────────── */
 .gb-form{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-bottom:.5px solid rgba(255,255,255,.1)}
 .gb-form input,.gb-form textarea{appearance:none;border:.5px solid rgba(255,255,255,.16);border-radius:9px;background:rgba(0,0,0,.22);color:rgba(255,255,255,.92);font:400 13px/1.4 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',sans-serif;padding:8px 10px;resize:none}
@@ -1253,6 +1260,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
         <div class="sb-row" onclick="toggleWin('win-mail')"><img src="icons/Mail.svg"><span data-i18n="common.contact">Contact</span></div>
         <div class="sb-row" onclick="toggleWin('win-cv')"><img src="icons/document.png">Resume</div>
         <div class="sb-row" onclick="toggleWin('win-guestbook')"><img src="icons/apps/messages.svg"><span data-i18n="guestbook.title">Guestbook</span></div>
+        <div class="sb-row" onclick="toggleWin('win-game')"><img src="icons/game.png"><span data-i18n="game.title">Ghent night drive</span></div>
       </div>
       <div class="fc" id="fc"></div>
     </div>
@@ -1463,6 +1471,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
       <button class="spotlight-result" type="button" data-search="contact email work together mail" onclick="runSpotlight('window','win-mail')"><img src="icons/apps/mail.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="common.contact">Contact</span><span class="spotlight-result-meta">contact@oleksieienko.com</span></span></button>
       <button class="spotlight-result" type="button" data-search="resume cv download experience pdf" onclick="runSpotlight('window','win-cv')"><img src="icons/document.png" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Resume</span><span class="spotlight-result-meta">Download CV · EN / NL / RU</span></span></button>
       <button class="spotlight-result" type="button" data-search="guestbook comment leave a note message" onclick="runSpotlight('window','win-guestbook')"><img src="icons/apps/messages.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="guestbook.title">Guestbook</span><span class="spotlight-result-meta" data-i18n="guestbook.spotlightMeta">Leave a public note</span></span></button>
+      <button class="spotlight-result" type="button" data-search="game play arcade car drive race ghent игра гонка spel" onclick="runSpotlight('window','win-game')"><img src="icons/game.png" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="game.title">Ghent night drive</span><span class="spotlight-result-meta" data-i18n="game.meta">Small arcade game</span></span></button>
       <div class="spotlight-empty" id="spotlight-empty" hidden data-i18n="spotlight.empty">Nothing found. Try “work”, “skills” or “contact”.</div>
     </div>
   </div>
@@ -1476,6 +1485,17 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
   <div class="di" role="img" aria-label="Codex" title="Codex"><img class="tech-app" src="icons/tools/codex-dock.png" alt=""><div class="di-tip" data-i18n="dock.codexTip">Codex · product engineering</div></div>
   <div class="di" role="img" aria-label="Adobe Photoshop" title="Adobe Photoshop"><img class="tech-app" src="icons/tools/photoshop.svg" alt=""><div class="di-tip" data-i18n="dock.psTip">Photoshop · image craft</div></div>
   <div class="di" role="img" aria-label="Adobe Illustrator" title="Adobe Illustrator"><img class="tech-app" src="icons/tools/illustrator.svg" alt=""><div class="di-tip" data-i18n="dock.aiTip">Illustrator · vector craft</div></div>
+  <div class="di" role="button" tabindex="0" aria-label="Ghent night drive" title="Ghent night drive" onclick="toggleWin('win-game')"><img class="tech-app" src="icons/game.png" alt=""><div class="di-tip" data-i18n="dock.gameTip">Ghent night drive · play</div></div>
+</div>
+
+<!-- ══ GAME WINDOW ══ -->
+<div class="win" id="win-game" style="display:none">
+  <div class="wh">
+    <div class="tl tl-r" onclick="closeWin('win-game')"></div>
+    <div class="tl tl-y"></div><div class="tl tl-g"></div>
+    <div class="wh-title" data-i18n="game.title">Ghent night drive</div>
+  </div>
+  <div class="game-host" id="game-host"></div>
 </div>
 
 <!-- ══ GUESTBOOK WINDOW ══ -->
@@ -1588,6 +1608,10 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
               <img class="ios-row-icon-img" src="icons/apps/messages.svg" alt="">
               <span class="ios-row-label" data-i18n="guestbook.title">Guestbook</span><span class="ios-chev" aria-hidden="true"></span>
             </button>
+            <button type="button" class="ios-row tappable" onclick="openMobileGame()">
+              <img class="ios-row-icon-img" src="icons/game.png" alt="">
+              <span class="ios-row-label" data-i18n="game.title">Ghent night drive</span><span class="ios-chev" aria-hidden="true"></span>
+            </button>
           </div>
 
           <div class="ios-group-label" data-i18n="mobile.home.preferences">Preferences</div>
@@ -1622,6 +1646,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
   <div class="ios-home-indicator"></div>
 </div>
 
+<div id="game-m" hidden></div>
 <script src="animations/vendor/lottie.min.js"></script>
 <script>
 // ── LOCK SCREEN → PERSONAL DESKTOP ────────────────────────
@@ -1719,6 +1744,7 @@ const I18N={
     'lock.unlock':'Click to enter','lock.footer':'Portfolio OS · press any key','lock.aria':"Enter Roman's portfolio",
     'languages.nativeCap':'Native','languages.fluentCap':'B2','languages.learningCap':'A1 · Learning',
     'mobile.home.title':"Hi, I'm Roman",
+    'game.title':'Ghent night drive','game.meta':'Small arcade game','dock.gameTip':'Ghent night drive · play','game.close':'Close',
     'guestbook.title':'Guestbook','guestbook.namePlaceholder':'Your name','guestbook.messagePlaceholder':'Leave a note…',
     'guestbook.send':'Send','guestbook.sending':'Sending…','guestbook.loading':'Loading…','guestbook.empty':'Be the first to leave a note.',
     'guestbook.error':"Couldn't load the guestbook.",'guestbook.sendError':"Couldn't send — try again.",'guestbook.spotlightMeta':'Leave a public note'
@@ -1788,6 +1814,7 @@ const I18N={
     'lock.unlock':'Нажмите, чтобы войти','lock.footer':'Portfolio OS · нажмите любую клавишу','lock.aria':'Войти в портфолио Романа',
     'languages.nativeCap':'Родной','languages.fluentCap':'B2','languages.learningCap':'A1 · Учу',
     'mobile.home.title':'Привет, я Роман',
+    'game.title':'Ночной Гент','game.meta':'Маленькая аркада','dock.gameTip':'Ночной Гент · поиграть','game.close':'Закрыть',
     'guestbook.title':'Гостевая книга','guestbook.namePlaceholder':'Твоё имя','guestbook.messagePlaceholder':'Оставь заметку…',
     'guestbook.send':'Отправить','guestbook.sending':'Отправка…','guestbook.loading':'Загрузка…','guestbook.empty':'Будь первым, кто оставит заметку.',
     'guestbook.error':'Не удалось загрузить гостевую книгу.','guestbook.sendError':'Не получилось отправить — попробуй ещё раз.','guestbook.spotlightMeta':'Оставить публичную заметку'
@@ -1857,6 +1884,7 @@ const I18N={
     'lock.unlock':'Klik om te starten','lock.footer':'Portfolio OS · druk op een toets','lock.aria':"Start Romans portfolio",
     'languages.nativeCap':'Moedertaal','languages.fluentCap':'B2','languages.learningCap':'A1 · Leren',
     'mobile.home.title':'Hoi, ik ben Roman',
+    'game.title':'Nachtrit door Gent','game.meta':'Klein arcadespel','dock.gameTip':'Nachtrit door Gent · spelen','game.close':'Sluiten',
     'guestbook.title':'Gastenboek','guestbook.namePlaceholder':'Je naam','guestbook.messagePlaceholder':'Laat een berichtje achter…',
     'guestbook.send':'Versturen','guestbook.sending':'Versturen…','guestbook.loading':'Laden…','guestbook.empty':'Wees de eerste die een berichtje achterlaat.',
     'guestbook.error':'Kon het gastenboek niet laden.','guestbook.sendError':'Versturen mislukt — probeer opnieuw.','guestbook.spotlightMeta':'Laat een openbaar berichtje achter'
@@ -2910,6 +2938,7 @@ const UISound=(()=>{
 })();
 
 function closeWin(id){
+  if(id==='win-game')stopGame();
   const el=document.getElementById(id);
   UISound.close();
   el.style.transition='transform .13s ease-in,opacity .13s';
@@ -2921,6 +2950,7 @@ function openWin(id){
   if(el.style.display==='none'||getComputedStyle(el).display==='none'){
     UISound.open();
     el.style.display='flex';front(el);
+    if(id==='win-game')startGame(document.getElementById('game-host'));
     el.style.transform='scale(.92)';el.style.opacity='0';el.style.transition='';
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
       el.style.transition='transform .2s cubic-bezier(.34,1.56,.64,1),opacity .16s';
@@ -3620,6 +3650,40 @@ mobileDetail.addEventListener('touchend',e=>{
   mobileSwipeStart=null;
 },{passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileDetail()});
+
+// ── GAME (game/ is a separate page; source: chart-racer) ─
+let gameFrame=null;
+function startGame(host){
+  stopGame();
+  gameFrame=document.createElement('iframe');
+  gameFrame.title=tr('game.title');
+  gameFrame.src='game/index.html?lang='+LANG;
+  gameFrame.onload=()=>gameFrame?.focus();
+  host.prepend(gameFrame);
+}
+function stopGame(){gameFrame?.remove();gameFrame=null}
+function openMobileGame(){
+  const host=document.getElementById('game-m'),close=document.createElement('button');
+  close.type='button';close.textContent='×';close.setAttribute('aria-label',tr('game.close'));close.onclick=closeMobileGame;
+  host.replaceChildren(close);host.hidden=false;
+  startGame(host);
+  trackEvent('window_open',{key:'win-game'});
+}
+function closeMobileGame(){stopGame();document.getElementById('game-m').hidden=true}
+addEventListener('message',e=>{
+  if(!gameFrame||e.origin!==location.origin||e.source!==gameFrame.contentWindow||e.data?.game!=='ghent')return;
+  const {do:action,key,text}=e.data,mobile=!document.getElementById('game-m').hidden;
+  if(action==='case'&&!Object.hasOwn(P,key))return;
+  if(!['case','comment','close'].includes(action))return;
+  mobile?closeMobileGame():closeWin('win-game');
+  if(action==='case')mobile?openMobileDetail('project',key):openProjectDesktop(key);
+  if(action==='comment'){
+    mobile?openMobileDetail('guestbook'):openWin('win-guestbook');
+    const suf=mobile?'-m':'',msg=document.getElementById('gb-message'+suf);
+    if(!msg.value.trim())msg.value=String(text||'').slice(0,120);
+    document.getElementById('gb-name'+suf).focus();
+  }
+});
 
 // ── GUESTBOOK (Cloudflare Worker + KV) ──────────────────
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}

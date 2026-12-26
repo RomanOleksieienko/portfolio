@@ -17,6 +17,7 @@ cp -R "$project_dir/images" "$build_dir/client/images"
 cp -R "$project_dir/screens" "$build_dir/client/screens"
 cp -R "$project_dir/animations" "$build_dir/client/animations"
 cp -R "$project_dir/wallpaper" "$build_dir/client/wallpaper"
+cp -R "$project_dir/game" "$build_dir/client/game"
 
 cp "$project_dir/worker/index.js" "$build_dir/server/index.js"
 cp "$project_dir/worker/wrangler.json" "$build_dir/server/wrangler.json"
