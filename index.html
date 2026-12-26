@@ -1143,6 +1143,15 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .hl-open .hl-intro{margin:0!important;padding-left:8px}.hl-open .hl-intro h2{font-size:clamp(26px,4cqi,36px);line-height:1.1;margin-bottom:26px}.hl-open .hl-intro h3{margin:0 0 6px}.hl-open .hl-intro p+h3{margin-top:18px}
 .fc.cs .m3d{display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--g)}.fc.cs .m3d>*{grid-column:1/-1}.fc.cs .m3d>.yh-capture~.yh-capture{grid-column:auto;margin-bottom:28px!important}.fc.cs .m3d>.yh-capture~.yh-capture>video{aspect-ratio:4/5;object-fit:cover}
 /* Argentina */
+.ar b{font-weight:600;color:var(--hl-ink)}
+.ar-scenes{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:28px var(--hl-gap,24px)}.ar-scenes .is-big{grid-column:1/-1}.ar-scenes video{width:100%;height:auto;border-radius:22px;background:#0a0f18}
+.ar-scenes>.hl-toggle{left:14px;right:auto;top:14px;bottom:auto;color:#fff;background:rgba(20,24,34,.8)}
+.ar-wall-view{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;height:min(620px,72cqi);padding:0 14px;border-radius:24px;overflow:hidden;background:#0a0f18;contain:paint}
+.ar-col{min-width:0}.ar-col>div{display:flex;flex-direction:column;animation:ar-drift 64s linear infinite;will-change:transform}.ar-col.is-up>div{animation-direction:reverse;animation-duration:78s}
+.ar .ar-col img{width:100%;height:auto;border-radius:14px;margin-bottom:14px}@keyframes ar-drift{to{transform:translate3d(0,-50%,0)}}
+.ar-wall.is-paused .ar-col>div,.reduce-motion .ar-col>div{animation-play-state:paused}.ar-wall .hl-toggle{left:14px;right:auto;color:#fff;background:rgba(20,24,34,.8)}
+.yh-mobile-case .ar-wall-view{grid-template-columns:1fr 1fr;height:460px;gap:10px;padding:0 10px}.yh-mobile-case .ar-col:nth-child(3){display:none}.yh-mobile-case .ar-scenes{gap:18px 12px}.yh-mobile-case .ar-scenes>.hl-toggle{left:8px;top:8px}.yh-mobile-case .hl-text p+p{margin-top:12px}.yh-mobile-case .ar>figure figcaption,.yh-mobile-case .ar-scenes figcaption{text-align:left}.yh-mobile-case .ar-scenes video{border-radius:14px}
+@media(prefers-reduced-motion:reduce){.ar-col>div{animation:none}.ar-wall .hl-toggle{display:none}}
 .fc.cs .yh-case .ar{margin:0}.fc.cs .ar>*{margin:0 0 var(--v)!important}.fc.cs .ar>.hl-text{margin-bottom:28px!important}.fc.cs .ar .ar-head{max-width:none;display:grid;grid-template-columns:1fr 1fr;column-gap:var(--g);margin-bottom:28px!important}.fc.cs .ar-head h3{font-size:clamp(28px,4.4cqi,38px)!important;margin:0!important}
 .ar-pair{gap:var(--hl-gap)}.ar-out{max-width:none;gap:var(--hl-gap)}.ar-out>div{aspect-ratio:1/1.12;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#9cd0f7,#dff0fd);padding:12% 0 0;display:flex;justify-content:center}.ar-out>div img{width:62%;height:max-content;border-radius:26px;box-shadow:0 24px 60px rgba(20,60,110,.28)}
 @container case (max-width:640px){
@@ -1979,7 +1988,7 @@ const I18N={
 };
 const PROJ_I18N={
   ru:{
-    youhodler:{sub:'Швейцарский Web3-финтех · Сайт, Growth и CRM',tags:['Веб-дизайн','Моушн','Growth-креатив','CRM']},
+    youhodler:{sub:'YouHodler Аргентина · Сайт, моушн и кампании',tags:['Веб-дизайн','Моушн','3D','Кампании']},
     nexa:{sub:'Агентство · 12+ продуктов · от джуна до лида',tags:['Продуктовый дизайн','20M+ пользователей','Web и Mobile','Бренд']},
     wagmio:{sub:'Крипто-образование · Web и App',tags:['Крипто','Айдентика','Web-приложение','Образование']},
     coinflip:{sub:'Концепт крипто-кошелька · Сайт, приложение и игра',tags:['Продуктовый дизайн','Веб-приложение','3D','Next.js']},
@@ -1992,7 +2001,7 @@ const PROJ_I18N={
     motion3d:{sub:'Личная практика · Blender',tags:['3D','Моушн-дизайн','Blender','Личное']}
   },
   nl:{
-    youhodler:{sub:'Zwitserse Web3-fintech · Website, Growth & CRM',tags:['Webdesign','Motion','Growth creative','CRM']},
+    youhodler:{sub:'YouHodler Argentinië · Web, motion en campagnes',tags:['Webdesign','Motion','3D','Campagnes']},
     nexa:{sub:'Bureau · 12+ producten · van junior tot lead',tags:['Productdesign','20M+ gebruikers','Web & Mobile','Merk']},
     wagmio:{sub:'Crypto-educatie · Web & App',tags:['Crypto','Huisstijl','Webapp','Educatie']},
     coinflip:{sub:'Concept voor een cryptowallet · Site, app en game',tags:['Productdesign','Webapp','3D','Next.js']},
@@ -2237,12 +2246,12 @@ const P = {
     emoji:'💰', bg:'linear-gradient(135deg,#0f3460,#16213e)',
     logo:'images/youhodler-logo.svg',
     name:'YouHodler', period:'May 2024 – Present', role:'UX/UI Designer & Design Lead',
-    sub:'Swiss Web3 Fintech · Website, Growth & CRM',
-    desc:'Product design for YouHodler across a ground-up website redesign and the wider growth ecosystem around it. I designed responsive web experiences, API-connected modules, motion and interaction, social and paid-media creatives, story formats, and CRM email campaigns supporting three app products.',
-    tags:[['Web Design','to'],['Motion','tb'],['Growth Creative','tp'],['CRM','tg']],
+    sub:'YouHodler Argentina · Web, motion and campaigns',
+    desc:'YouHodler is a Swiss crypto company, and youhodler.ar is its site for Argentina. I redesigned the exchange page and the CVU page, designed the page for paying with QR, and made the animations and campaigns around them.',
+    tags:[['Web Design','to'],['Motion','tb'],['3D','tp'],['Campaigns','tg']],
     layout:'case', caseRenderer:'youhodler',
-    mobileCover:'screens/youhodler/live-mobile-hero.png',
-    screens:['screens/youhodler/live-hero.png','screens/youhodler/live-products.png','screens/youhodler/live-platform.png']
+    mobileCover:'screens/films/scene-orbit.webp',
+    screens:['screens/films/desk-ar-cvu.webp','screens/films/desk-ar-exchange.webp','screens/films/desk-ar-home.webp']
   },
   nexa:{
     emoji:'🏢', bg:'linear-gradient(135deg,#1e1b4b,#312e81)',
@@ -2264,7 +2273,7 @@ const P = {
     screens:['screens/wagmio_brand.png']
   },
   coinflip:{
-    emoji:'🪙', bg:'linear-gradient(135deg,#7c2d12,#1c0a00)',
+    emoji:'🪙', bg:'linear-gradient(135deg,#7c2d12,#1c0a00)', logo:'images/coinflip-logo.svg',
     name:'CoinFlip', period:'2024 / 2026', role:'Product Designer & Builder',
     sub:'Crypto wallet concept · Site, app and game',
     desc:'A crypto wallet concept I designed in 2024 and rebuilt in 2026 as a live site: a working wallet, a 3D coin game and a board for notes.',
@@ -2346,56 +2355,49 @@ function siteFilm(mobile,name,address,bg,caption){
   return `<figure class="sf${mobile?' is-m':''}" style="--sf:${bg}"><div class="sf-stage">
     ${mobile?'':`<div class="sf-win"><div class="sf-bar" aria-hidden="true"><i></i><i></i><i></i><span>${address}</span></div>${film('desk',1280,800)}</div>`}
     <div class="sf-phone">${film('phone',480,1038)}</div>
-    <button type="button" class="hl-toggle" aria-label="Play or pause the recording"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3.5h2.4v9H4.5zM9.1 3.5h2.4v9H9.1z"/></svg></button></div><figcaption>${caption}</figcaption></figure>`;
+    ${FILM_BUTTON('Play or pause the recording')}</div><figcaption>${caption}</figcaption></figure>`;
 }
+const FILM_BUTTON=(label,extra='')=>`<button type="button" class="hl-toggle" aria-label="${label}"${extra}><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3.5h2.4v9H4.5zM9.1 3.5h2.4v9H9.1z"/></svg></button>`;
+const YH_WALL=[[['home-00',640,352],['home-03',640,670],['cvu-05',640,784],['home-05',640,382],['cvu-06',640,938]],[['home-01',640,382],['cvu-04',640,784],['home-06',640,670],['qr',640,412]],[['home-04',640,670],['home-02',640,382],['cvu-03',640,854],['home-07',640,670]]];
 function renderYouhodlerCase(mobile=false){
-  const captures=[
-    ['screens/youhodler/live-mobile-hero.png','Homepage & conversion','Mobile'],
-    ['screens/youhodler/live-mobile-products.png','Product discovery','MultiHODL'],
-    ['screens/youhodler/live-mobile-platform.png','All-in-One Platform','Mobile system']
-  ];
-  const capture=([src,title,meta])=>`<figure class="yh-capture"><img src="${src}" alt="YouHodler ${title}" loading="lazy"><figcaption><strong>${title}</strong><span>${meta}</span></figcaption></figure>`;
-  const mobileCapture=index=>mobile?capture(captures[index]):'';
-  const desktopScroll=mobile?'':`<figure class="yh-capture yh-scroll-capture"><div class="yh-scroll-stage" role="img" aria-label="Smooth auto-scrolling exact capture of youhodler.com"><img class="yh-scroll-page" src="screens/youhodler/live-fullpage.jpg" alt="" loading="lazy" decoding="async" draggable="false"><div class="yh-scroll-header" aria-hidden="true"></div><div class="yh-scroll-track" aria-hidden="true"><span class="yh-scroll-thumb"></span></div></div><figcaption><strong>youhodler.com — top to bottom</strong><span>26 sec · CSS auto-scroll</span></figcaption></figure>`;
-  const promoMotion=mobile?'':`<figure class="yh-motion"><div class="yh-motion-stage yh-promo-stage" aria-label="YouHodler promotional carousel animation"><div class="yh-promo-track"><section class="yh-promo-slide yh-promo-slide-uma"><img src="animations/youhodler/uma-graphic.svg" alt="" loading="lazy"><div class="yh-promo-slide-copy"><h4>Get your Universal Money Address (UMA) Now</h4><p>UMA enables seamless and secure global payments with instant, cost-effective transactions in both fiat and cryptocurrency.</p><span class="yh-promo-action">Sign up ↗</span></div></section><section class="yh-promo-slide yh-promo-slide-miner"><div class="yh-promo-slide-copy"><h4>Discover <em>Cloud Miner</em></h4><p>Access a simplified way to earn rewards with Cloud Miner, without the complexity of traditional mining operations.</p><span class="yh-promo-action">Learn more ↗</span></div><img src="animations/youhodler/cloud-miner.avif" alt="" loading="lazy"></section></div></div><figcaption><strong>Campaign carousel</strong><span>UMA · Cloud Miner · 750 ms transition</span></figcaption></figure>`;
-  return `<div class="yh-case${mobile?' yh-mobile-case':''}">
-    <div class="yh-source-bar"><span>Exact captures from the current product</span><a href="https://www.youhodler.com/" target="_blank" rel="noreferrer">Open YouHodler ↗</a></div>
-    ${desktopScroll}
-    <section class="yh-story yh-story-intro">
-      <div class="yh-story-kicker">UX/UI Designer &amp; Design Lead · May 2024 — Present</div><h3>Designing YouHodler’s web and growth experience</h3>
-      <p>I own the website design roadmap end-to-end — experience design, visual execution, motion, campaign production, and close collaboration with the teams bringing the work into production, backed by A/B tests and analytics.</p>
-    </section>
-    ${mobileCapture(0)}
-    <section class="yh-story">
-      <h3>Rebuilding the website from the ground up</h3>
-      <p>We completely rethought YouHodler’s website and rebuilt its pages from the foundation, then led the migration of the marketing site from Webflow (no-code) to a custom-coded stack. I designed the information hierarchy, responsive layouts, reusable page sections, and interaction states, then worked with engineering on API-connected modules and implementation details.</p>
-    </section>
-    ${mobileCapture(1)}
-    ${siteFilm(mobile,'com-multihodl','youhodler.com/multi-hodl','linear-gradient(160deg,#2b2f3a,#0c0e14)','The MultiHODL page from top to bottom')}
-    ${siteFilm(mobile,'com-cash','youhodler.com/get-cash','linear-gradient(160deg,#c9d8f5,#8fb0ec)','The Get Cash page from top to bottom')}
-    <div class="hl cf2 ar">
-      <section class="ar-head"><h3>YouHodler Argentina</h3><p>In Argentina people hold pesos and think in dollars. So the local site talks about pesos first, crypto second. I designed the page for the CVU, the local account number, and the page for exchange. The words are plain and the screens come from the real app.</p></section>
-      ${siteFilm(mobile,'ar-cvu','youhodler.ar/cvu','linear-gradient(160deg,#1b3cff,#0a1a7a)','The CVU page from top to bottom')}
-      <img class="ar-wide" src="screens/youhodler/ar/cvu-account.webp" alt="One account for pesos and USDT, a section of the CVU page" loading="lazy" decoding="async">
-      <div class="hl-phones cf2-stage ar-stage">${[['The first screen'],['One account'],['What you can do next']].map(([c],i)=>`<figure class="hl-phone"><img src="screens/youhodler/ar/m-${i}.webp" width="780" height="1688" alt="The CVU page on a phone: ${c}" loading="lazy" decoding="async"><figcaption>${c}</figcaption></figure>`).join('')}</div>
-      <section class="hl-text"><h3>The exchange page</h3><p>Dark, quiet panels with small scenes made from the app’s own interface. This page became the style for the pages that came after it.</p></section>
-      ${siteFilm(mobile,'ar-exchange','youhodler.ar/exchange','linear-gradient(160deg,#12a67c,#063d33)','The exchange page from top to bottom')}
-      <div class="ar-pair"><img src="screens/youhodler/ar/exchange-globe.webp" alt="A panel of the exchange page with a green horizon" loading="lazy" decoding="async"><img src="screens/youhodler/ar/exchange-easy.webp" alt="The converter scene on the exchange page" loading="lazy" decoding="async"></div>
-      <section class="hl-text"><h3>The same story outside the site</h3><p>App store screens in Spanish, and a Christmas campaign for paying with QR. In Argentina Christmas is in summer, so the 3D scene is a warm evening on a patio.</p></section>
-      <div class="ar-out"><div><img src="screens/youhodler/ar/store-cvu.webp" alt="App store screen: load pesos to your CVU and buy USDT" loading="lazy" decoding="async"></div><div><img src="screens/youhodler/ar/store-qr.webp" alt="App store screen: pay with QR and get 10% back in USDT" loading="lazy" decoding="async"></div></div>
-      <figure><img class="ar-wide" src="screens/youhodler/ar/patio.webp" alt="Phone with the app, a QR card and a Christmas tree on a patio table" loading="lazy" decoding="async"><figcaption>Campaign image, 3D</figcaption></figure>
+  const text=(title,...p)=>`<section class="hl-text"><h3>${title}</h3>${p.map(x=>`<p>${x}</p>`).join('')}</section>`;
+  const film=(src,w,h,label)=>`<video data-hl-film data-src="screens/films/${src}.mp4" poster="screens/films/${src}.webp" width="${w}" height="${h}" muted loop playsinline preload="none" aria-label="${label}, no sound"></video>`;
+  const scene=(name,title,big)=>`<figure${big?' class="is-big"':''}>${film('scene-'+name,big?1280:880,big===2?492:big?614:520,title)}<figcaption>${title}</figcaption></figure>`;
+  const phone=(i,c)=>`<figure class="hl-phone"><img src="screens/youhodler/ar/m-${i}.webp" width="780" height="1688" alt="The CVU page on a phone: ${c}" loading="lazy" decoding="async"><figcaption>${c}</figcaption></figure>`;
+  const shots=c=>c.map(([n,w,h])=>`<img src="screens/youhodler/wall/${n}.webp" width="${w}" height="${h}" alt="" loading="lazy" decoding="async">`).join('');
+  return `<div class="yh-case${mobile?' yh-mobile-case':''}"><div class="hl cf2 ar">
+    ${siteFilm(mobile,'ar-home','youhodler.ar','linear-gradient(160deg,#2f6bff,#0b1f7a)','The home page of youhodler.ar from top to bottom')}
+    ${text('What I worked on','<b>The exchange page.</b> A full redesign, block by block: the converter, the rates, the ways to pay and ten small animated scenes.','<b>The CVU page.</b> A CVU is the account number people in Argentina use to move pesos. The page explains it and shows the way from pesos to USDT.','<b>The QR cashback page.</b> A promo for paying in shops with a QR code: a 3D phone, the steps on real app screens and a calculator.','<b>Motion and campaigns.</b> 3D films and banners, App Store screens in six languages, a Christmas campaign, Instagram and Meta ads, and emails.')}
+    ${text('Pesos first, crypto second','In Argentina people hold pesos and think in dollars. So the pages start with pesos and use plain words, and the screens come from the real app.')}
+    ${text('The exchange page','Dark, quiet panels with real parts of the app. This page became the style for the pages after it.')}
+    ${siteFilm(mobile,'ar-exchange','youhodler.ar/exchange','linear-gradient(160deg,#12a67c,#063d33)','The exchange page from top to bottom')}
+    ${text('Ten scenes, one idea each','Each benefit on the page has a small scene instead of a picture. You see what happens: a payment goes through, the costs become clear, a transfer lands in another city.')}
+    <div class="ar-scenes" data-films>
+      ${scene('burst','Every pair in one place',1)}
+      ${scene('orbit','More than 100 coins')}${scene('radar','Safe transactions')}
+      ${scene('cards','Pay by card')}${scene('wallet','Apple Pay and Google Pay')}
+      ${scene('cvu','Pay in pesos with a CVU',2)}
+      ${scene('scan','No hidden costs')}${scene('map','Pesos between cities')}
+      ${scene('convert','The live converter',2)}
+      ${scene('trust','Why people can trust it',1)}
+      ${FILM_BUTTON('Play or pause the scenes')}
     </div>
-    <section class="yh-story">
-      <h3>Creating for social and paid acquisition</h3>
-      <p>I produced campaign banners and story formats for YouHodler’s Instagram pages, Meta Ads, and other acquisition channels, and translated launches into on-site promotional modules. The system could adapt to products, offers, markets, and multiple content formats without losing the brand.</p>
-    </section>
-    ${promoMotion}
-    ${mobileCapture(2)}
-    <section class="yh-story">
-      <h3>Connecting CRM and the wider product ecosystem</h3>
-      <p>I also designed lifecycle and promotional email assets for the CRM team and supported creative needs across YouHodler’s three app products. This connected the website, app communication, social channels, paid campaigns, and retention messaging through one coherent visual direction.</p>
-    </section>
-    <div class="yh-case-note">Argentina, MultiHODL and Get Cash pages recorded from the live sites in December 2026, without the temporary service notices. The rest is captured directly from youhodler.com. Desktop uses one continuous site capture and mobile uses the original responsive views; the campaign carousel is rebuilt from real production assets and copy (UMA, Cloud Miner), not a screen capture.</div>
+    ${text('The CVU page','Three steps from a bank transfer to USDT, then one account for both.')}
+    ${siteFilm(mobile,'ar-cvu','youhodler.ar/cvu','linear-gradient(160deg,#1b3cff,#0a1a7a)','The CVU page from top to bottom')}
+    <div class="hl-phones cf2-stage ar-stage">${phone(0,'The first screen')}${phone(1,'One account')}${phone(2,'What you can do next')}</div>
+    ${text('The QR cashback page','Scan, pay, get 10% back. The phone in the first screen does exactly that, so the promo is clear before you read the rules.')}
+    ${siteFilm(mobile,'ar-qr','youhodler.ar/promos/qr-cashback','linear-gradient(160deg,#0f8f78,#06231f)','The QR cashback page from top to bottom')}
+    <figure class="ar-wall"><div class="ar-wall-view" role="img" aria-label="Blocks from youhodler.ar moving slowly: rewards, trading, wallet, loans, levels and QR payments">${YH_WALL.map((c,i)=>`<div class="ar-col${i%2?' is-up':''}"><div>${shots(c)}${shots(c)}</div></div>`).join('')}${FILM_BUTTON('Play or pause the moving blocks',` onclick="this.closest('.ar-wall').classList.toggle('is-paused',this.classList.contains('is-playing'));this.classList.toggle('is-playing')"`).replace('hl-toggle','hl-toggle is-playing')}</div><figcaption>Blocks from youhodler.ar</figcaption></figure>
+    ${text('Outside the site','The same payment story in motion, on the App Store and in ads. In Argentina Christmas is in summer, so the campaign scene is a warm evening on a patio.')}
+    <div class="ar-scenes" data-films>
+      <figure>${film('motion-qr',1280,720,'Paying with a QR code in the app, 3D film')}<figcaption>Paying with QR, 3D film</figcaption></figure>
+      <figure>${film('motion-rubik',1280,720,'A cube with coins and the flag of Argentina, 3D banner')}<figcaption>Trading in pesos, 3D banner</figcaption></figure>
+      ${FILM_BUTTON('Play or pause the films')}
+    </div>
+    <div class="ar-out"><div><img src="screens/youhodler/ar/store-cvu.webp" alt="App store screen: load pesos to your CVU and buy USDT" loading="lazy" decoding="async"></div><div><img src="screens/youhodler/ar/store-qr.webp" alt="App store screen: pay with QR and get 10% back in USDT" loading="lazy" decoding="async"></div></div>
+    <figure><img class="ar-wide" src="screens/youhodler/ar/patio.webp" alt="Phone with the app, a QR card and a Christmas tree on a patio table" loading="lazy" decoding="async"><figcaption>Campaign image, 3D</figcaption></figure>
+    </div>
+    <div class="yh-case-note">Recorded on youhodler.ar in December 2026, without the temporary service notices. The site is made by a team.</div>
   </div>`;
 }
 
@@ -2484,8 +2486,8 @@ function hlPlay(v){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}
 function initHomeletterFilm(scope){
   scope.querySelectorAll('[data-hl-film]:not([data-ready])').forEach(v=>{
     v.setAttribute('data-ready','');v.muted=true;
-    const btn=v.closest('.sf-stage,.hl-film-main').querySelector('.hl-toggle');
-    const sync=()=>btn.classList.toggle('is-playing',!v.paused);
+    const box=v.closest('.sf-stage,.hl-film-main,[data-films]'),btn=box.querySelector('.hl-toggle');
+    const sync=()=>btn.classList.toggle('is-playing',[...box.querySelectorAll('video')].some(x=>!x.paused));
     v.addEventListener('play',sync);v.addEventListener('pause',sync);
     btn.addEventListener('click',()=>{if(!btn.classList.contains('is-playing')){v._stopped=false;hlPlay(v)}else{v._stopped=true;v.pause()}});
     if(!('IntersectionObserver' in window))return;
@@ -2805,7 +2807,7 @@ function openProjectDesktop(key){
 // ── DESKTOP CASE CARDS ────────────────────────────────
 const DESK_CASES=[
   {key:'homeletter',video:'screens/homeletter/film-mobile',mp4Only:true,center:true,poster:'screens/homeletter/poster-name.jpg'},
-  {key:'youhodler',img:'screens/youhodler/live-hero.png'},
+  {key:'youhodler',img:'screens/films/desk-ar-cvu.webp'},
   {key:'coinflip',img:'screens/coinflip/m-phones-wide.webp',center:true},
   {key:'maisonvael',img:'screens/maisonvael/home.jpg'},
   {key:'designscout',img:'screens/designscout/library.jpg'},
