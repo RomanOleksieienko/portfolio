@@ -864,7 +864,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .desk-work-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--desk-ink)}
 .desk-work-head h2{margin:0 auto 0 0;font-size:19px;font-weight:650;letter-spacing:-.02em}
 .desk-link,.desk-arrow{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:34px;padding:0 13px 0 9px;border:.5px solid var(--action-border);border-radius:17px;background:var(--action-bg);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);color:var(--desk-ink);font:600 12px/1 inherit;font-family:inherit;cursor:pointer}
-.desk-link img{height:19px;width:auto}.desk-arrow{width:34px;padding:0}.desk-arrow svg{width:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.desk-arrow:disabled{opacity:.4;cursor:default}
+.desk-link img{height:19px;width:auto;filter:drop-shadow(0 0 .75px rgba(20,32,50,.7)) drop-shadow(0 1px 1.5px rgba(20,32,50,.3))}.desk-arrow{width:34px;padding:0}.desk-arrow svg{width:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.desk-arrow:disabled{opacity:.4;cursor:default}
 .desk-link:focus-visible,.desk-arrow:focus-visible{outline:2px solid #0a84ff;outline-offset:2px}
 .desk-cases{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -14px;padding:10px 14px 34px;scroll-padding:14px}.desk-cases::-webkit-scrollbar{display:none}.desk-case{scroll-snap-align:start;min-width:0}
 .desk-case{appearance:none;border:0;padding:0;margin:0;font:inherit;text-align:left;color:var(--desk-ink);cursor:pointer;background:transparent;
@@ -894,6 +894,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 @keyframes deskClick{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.5)}}
 
 .desktop-eyebrow{font-size:15px!important;letter-spacing:-.01em!important;text-transform:none!important;font-weight:550!important}
+.pa-mail{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 /* languages: a quiet list, no meters */
 .languages-widget .language-meter,.languages-widget .language-footer{display:none}.languages-widget{padding:14px 16px 10px}.languages-widget .widget-kicker{font-size:13px;letter-spacing:-.01em;text-transform:none;font-weight:600;color:var(--surface-ink);margin:0 0 4px}
 .languages-widget .language-name{font-size:12.5px;font-weight:550}.languages-widget .language-level{font-size:11.5px;color:var(--surface-ink);opacity:.72}.languages-widget .language-row{padding:5px 0;border:0}
@@ -1150,7 +1151,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
     <p data-i18n="hero.paragraph">I turn complex fintech, crypto, and mobile products into clear interfaces that feel fast, intentional, and human.</p>
     <div class="profile-actions">
       <button class="profile-action primary" type="button" onclick="openWin('win-finder')"><span data-i18n="hero.viewWork">View selected work</span></button>
-      <a class="profile-action" href="mailto:contact@oleksieienko.com">✉&nbsp; contact@oleksieienko.com</a>
+      <a class="profile-action" href="mailto:contact@oleksieienko.com"><svg class="pa-mail" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.25" y="4" width="15.5" height="12" rx="2.75"/><path d="m3 6 5.9 4.7a1.75 1.75 0 0 0 2.2 0L17 6"/></svg>contact@oleksieienko.com</a>
     </div>
   </div>
 </section>
@@ -1396,7 +1397,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
         <div class="mail-subj" data-i18n="contact.mailSubject">Let's work together 👋</div>
         <div class="mail-sl" data-i18n="common.contact">Contact</div>
         <a href="mailto:contact@oleksieienko.com" class="ml">
-          <div class="ml-ic" style="background:rgba(59,130,246,.14)">✉️</div>
+          <div class="ml-ic" style="background:rgba(59,130,246,.14)"><svg class="pa-mail" style="width:18px;height:18px;color:#0a84ff" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.25" y="4" width="15.5" height="12" rx="2.75"/><path d="m3 6 5.9 4.7a1.75 1.75 0 0 0 2.2 0L17 6"/></svg></div>
           <div style="flex:1"><div class="ml-lbl" data-i18n="contact.email">Email</div><div class="ml-val">contact@oleksieienko.com</div></div>
           <div class="ml-arr">›</div>
         </a>
@@ -3023,7 +3024,7 @@ function contactHtml(){return `
   </div>
   <div class="ios-contact">
     <a href="mailto:contact@oleksieienko.com" class="ml">
-      <div class="ml-ic" style="background:rgba(59,130,246,.14)">✉️</div>
+      <div class="ml-ic" style="background:rgba(59,130,246,.14)"><svg class="pa-mail" style="width:18px;height:18px;color:#0a84ff" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.25" y="4" width="15.5" height="12" rx="2.75"/><path d="m3 6 5.9 4.7a1.75 1.75 0 0 0 2.2 0L17 6"/></svg></div>
       <div style="flex:1"><div class="ml-lbl">${tr('contact.email')}</div><div class="ml-val">contact@oleksieienko.com</div></div>
       <div class="ml-arr">›</div>
     </a>
