@@ -1031,8 +1031,11 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .hl-phone figcaption{margin-top:22px;color:#15111F;font-weight:500}
 .hl-half{display:grid;grid-template-columns:1fr 1fr;gap:var(--hl-gap);margin:var(--hl-gap) 0 96px}
 .hl-screen{border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(21,17,31,.1),0 30px 70px rgba(21,17,31,.16)}
-.hl-laptop{margin-bottom:96px!important}.hl-screen img,.hl-form{width:100%;height:auto}
-.hl-form{border-radius:24px;margin:-48px 0 40px}
+.hl-laptop{margin-bottom:96px!important}.hl-screen img,.hl-form img{width:100%;height:auto}
+.hl-form{border-radius:24px;margin:-48px 0 40px;overflow:hidden}
+.cf2-stage{background:linear-gradient(180deg,#ff964f,#ff6000);margin-bottom:96px}.cf2-orange{background:#ff8a3c}.cf2-sand{background:#f3e4d8}
+.hl a.cf2-go{display:inline-flex;align-items:center;height:48px;margin-top:36px;padding:0 24px;border-radius:99px;background:#ff6a14;color:#1f0a00;font-size:15px;font-weight:600;text-decoration:none;transition:filter .2s}.hl a.cf2-go:hover{filter:brightness(1.08)}.hl a.cf2-go:focus-visible{outline:2px solid #ff6a14;outline-offset:3px}
+.cf2-play{max-width:560px;width:100%;margin:-96px auto 72px}
 .hl-address,.hl-logo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5cqi,56px);align-items:center;margin-bottom:96px}
 .hl-address .hl-text,.hl-logo .hl-text{margin:0}
 .hl-address>img{width:100%;height:auto;border-radius:24px}
@@ -1053,14 +1056,18 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 @container hl (max-width:620px){
   .hl-film{grid-template-columns:1fr;margin-bottom:56px}.hl-film-side{display:none}
   .hl-film-main{height:auto;min-height:0;width:100%;max-width:460px;margin:0 auto}
-  .hl-intro,.hl-laptop,.hl-address,.hl-logo,.hl-mocks{margin-bottom:64px!important}.hl-text{margin-bottom:64px}
+  .hl-intro,.hl-laptop,.hl-address,.hl-logo,.hl-mocks{margin-bottom:52px!important}.hl-text{margin-bottom:52px}
   .hl-two,.hl-address,.hl-logo{grid-template-columns:1fr;gap:28px}
   .hl-phones.hl-lilac{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:30px 24px 22px;scroll-padding:24px}
   .hl-phones.hl-lilac::-webkit-scrollbar{display:none}
   .hl-phones.hl-lilac .hl-phone{flex:0 0 72%;scroll-snap-align:center}
   .hl-phone{flex-basis:72%}.hl-phone img{border-radius:28px}
   .hl-half{grid-template-columns:1fr;margin-bottom:64px}
-  .hl-form{margin:-28px 0 28px;border-radius:18px}
+  .hl-form{margin:-20px 0 24px;border-radius:18px}
+  .hl-screen,.hl-form{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}.hl-screen::-webkit-scrollbar,.hl-form::-webkit-scrollbar{display:none}
+  .hl-screen img{width:820px;max-width:none}.hl-form img{width:900px;max-width:none}.cf2 .hl-screen img{width:640px}
+  .cf2-stage{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:30px 24px 22px;scroll-padding:24px;margin-bottom:56px}.cf2-stage::-webkit-scrollbar{display:none}.cf2-stage .hl-phone{flex:0 0 72%;scroll-snap-align:center}
+  .cf2-play{margin:-40px 0 48px}
   .hl-mocks>div{gap:10px}.hl-mocks img{grid-column:span 3;aspect-ratio:3/4;border-radius:16px}
   .hl-mocks .hl-m-wall{grid-column:span 6;aspect-ratio:4/5;height:100%;min-height:0}.hl-mocks .hl-m-billboard{aspect-ratio:4/3}
   .hl-mocks .hl-m-tote{order:0}
@@ -1215,7 +1222,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
         <div class="sb-row" data-project="nexa" onclick="showProj('nexa',this);trackEvent('project_open',{key:'nexa'})"><img src="icons/Folder.svg">Nexa Agency</div>
         <div class="sb-label" data-i18n="common.projects">Projects</div>
         <div class="sb-row" data-project="wagmio" onclick="showProj('wagmio',this);trackEvent('project_open',{key:'wagmio'})"><img src="icons/Folder.svg">Wagmio</div>
-        <div class="sb-row" data-project="coinflip" onclick="showProj('coinflip',this);trackEvent('project_open',{key:'coinflip'})"><img src="icons/Folder.svg">Coinflip</div>
+        <div class="sb-row" data-project="coinflip" onclick="showProj('coinflip',this);trackEvent('project_open',{key:'coinflip'})"><img src="icons/Folder.svg">CoinFlip</div>
         <div class="sb-row" data-project="warriors" onclick="showProj('warriors',this);trackEvent('project_open',{key:'warriors'})"><img src="icons/Folder.svg">Warriors Cats</div>
         <div class="sb-row" data-project="cherry" onclick="showProj('cherry',this);trackEvent('project_open',{key:'cherry'})"><img src="icons/Folder.svg">Cherry</div>
         <div class="sb-row" data-project="arctrade" onclick="showProj('arctrade',this);trackEvent('project_open',{key:'arctrade'})"><img src="icons/Folder.svg">ARC.TRADE</div>
@@ -1426,7 +1433,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
       <button class="spotlight-result" type="button" data-search="youhodler fintech crypto product" onclick="runSpotlight('project','youhodler')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">YouHodler</span><span class="spotlight-result-meta" data-i18n="spotlight.youhodler.meta">Fintech · Product design</span></span></button>
       <button class="spotlight-result" type="button" data-search="nexa agency experience product" onclick="runSpotlight('project','nexa')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Nexa Agency</span><span class="spotlight-result-meta" data-i18n="spotlight.nexa.meta">12+ products · Lead Product Designer</span></span></button>
       <button class="spotlight-result" type="button" data-search="wagmio crypto brand interface" onclick="runSpotlight('project','wagmio')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Wagmio</span><span class="spotlight-result-meta" data-i18n="spotlight.wagmio.meta">Crypto education · UI/UX</span></span></button>
-      <button class="spotlight-result" type="button" data-search="coinflip crypto wallet ios exchange" onclick="runSpotlight('project','coinflip')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Coinflip</span><span class="spotlight-result-meta" data-i18n="spotlight.coinflip.meta">Crypto wallet · iOS app</span></span></button>
+      <button class="spotlight-result" type="button" data-search="coinflip crypto wallet ios exchange" onclick="runSpotlight('project','coinflip')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">CoinFlip</span><span class="spotlight-result-meta" data-i18n="spotlight.coinflip.meta">Crypto wallet · site, app and game</span></span></button>
       <button class="spotlight-result" type="button" data-search="warriors cats telegram game play to earn" onclick="runSpotlight('project','warriors')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Warriors Cats</span><span class="spotlight-result-meta" data-i18n="spotlight.warriors.meta">Telegram game · Play-to-earn UI</span></span></button>
       <button class="spotlight-result" type="button" data-search="cherry telegram token rewards mini app" onclick="runSpotlight('project','cherry')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Cherry</span><span class="spotlight-result-meta" data-i18n="spotlight.cherry.meta">Telegram mini app · Token rewards</span></span></button>
       <button class="spotlight-result" type="button" data-search="arc.trade arctrade crypto trading platform nextjs" onclick="runSpotlight('project','arctrade')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">ARC.TRADE</span><span class="spotlight-result-meta" data-i18n="spotlight.arctrade.meta">Trading platform · Product & front-end</span></span></button>
@@ -1843,7 +1850,7 @@ const PROJ_I18N={
     youhodler:{sub:'Швейцарский Web3-финтех · Сайт, Growth и CRM',tags:['Веб-дизайн','Моушн','Growth-креатив','CRM']},
     nexa:{sub:'Агентство · 12+ продуктов · 20M+ пользователей',tags:['Продуктовый дизайн','20M+ пользователей','Web и Mobile','Бренд']},
     wagmio:{sub:'Крипто-образование · Web и App',tags:['Крипто','Айдентика','Web-приложение','Образование']},
-    coinflip:{sub:'Крипто-кошелёк · iOS-приложение',tags:['Крипто-кошелёк','iOS-приложение','Mobile UX','Финтех']},
+    coinflip:{sub:'Концепт крипто-кошелька · Сайт, приложение и игра',tags:['Продуктовый дизайн','Веб-приложение','3D','Next.js']},
     warriors:{sub:'Telegram Mini App · Play-to-Earn игра',tags:['Telegram Mini App','UI игры','Play-to-Earn','Web3']},
     cherry:{sub:'Telegram Mini App · Токен-награды',tags:['Telegram Mini App','Дизайн токена','Геймификация','Web3']},
     arctrade:{sub:'Крипто-трейдинговая платформа · Next.js',tags:['Next.js','UI трейдинга','i18n и SEO','Дизайн-система']},
@@ -1856,7 +1863,7 @@ const PROJ_I18N={
     youhodler:{sub:'Zwitserse Web3-fintech · Website, Growth & CRM',tags:['Webdesign','Motion','Growth creative','CRM']},
     nexa:{sub:'Bureau · 12+ producten · 20M+ gebruikers',tags:['Productdesign','20M+ gebruikers','Web & Mobile','Merk']},
     wagmio:{sub:'Crypto-educatie · Web & App',tags:['Crypto','Huisstijl','Webapp','Educatie']},
-    coinflip:{sub:'Cryptowallet · iOS-app',tags:['Cryptowallet','iOS-app','Mobile UX','Fintech']},
+    coinflip:{sub:'Concept voor een cryptowallet · Site, app en game',tags:['Productdesign','Webapp','3D','Next.js']},
     warriors:{sub:'Telegram Mini App · Play-to-earn game',tags:['Telegram Mini App','Game-UI','Play-to-earn','Web3']},
     cherry:{sub:'Telegram Mini App · Tokenbeloningen',tags:['Telegram Mini App','Tokendesign','Gamification','Web3']},
     arctrade:{sub:'Crypto-tradingplatform · Next.js',tags:['Next.js','Trading-UI','i18n & SEO','Design system']},
@@ -2126,12 +2133,13 @@ const P = {
   },
   coinflip:{
     emoji:'🪙', bg:'linear-gradient(135deg,#7c2d12,#1c0a00)',
-    name:'Coinflip', period:'2024', role:'Mobile UI Designer',
-    sub:'Crypto Wallet · iOS App',
-    desc:'Mobile UI for Coinflip — a crypto wallet and exchange app. Orange brand system, asset management flows, Send/Receive/Swap/Buy UX, identity verification onboarding, and portfolio tracking screens.',
-    tags:[['Crypto Wallet','to'],['iOS App','tb'],['Mobile UX','tp'],['Fintech','tg']],
-    layout:'phone', caseRenderer:'coinflip',
-    screens:['screens/coinflip_home.png','screens/coinflip_ui2.png','screens/coinflip_ui3.png','screens/cf_1.png','screens/cf_3.png','screens/cf_5.png','screens/cf_7.png','screens/cf_8.png']
+    name:'CoinFlip', period:'2024 / 2026', role:'Product Designer & Builder',
+    sub:'Crypto wallet concept · Site, app and game',
+    desc:'A crypto wallet concept I designed in 2024 and rebuilt in 2026 as a live site: a working wallet, a 3D coin game and a board for notes.',
+    tags:[['Product Design','to'],['Web App','tb'],['3D','tp'],['Next.js','tg']],
+    layout:'case', caseRenderer:'coinflip',
+    link:{url:'https://coinflip-wallet.vercel.app', label:'Open live site ↗', note:'Design concept · example coins'},
+    screens:['screens/coinflip/v2-home.webp','screens/coinflip/v2-coin.webp','screens/coinflip/v2-swap.webp']
   },
   warriors:{
     emoji:'🐱', bg:'linear-gradient(135deg,#3b1f6b,#1a0c3a)',
@@ -2302,7 +2310,7 @@ function renderHomeletterCase(mobile=false){
     </div>
     <figure class="hl-laptop"><div class="hl-screen"><img src="${D}home.webp" width="2000" height="1250" alt="Homeletter on a laptop: the list of homes with one home open" loading="lazy" decoding="async"></div><figcaption>The home and its letter sit side by side</figcaption></figure>
     ${text('You fill in your facts once.','The letter for each home is written from them, so nothing in it is invented.')}
-    <img class="hl-form" src="${D}form.webp" width="1880" height="830" alt="The letter in Homeletter next to the contact form it fills in" loading="lazy" decoding="async">
+    <div class="hl-form"><img src="${D}form.webp" width="1880" height="830" alt="The letter in Homeletter next to the contact form it fills in" loading="lazy" decoding="async"></div>
     ${text('The form fills itself. You press send.','A browser extension puts the letter there. It never presses send and it does not read other tabs.')}
     <div class="hl-address">
       <img src="${D}mailbox.webp" width="768" height="960" alt="A letterbox in a blue door" loading="lazy" decoding="async">
@@ -2455,24 +2463,31 @@ function renderWagmioCase(mobile=false){
 }
 
 function renderCoinflipCase(mobile=false){
-  const capture=(src,title,meta)=>`<figure class="yh-capture"><img src="${src}" alt="Coinflip ${title}" loading="lazy"><figcaption><strong>${title}</strong><span>${meta}</span></figcaption></figure>`;
-  const gallery=['screens/cf_1.png','screens/cf_3.png','screens/cf_5.png','screens/cf_7.png','screens/cf_8.png']
-    .map(s=>`<img src="${s}" loading="lazy" onerror="this.style.display='none'">`).join('');
-  return `<div class="yh-case${mobile?' yh-mobile-case':''}">
-    <section class="yh-story yh-story-intro">
-      <div class="yh-story-kicker">Mobile UI Designer · 2024</div><h3>A crypto wallet built around one balance and four actions</h3>
-      <p>Coinflip is a crypto wallet and exchange app. The home screen leads with total balance and today's change, then four equally-weighted actions — Send, Receive, Swap, Buy — so a new holder never has to hunt for the thing they actually came to do. An identity-verification nudge sits below the fold, present but not blocking access to the wallet.</p>
+  const D='screens/coinflip/v2-';
+  const phone=(src,cap)=>`<figure class="hl-phone"><img src="${D}${src}.webp" width="804" height="1748" alt="CoinFlip wallet: ${cap}" loading="lazy" decoding="async"><figcaption>${cap}</figcaption></figure>`;
+  const wide=(src,alt,cap)=>`<figure class="hl-laptop"><div class="hl-screen"><img src="${D}${src}.webp" width="2160" height="1350" alt="${alt}" loading="lazy" decoding="async"></div><figcaption>${cap}</figcaption></figure>`;
+  const text=(title,...p)=>`<section class="hl-text"><h3>${title}</h3>${p.map(x=>`<p>${x}</p>`).join('')}</section>`;
+  const go=(path,label)=>`<a class="cf2-go" href="https://coinflip-wallet.vercel.app${path}" target="_blank" rel="noopener">${label}</a>`;
+  return `<div class="yh-case hl cf2${mobile?' yh-mobile-case':''}">
+    <div class="hl-phones cf2-stage">${phone('home','Home')}${phone('coin','Coin')}${phone('swap','Swap')}</div>
+    <section class="hl-intro">
+      <h2>I drew it in 2024. In 2026 I came back and built it.</h2>
+      <div class="hl-two">
+        <div><h3>Then</h3><p>CoinFlip was a set of Figma screens: a crypto wallet and its website. The screens showed how it should look. They could not show how it feels to use.</p></div>
+        <div><h3>Now</h3><p>The same design is a live site. You can send, swap and buy with example coins, drag along the price chart, toss a coin and leave a note.</p></div>
+      </div>
+      ${go('/app','Try the wallet')}
     </section>
-    ${capture('screens/coinflip_home.png','Wallet home','Balance · Send/Receive/Swap/Buy · My Assets')}
-    <section class="yh-story">
-      <h3>One coin-detail template, reused for every asset</h3>
-      <p>Bitcoin and Ethereum use the exact same detail template — price chart with timeframe tabs, portfolio-share ring, and a Market Info grid (cap, volume, circulating/max supply, 24h high/low) — so the system scales to new assets without a redesign each time, and light and dark variants share the same layout logic.</p>
-    </section>
-    ${capture('screens/coinflip_ui2.png','Coin detail — BTC','Price chart, portfolio share, market stats')}
-    ${capture('screens/coinflip_ui3.png','Coin detail — ETH','Same template, light theme')}
-    <div class="scr-label">More screens</div>
-    <div class="screens-phone">${gallery}</div>
-    <div class="yh-case-note">Orange brand system across asset management, Send/Receive/Swap/Buy flows, identity-verification onboarding, and portfolio tracking.</div>
+    ${wide('site','The CoinFlip website, first screen','The grid from the design now warms up under your cursor')}
+    ${text('The balance answers you.','Buy, and the total goes up. Send, and it goes down. Every form says what is missing before you press the button: an address, an amount, or enough coins.')}
+    <div class="hl-half">
+      <div class="hl-phones cf2-orange">${phone('send','Send')}</div>
+      <div class="hl-phones cf2-sand">${phone('buy','Buy')}</div>
+    </div>
+    ${wide('game','The coin game with a streak of four','Call the coin: the bigger the streak, the harder it is to stop')}
+    ${text('A fair coin.','The server decides every toss and keeps the streak, so nobody can type in a record. There is no money and there are no prizes.')}
+    <div class="cf2-play">${go('/play','Toss the coin')}</div>
+    <div class="yh-case-note hl-note"><p>Made by Roman Oleksieienko: design 2024, rebuild 2026. Code written with Claude. Next.js, Three.js, Redis.</p><p>A design concept, not a real wallet. The coins, people and prices are examples.</p></div>
   </div>`;
 }
 
@@ -2630,6 +2645,7 @@ showProj('youhodler', document.querySelector('.sb-row.active'));
 
 function openProjectDesktop(key){
   const row=document.querySelector(`.sb-row[data-project="${key}"]`);
+  window.__caseOpen=true;window.__stopGuide?.();
   if(row)showProj(key,row);
   openWin('win-finder');
   trackEvent('project_open',{key});
@@ -2644,7 +2660,7 @@ const DESK_CASES=[
   {key:'designscout',img:'screens/designscout/library.jpg',tilt:-1.2},
   {key:'arctrade',video:'screens/arctrade/live-motion',poster:'screens/arctrade/live-motion-poster.jpg',tilt:-.6},
   {key:'wagmio',video:'screens/wagmio_hero-orbit',poster:'screens/wagmio_hero-orbit-poster.jpg',tilt:-.8},
-  {key:'coinflip',img:'screens/coinflip_home.png',phone:true,tilt:1.5},
+  {key:'coinflip',img:'screens/coinflip/v2-home.webp',phone:true,tilt:1.5},
 ];
 const REDUCED=window.matchMedia('(prefers-reduced-motion: reduce)');
 function renderDeskCases(){
@@ -2677,7 +2693,7 @@ function runGuideCursor(){
   document.body.appendChild(el);
   const say=el.querySelector('.guide-say');
   let alive=true;const stop=()=>{if(!alive)return;alive=false;el.classList.remove('on');cards.forEach(c=>c.classList.remove('is-ghost'));setTimeout(()=>el.remove(),400)};
-  window.addEventListener('pointerdown',stop,{once:true});
+  if(window.__caseOpen)return el.remove();window.__stopGuide=stop;window.addEventListener('pointerdown',stop,{once:true});
   const at=(c,dx=.62,dy=.55)=>{const r=c.getBoundingClientRect();return [r.left+r.width*dx,r.top+r.height*dy]};
   const move=(x,y,ms)=>el.animate([{transform:getComputedStyle(el).transform==='none'?`translate(${x}px,${y}px)`:getComputedStyle(el).transform},{transform:`translate(${x}px,${y}px)`}],{duration:ms,easing:'cubic-bezier(.45,.05,.25,1)',fill:'forwards'}).finished;
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
