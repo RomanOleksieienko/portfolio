@@ -3544,7 +3544,7 @@ function startGame(host){
   stopGame();
   gameFrame=document.createElement('iframe');
   gameFrame.title=tr('game.title');
-  gameFrame.src='game/index.html?v=2&lang='+LANG;
+  gameFrame.src='game/index.html?v=3&lang='+LANG;
   gameFrame.onload=()=>gameFrame?.focus();
   host.prepend(gameFrame);
 }
