@@ -189,11 +189,13 @@
     desktop.classList.toggle('has-wall',mode!=='classic');desktop.classList.toggle('wall-canvas',mode==='canvas');
     if(mode==='ghent')buildGhent();else if(mode==='canvas')stopCanvas=designerWall(host,REDUCED);else host.innerHTML='';
     if(mode!=='ghent')host.style.removeProperty('--wp-shade');
-    if(persist){try{localStorage.setItem('roman-wallpaper',mode)}catch(e){}}
+    if(persist){try{localStorage.setItem('roman-wallpaper-2',mode)}catch(e){}}
     document.querySelectorAll('.wp-opt').forEach(o=>o.setAttribute('aria-checked',String(o.dataset.wall===mode)));
     if(typeof trackEvent==='function'&&persist)trackEvent('wallpaper',{key:mode});
   }
-  let saved='ghent';try{saved=localStorage.getItem('roman-wallpaper')||'ghent'}catch(e){}
+  // Designer is the first thing a visitor sees; a wallpaper they picked themselves is kept
+  let saved='canvas';try{saved=localStorage.getItem('roman-wallpaper-2')||'canvas'}catch(e){}
+  if(!['ghent','canvas','classic'].includes(saved))saved='canvas';
   apply(saved,false);
   setInterval(()=>{if(!document.hidden)updateGhent()},60000);
   document.addEventListener('visibilitychange',()=>host.classList.toggle('is-paused',document.hidden));
@@ -203,15 +205,15 @@
 
   // ── picker in Control Center ──
   const picker=document.createElement('div');picker.className='wp-picker';picker.hidden=true;picker.setAttribute('role','dialog');
-  const renderPicker=()=>{picker.setAttribute('aria-label',t('title'));picker.innerHTML=`<h3>${t('title')}</h3><div class="wp-picker-grid" role="radiogroup">${['ghent','canvas','classic'].map(k=>`<button type="button" class="wp-opt" role="radio" data-wall="${k}" aria-checked="${k===mode}"><b class="wp-thumb-${k}"></b><span>${t(k)}</span></button>`).join('')}</div>`;
+  const renderPicker=()=>{picker.setAttribute('aria-label',t('title'));picker.innerHTML=`<h3>${t('title')}</h3><div class="wp-picker-grid" role="radiogroup">${['canvas','ghent','classic'].map(k=>`<button type="button" class="wp-opt" role="radio" data-wall="${k}" aria-checked="${k===mode}"><b class="wp-thumb-${k}"></b><span>${t(k)}</span></button>`).join('')}</div>`;
     picker.querySelectorAll('.wp-opt').forEach(o=>o.addEventListener('click',()=>{apply(o.dataset.wall,true);if(typeof UISound!=='undefined')UISound.toggle?.()}))};
   desktop.appendChild(picker);
-  const cc=document.querySelector('.mb-o-cc')?.closest('.mb-icon');
-  if(cc){cc.setAttribute('role','button');cc.tabIndex=0;
-    const toggle=e=>{e.stopPropagation();renderPicker();picker.hidden=!picker.hidden;if(!picker.hidden)picker.querySelector('[aria-checked="true"]')?.focus()};
-    cc.addEventListener('click',toggle);cc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(e)}});}
-  document.addEventListener('click',e=>{if(!picker.hidden&&!picker.contains(e.target))picker.hidden=true});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')picker.hidden=true});
+  const cc=document.getElementById('wallpaper-toggle');
+  const show=open=>{if(picker.hidden!==open)return;if(open)renderPicker();picker.hidden=!open;cc?.setAttribute('aria-expanded',String(open));if(open)picker.querySelector('[aria-checked="true"]')?.focus({preventScroll:true})};
+  const name=()=>{if(cc){cc.title=t('title');cc.setAttribute('aria-label',t('title'))}};
+  if(cc){name();cc.addEventListener('mouseenter',name);cc.addEventListener('focus',name);cc.addEventListener('click',e=>{e.stopPropagation();name();show(picker.hidden)})}
+  document.addEventListener('click',e=>{if(!picker.contains(e.target))show(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!picker.hidden){show(false);cc?.focus()}});
   window.setWallpaper=m=>apply(m,true);
   window.__updateGhentWallpaper=()=>updateGhent();
 })();

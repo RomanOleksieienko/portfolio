@@ -1139,7 +1139,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
       </div>
     </div>
     <button class="mb-icon" type="button" onclick="openSpotlight()" data-i18n-attr="title:menubar.spotlightTitle,aria-label:menubar.search" title="Spotlight Search" aria-label="Search the portfolio"><img class="mb-o" src="icons/ui/mbx-spotlight.svg" alt=""></button>
-    <button class="mb-icon" type="button" onclick="toggleDesktopAppearance(document.getElementById('appearance-toggle'))" data-i18n-attr="title:widgets.appearance.title,aria-label:widgets.appearance.title" title="Appearance" aria-label="Appearance"><img class="mb-o mb-o-cc" src="icons/ui/mbx-control.svg" alt=""></button>
+    <button class="mb-icon" type="button" id="wallpaper-toggle" title="Wallpaper" aria-label="Wallpaper" aria-haspopup="dialog" aria-expanded="false"><img class="mb-o mb-o-cc" src="icons/ui/mbx-control.svg" alt=""></button>
     <div id="mb-dt">Mon 7 Jul&nbsp;&nbsp;23:30</div>
   </div>
 </div>
@@ -3585,6 +3585,6 @@ if(matchMedia('(max-width:900px)').matches)openMobileDetail('project',key);else 
 </script>
 <script src="wallpaper/designer.js?v=3"></script>
 <script src="wallpaper/hello.js?v=1" defer></script>
-<script src="wallpaper/wallpaper.js?v=10"></script>
+<script src="wallpaper/wallpaper.js?v=11"></script>
 </body>
 </html>
