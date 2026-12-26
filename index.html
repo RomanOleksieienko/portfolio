@@ -1178,6 +1178,22 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 @media (max-height:760px) and (min-width:901px){.desk-work{top:308px}.desk-cases{padding-bottom:18px}.desk-case-sub{margin-bottom:10px}}
 .sf .sf-stage{border-radius:24px;overflow:hidden}
 .yh-mobile-case .sf{margin:0 0 56px}.yh-mobile-case .hl-text+.sf{margin-top:-20px}
+/* Recommendations */
+.rec-card{appearance:none;display:block;width:100%;padding:15px 16px 14px;border:0;border-radius:24px;background:#fff;color:#14171f;text-align:left;font-family:inherit;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.rec-card:hover{transform:translateY(-2px)}.rec-card:focus-visible,.rec-all:focus-visible{outline:2.5px solid #0a84ff;outline-offset:2px}
+.rec-card q{display:block;font-size:14.5px;line-height:1.35;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+.rec-card small{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:11.5px;line-height:1.3;color:#5b6272}.rec-card small b{font-weight:600;color:#0a63c9;white-space:nowrap}
+@media (max-height:850px) and (min-width:901px){.desktop-widgets .lang-strip{display:none}.rec-card{padding:11px 14px 10px}.rec-card q{font-size:12.5px}.rec-card small{margin-top:4px;font-size:11px}}
+.rec-doc{container:rec/inline-size;min-height:100%;background:#fff;color:#14171f}.rec-in{padding:clamp(24px,6cqi,52px)}
+.rec-in h2{margin:0 0 clamp(22px,4cqi,34px);font-size:clamp(24px,4.4cqi,34px);line-height:1.1;letter-spacing:-.03em;font-weight:700}
+.rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5cqi,40px) clamp(24px,5cqi,44px)}.rec-one{margin:0}.rec-one:first-child{grid-column:1/-1;padding-bottom:clamp(26px,5cqi,40px);border-bottom:1px solid #e4e6eb}
+.rec-one p{margin:0 0 10px;font-size:15px;line-height:1.6;color:#363c49}.rec-one:first-child p{font-size:clamp(16px,2.5cqi,19px);line-height:1.5;letter-spacing:-.01em;color:#14171f}
+.rec-one figcaption{margin-top:16px;font-size:14px;line-height:1.4;color:#5b6272}.rec-one figcaption b{display:block;font-weight:650;color:#14171f}
+.rec-all{display:inline-block;margin-top:clamp(26px,5cqi,40px);padding:12px 18px;border-radius:99px;background:#14171f;color:#fff!important;font-size:14px;font-weight:600;text-decoration:none}
+@container rec (max-width:560px){.rec-grid{grid-template-columns:1fr}}
+.rec-card.m-rec{width:calc(100% - 32px);margin:0 16px 20px;padding:20px}.m-rec q{font-size:20px;line-height:1.3}.m-rec small{margin-top:14px;font-size:14px}
+.cv-rec{margin:0 0 14px}.cv-rec:last-child{margin:0}.cv-rec p{margin:0}.cv-rec figcaption{margin-top:3px;font-size:13px;color:#5b6272}
+@media (prefers-reduced-motion:reduce){.rec-card{transition:none}.rec-card:hover{transform:none}}
 </style>
 <link rel="stylesheet" href="wallpaper/wallpaper.css?v=10">
 </head>
@@ -1271,6 +1287,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
     </section>
   </div>
   <button type="button" class="game-card" onclick="openWin('win-game')"><img src="images/game-card.webp" alt=""><span class="game-card-row"><span><b data-i18n="game.title">Ghent night drive</b><small data-i18n="game.meta">Small arcade game</small></span><i data-i18n="game.play">Play</i></span></button>
+  <button type="button" class="rec-card" onclick="openWin('win-recs')"><q lang="en">He quickly became my <span style="white-space:nowrap">go-to</span> person for anything visual.</q><small><span>Davide Cervetto</span><b data-i18n="rec.read">Read recommendations</b></small></button>
   <section class="np" id="np" aria-label="Now playing">
     <div class="np-bg" aria-hidden="true"></div>
     <div class="np-top">
@@ -1341,6 +1358,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
         <div class="sb-row" onclick="toggleWin('win-notes')"><img src="icons/Notes.svg"><span data-i18n="common.aboutMe">About Me</span></div>
         <div class="sb-row" onclick="toggleWin('win-mail')"><img src="icons/Mail.svg"><span data-i18n="common.contact">Contact</span></div>
         <div class="sb-row" onclick="toggleWin('win-cv')"><img src="icons/document.png">Resume</div>
+        <div class="sb-row" onclick="toggleWin('win-recs')"><img src="icons/Contacts.svg"><span data-i18n="rec.title">Recommendations</span></div>
         <div class="sb-row" onclick="toggleWin('win-guestbook')"><img src="icons/apps/messages.svg"><span data-i18n="guestbook.title">Guestbook</span></div>
         <div class="sb-row" onclick="toggleWin('win-game')"><img src="icons/game.png"><span data-i18n="game.title">Ghent night drive</span></div>
       </div>
@@ -1552,6 +1570,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
       <button class="spotlight-result" type="button" data-search="skills tools terminal figma code" onclick="runSpotlight('window','win-terminal')"><img src="icons/apps/terminal.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="common.skills">Skills</span><span class="spotlight-result-meta" data-i18n="spotlight.skills.meta">Design, code and daily stack</span></span></button>
       <button class="spotlight-result" type="button" data-search="contact email work together mail" onclick="runSpotlight('window','win-mail')"><img src="icons/apps/mail.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="common.contact">Contact</span><span class="spotlight-result-meta">contact@oleksieienko.com</span></span></button>
       <button class="spotlight-result" type="button" data-search="resume cv download experience pdf" onclick="runSpotlight('window','win-cv')"><img src="icons/document.png" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Resume</span><span class="spotlight-result-meta">Download CV · EN / NL / RU</span></span></button>
+      <button class="spotlight-result" type="button" data-search="recommendations references reviews linkedin рекомендации отзывы aanbevelingen" onclick="runSpotlight('window','win-recs')"><img src="icons/Contacts.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="rec.title">Recommendations</span><span class="spotlight-result-meta" data-i18n="rec.meta">What teammates say</span></span></button>
       <button class="spotlight-result" type="button" data-search="guestbook comment leave a note message" onclick="runSpotlight('window','win-guestbook')"><img src="icons/apps/messages.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="guestbook.title">Guestbook</span><span class="spotlight-result-meta" data-i18n="guestbook.spotlightMeta">Leave a public note</span></span></button>
       <button class="spotlight-result" type="button" data-search="game play arcade car drive race ghent игра гонка spel" onclick="runSpotlight('window','win-game')"><img src="icons/game.png" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="game.title">Ghent night drive</span><span class="spotlight-result-meta" data-i18n="game.meta">Small arcade game</span></span></button>
       <div class="spotlight-empty" id="spotlight-empty" hidden data-i18n="spotlight.empty">Nothing found. Try “work”, “skills” or “contact”.</div>
@@ -1581,6 +1600,14 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 </div>
 
 <!-- ══ GUESTBOOK WINDOW ══ -->
+<div class="win" id="win-recs" style="left:max(20px,calc(50vw - 400px));top:60px;width:min(800px,calc(100vw - 40px));height:min(720px,calc(100vh - 160px));display:none">
+  <div class="wh">
+    <div class="tl tl-r" onclick="closeWin('win-recs')"></div>
+    <div class="tl tl-y"></div><div class="tl tl-g"></div>
+    <div class="wh-title" data-i18n="rec.title">Recommendations</div>
+  </div>
+  <div class="wb scroll" style="height:100%"><div class="rec-doc" id="rec-doc"></div></div>
+</div>
 <div class="win" id="win-guestbook" style="left:130px;top:60px;width:480px;height:560px;display:none">
   <div class="wh">
     <div class="tl tl-r" onclick="closeWin('win-guestbook')"></div>
@@ -1625,6 +1652,8 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
           <div class="ios-group" id="ios-group-projects"></div>
         </section>
 
+        <button type="button" class="rec-card m-rec" onclick="openMobileDetail('recs')"><q lang="en">He quickly became my <span style="white-space:nowrap">go-to</span> person for anything visual.</q><small><span>Davide Cervetto</span><b data-i18n="rec.read">Read recommendations</b></small></button>
+
         <button type="button" class="game-card m-game" onclick="openMobileGame()"><img src="images/game-card.webp" width="876" height="504" alt="" loading="lazy"><span class="game-card-row"><span><b data-i18n="game.title">Ghent night drive</b><small data-i18n="game.meta">Small arcade game</small></span><i data-i18n="game.play">Play</i></span></button>
 
         <section class="m-what" aria-labelledby="ios-what-title">
@@ -1651,6 +1680,10 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
             <button type="button" class="ios-row tappable" onclick="openMobileDetail('resume')">
               <img class="ios-row-icon-img" src="icons/document.png" alt="">
               <span class="ios-row-label">Resume</span><span class="ios-chev" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="ios-row tappable" onclick="openMobileDetail('recs')">
+              <img class="ios-row-icon-img" src="icons/Contacts.svg" alt="">
+              <span class="ios-row-label" data-i18n="rec.title">Recommendations</span><span class="ios-chev" aria-hidden="true"></span>
             </button>
             <button type="button" class="ios-row tappable" onclick="openMobileDetail('guestbook')">
               <img class="ios-row-icon-img" src="icons/apps/messages.svg" alt="">
@@ -1788,6 +1821,7 @@ const I18N={
     'languages.nativeCap':'Native','languages.fluentCap':'B2','languages.learningCap':'A1 · Learning',
     'mobile.home.title':"Hi, I'm Roman",
     'game.title':'Ghent night drive','game.play':'Play','game.meta':'Small arcade game','dock.gameTip':'Ghent night drive · play','game.close':'Close',
+    'rec.title':'Recommendations','rec.read':'Read recommendations','rec.meta':'What teammates say','rec.all':'All six on LinkedIn',
     'guestbook.title':'Guestbook','guestbook.namePlaceholder':'Your name','guestbook.messagePlaceholder':'Leave a note…',
     'guestbook.send':'Send','guestbook.sending':'Sending…','guestbook.loading':'Loading…','guestbook.empty':'Be the first to leave a note.',
     'guestbook.error':"Couldn't load the guestbook.",'guestbook.sendError':"Couldn't send — try again.",'guestbook.spotlightMeta':'Leave a public note'
@@ -1858,6 +1892,7 @@ const I18N={
     'languages.nativeCap':'Родной','languages.fluentCap':'B2','languages.learningCap':'A1 · Учу',
     'mobile.home.title':'Привет, я Роман',
     'game.title':'Ночной Гент','game.play':'Играть','game.meta':'Маленькая аркада','dock.gameTip':'Ночной Гент · поиграть','game.close':'Закрыть',
+    'rec.title':'Рекомендации','rec.read':'Читать рекомендации','rec.meta':'Что говорят коллеги','rec.all':'Все шесть в LinkedIn',
     'guestbook.title':'Гостевая книга','guestbook.namePlaceholder':'Твоё имя','guestbook.messagePlaceholder':'Оставь заметку…',
     'guestbook.send':'Отправить','guestbook.sending':'Отправка…','guestbook.loading':'Загрузка…','guestbook.empty':'Будь первым, кто оставит заметку.',
     'guestbook.error':'Не удалось загрузить гостевую книгу.','guestbook.sendError':'Не получилось отправить — попробуй ещё раз.','guestbook.spotlightMeta':'Оставить публичную заметку'
@@ -1928,6 +1963,7 @@ const I18N={
     'languages.nativeCap':'Moedertaal','languages.fluentCap':'B2','languages.learningCap':'A1 · Leren',
     'mobile.home.title':'Hoi, ik ben Roman',
     'game.title':'Nachtrit door Gent','game.play':'Spelen','game.meta':'Klein arcadespel','dock.gameTip':'Nachtrit door Gent · spelen','game.close':'Sluiten',
+    'rec.title':'Aanbevelingen','rec.read':'Lees aanbevelingen','rec.meta':'Wat collega’s zeggen','rec.all':'Alle zes op LinkedIn',
     'guestbook.title':'Gastenboek','guestbook.namePlaceholder':'Je naam','guestbook.messagePlaceholder':'Laat een berichtje achter…',
     'guestbook.send':'Versturen','guestbook.sending':'Versturen…','guestbook.loading':'Laden…','guestbook.empty':'Wees de eerste die een berichtje achterlaat.',
     'guestbook.error':'Kon het gastenboek niet laden.','guestbook.sendError':'Versturen mislukt — probeer opnieuw.','guestbook.spotlightMeta':'Laat een openbaar berichtje achter'
@@ -2340,6 +2376,7 @@ function renderYouhodlerCase(mobile=false){
     <div class="ar-out"><div><img src="screens/youhodler/ar/store-cvu.webp" alt="App store screen: load pesos to your CVU and buy USDT" loading="lazy" decoding="async"></div><div><img src="screens/youhodler/ar/store-qr.webp" alt="App store screen: pay with QR and get 10% back in USDT" loading="lazy" decoding="async"></div></div>
     <figure><img class="ar-wide" src="screens/youhodler/ar/patio.webp" alt="Phone with the app, a QR card and a Christmas tree on a patio table" loading="lazy" decoding="async"><figcaption>Campaign image, 3D</figcaption></figure>
     </div>
+    ${text('Davide Cervetto, on the campaigns we made','“He turns rough ideas into clean, on-brand UX/UI and creatives, and when needed he prototypes them himself, so you review something real instead of a mockup.”')}
     <div class="yh-case-note">Recorded on youhodler.ar in December 2026, without the temporary service notices. The site is made together with a second designer and a team.</div>
   </div>`;
 }
@@ -2982,6 +3019,7 @@ function openWin(id){
   if(el.style.display==='none'||getComputedStyle(el).display==='none'){
     UISound.open();
     el.style.display='flex';front(el);
+    if(id==='win-recs')document.getElementById('rec-doc').innerHTML=recsHTML();
     if(id==='win-game')startGame(document.getElementById('game-host'));
     el.style.transform='scale(.92)';el.style.opacity='0';el.style.transition='';
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
@@ -3089,6 +3127,16 @@ let cvLang=(function(){
 /* CV:START, written by scripts/build-cv.py */
 const CV_I18N={
  "en": {
+  "recs": [
+   [
+    "He turns rough ideas into clean, on-brand UX/UI and creatives … I keep coming back to him for new projects and recommend him without hesitation.",
+    "Davide Cervetto, Co-founder, Superteam Italia"
+   ],
+   [
+    "I can hand him a task and trust him to deliver quality work on time without needing to follow up.",
+    "Dmytro Mushtrenko, Product Designer, direct manager"
+   ]
+  ],
   "downloadFile": "cv/roman-oleksieienko-cv-en.pdf",
   "downloadName": "Roman-Oleksieienko-CV-EN.pdf",
   "downloadLabel": "Download",
@@ -3104,6 +3152,7 @@ const CV_I18N={
    "skills": "Skills and tools",
    "education": "Education",
    "courses": "Courses",
+   "recs": "Recommendations",
    "languages": "Languages"
   },
   "summary": "Product and UI designer with 5+ years in fintech, SaaS and Web3. I came to Nexa Agency as a junior and became Lead Designer there. Now I design the Argentine site of YouHodler together with a second designer, from the first idea to the page in production. In my own projects I also build what I design, with AI tools. I live in Ghent and look for a role in Belgium. I am also open to remote work.",
@@ -3206,6 +3255,16 @@ const CV_I18N={
   ]
  },
  "nl": {
+  "recs": [
+   [
+    "He turns rough ideas into clean, on-brand UX/UI and creatives … I keep coming back to him for new projects and recommend him without hesitation.",
+    "Davide Cervetto, Co-founder, Superteam Italia"
+   ],
+   [
+    "I can hand him a task and trust him to deliver quality work on time without needing to follow up.",
+    "Dmytro Mushtrenko, Product Designer, direct manager"
+   ]
+  ],
   "downloadFile": "cv/roman-oleksieienko-cv-nl.pdf",
   "downloadName": "Roman-Oleksieienko-CV-NL.pdf",
   "downloadLabel": "Downloaden",
@@ -3221,6 +3280,7 @@ const CV_I18N={
    "skills": "Vaardigheden en tools",
    "education": "Opleiding",
    "courses": "Cursussen",
+   "recs": "Aanbevelingen",
    "languages": "Talen"
   },
   "summary": "Product- en UI-designer met 5+ jaar ervaring in fintech, SaaS en Web3. Ik begon bij Nexa Agency als junior en werd er Lead Designer. Nu ontwerp ik samen met een tweede designer de Argentijnse site van YouHodler, van het eerste idee tot de pagina in productie. In mijn eigen projecten bouw ik ook wat ik ontwerp, met AI-tools. Ik woon in Gent en zoek een functie in België. Ik sta ook open voor remote werk.",
@@ -3323,6 +3383,16 @@ const CV_I18N={
   ]
  },
  "ru": {
+  "recs": [
+   [
+    "He turns rough ideas into clean, on-brand UX/UI and creatives … I keep coming back to him for new projects and recommend him without hesitation.",
+    "Davide Cervetto, Co-founder, Superteam Italia"
+   ],
+   [
+    "I can hand him a task and trust him to deliver quality work on time without needing to follow up.",
+    "Dmytro Mushtrenko, Product Designer, direct manager"
+   ]
+  ],
   "downloadFile": "cv/roman-oleksieienko-cv-ru.pdf",
   "downloadName": "Roman-Oleksieienko-CV-RU.pdf",
   "downloadLabel": "Скачать",
@@ -3338,6 +3408,7 @@ const CV_I18N={
    "skills": "Навыки и инструменты",
    "education": "Образование",
    "courses": "Курсы",
+   "recs": "Рекомендации",
    "languages": "Языки"
   },
   "summary": "Продуктовый и UI-дизайнер, 5+ лет в финтехе, SaaS и Web3. В Nexa Agency пришёл джуном и стал лид-дизайнером. Сейчас вместе со вторым дизайнером делаю аргентинский сайт YouHodler, от первой идеи до страницы в продакшене. В своих проектах не только рисую, но и собираю продукт с помощью AI-инструментов. Живу в Генте, ищу работу в Бельгии, рассматриваю и удалёнку.",
@@ -3450,6 +3521,14 @@ function cvHeadHTML(lang){
     <ul class="cv-contact"><li>${d.location}</li><li>${d.badge}</li><li><a href="mailto:contact@oleksieienko.com">contact@oleksieienko.com</a></li><li><a href="https://www.linkedin.com/in/roman-oleksieienko-b03606228/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://t.me/olexmar" target="_blank" rel="noopener">Telegram</a></li></ul>
     <dl class="cv-stats">${d.stats.map(([n,t])=>`<div><dt>${n}</dt><dd>${t}</dd></div>`).join('')}</dl>`;
 }
+// ── RECOMMENDATIONS (from LinkedIn, word for word) ───────
+const RECS=[
+  {name:'Davide Cervetto',role:'Co-founder, Superteam Italia',text:["I've worked with Roman on marketing campaigns at YouHodler, including trading competitions and full UI/UX updates, and he quickly became my go-to person for anything visual.","He's both a designer and a builder: he turns rough ideas into clean, on-brand UX/UI and creatives, and when needed he prototypes them himself, so you review something real instead of a mockup. He's fast, takes feedback without ego, and thinks like a product person. I keep coming back to him for new projects and recommend him without hesitation."]},
+  {name:'Dmytro Mushtrenko',role:'Product Designer, my direct manager',text:["Roman is a UX/UI designer who learns quickly, has a good eye for trends, and steps in when the team needs support. I can hand him a task and trust him to deliver quality work on time without needing to follow up. I’d gladly recommend him."]},
+  {name:'Kate Skobeleva',role:'Head of Marketing Automation, YouHodler',text:["I’ve had the pleasure of working with Roman at YouHodler. His designs and creatives consistently stand out for their high quality, professionalism, and fresh perspective. He works efficiently, understands the brief, and always keeps business and marketing objectives in mind.","Roman is a pleasure to collaborate with, and I’m consistently happy with the results he delivers. I highly recommend him as a talented, reliable, and creative designer."]}
+];
+function recsHTML(){return `<div class="rec-in"><h2>${tr('rec.meta')}</h2><div class="rec-grid" lang="en">${RECS.map(r=>`<figure class="rec-one"><blockquote style="margin:0">${r.text.map(t=>`<p>${t}</p>`).join('')}</blockquote><figcaption><b>${r.name}</b>${r.role}</figcaption></figure>`).join('')}</div><a class="rec-all" href="https://www.linkedin.com/in/roman-oleksieienko-b03606228/details/recommendations/" target="_blank" rel="noopener">${tr('rec.all')}</a></div>`}
+
 function cvBodyHTML(lang){
   const d=CV_I18N[lang],L=d.labels,sec=(k,x)=>`<section class="cv-sec"><h3>${L[k]}</h3><div>${x}</div></section>`;
   const rows=x=>`<dl class="cv-rows">${x.map(([n,t,u])=>`<div><dt>${n}</dt><dd>${t}${u?` <a href="${u}" target="_blank" rel="noopener">${u.split('//')[1]}</a>`:''}</dd></div>`).join('')}</dl>`;
@@ -3457,6 +3536,7 @@ function cvBodyHTML(lang){
   const e=d.education;
   return sec('summary',`<p class="cv-lead">${d.summary}</p>`)+sec('experience',jobs)+sec('projects',rows(d.projects))+sec('skills',rows(d.skills))
     +sec('education',`<div class="cv-job-head"><div class="cv-job-co">${e.inst}</div><div class="cv-job-date">${e.date}</div></div><p>${e.major}</p>`)
+    +sec('recs',d.recs.map(([t,n])=>`<figure class="cv-rec"><p lang="en">“${t}”</p><figcaption>${n}</figcaption></figure>`).join(''))
     +sec('languages',`<ul class="cv-langs">${d.languages.map(l=>`<li>${l}</li>`).join('')}</ul>`);
 }
 
@@ -3585,6 +3665,9 @@ function openMobileDetail(type,key,isRefresh){
   } else if(type==='resume'){
     title.textContent='Resume';
     detailBody.innerHTML=renderCvMobileHTML(cvLang);
+  } else if(type==='recs'){
+    title.textContent=tr('rec.title');
+    detailBody.innerHTML=`<div class="rec-doc" style="min-height:0;border-radius:20px;overflow:hidden">${recsHTML()}</div>`;
   } else if(type==='guestbook'){
     title.textContent=tr('guestbook.title');
     detailBody.innerHTML=`

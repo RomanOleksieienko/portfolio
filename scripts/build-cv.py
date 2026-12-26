@@ -11,11 +11,15 @@ COURSES = [('Google UX Design Certificate', 'Coursera, 2023'), ("User Experience
            ('Webflow Masterclass', 'Flux Academy, 2022'), ('Responsive Web Design', 'freeCodeCamp, 2022')]
 SITE, FLIP = 'https://oleksieienko.com', 'https://coinflip-wallet.vercel.app'
 
+RECS = [
+  ['He turns rough ideas into clean, on-brand UX/UI and creatives … I keep coming back to him for new projects and recommend him without hesitation.', 'Davide Cervetto, Co-founder, Superteam Italia'],
+  ['I can hand him a task and trust him to deliver quality work on time without needing to follow up.', 'Dmytro Mushtrenko, Product Designer, direct manager'],
+]
 CV = {
  'en': dict(
   name='Roman Oleksieienko', title='Product &amp; UI Designer', download='Download', hint='PDF · text-based, ATS-safe.',
   location='Ghent, Belgium', badge='EU Work Permit',
-  labels=dict(summary='Summary', experience='Experience', projects='Own projects', skills='Skills and tools', education='Education', courses='Courses', languages='Languages'),
+  labels=dict(summary='Summary', experience='Experience', projects='Own projects', skills='Skills and tools', education='Education', courses='Courses', recs='Recommendations', languages='Languages'),
   summary='Product and UI designer with 5+ years in fintech, SaaS and Web3. I came to Nexa Agency as a junior and became Lead Designer there. Now I design the Argentine site of YouHodler together with a second designer, from the first idea to the page in production. In my own projects I also build what I design, with AI tools. I live in Ghent and look for a role in Belgium. I am also open to remote work.',
   stats=[['2–3×', 'faster design production with AI tools and templates'], ['4 hours', 'for a Webflow landing page. It used to take 1 day'], ['~60%', 'less manual work for the acquisition team'], ['20M+', 'users of a Telegram Mini App I worked on']],
   experience=[
@@ -45,7 +49,7 @@ CV = {
  'nl': dict(
   name='Roman Oleksieienko', title='Product &amp; UI Designer', download='Downloaden', hint='PDF · op tekst gebaseerd, ATS-veilig.',
   location='Gent, België', badge='EU-werkvergunning',
-  labels=dict(summary='Profiel', experience='Werkervaring', projects='Eigen projecten', skills='Vaardigheden en tools', education='Opleiding', courses='Cursussen', languages='Talen'),
+  labels=dict(summary='Profiel', experience='Werkervaring', projects='Eigen projecten', skills='Vaardigheden en tools', education='Opleiding', courses='Cursussen', recs='Aanbevelingen', languages='Talen'),
   summary='Product- en UI-designer met 5+ jaar ervaring in fintech, SaaS en Web3. Ik begon bij Nexa Agency als junior en werd er Lead Designer. Nu ontwerp ik samen met een tweede designer de Argentijnse site van YouHodler, van het eerste idee tot de pagina in productie. In mijn eigen projecten bouw ik ook wat ik ontwerp, met AI-tools. Ik woon in Gent en zoek een functie in België. Ik sta ook open voor remote werk.',
   stats=[['2–3×', 'snellere designproductie met AI-tools en templates'], ['4 uur', 'voor een landingspagina in Webflow. Vroeger 1 dag'], ['~60%', 'minder handmatig werk voor het acquisitieteam'], ['20M+', 'gebruikers van een Telegram Mini App waaraan ik werkte']],
   experience=[
@@ -75,7 +79,7 @@ CV = {
  'ru': dict(
   name='Роман Олексиенко', title='Продуктовый и UI-дизайнер', download='Скачать', hint='PDF · текстовый, совместим с ATS.',
   location='Гент, Бельгия', badge='Разрешение на работу в ЕС',
-  labels=dict(summary='Профиль', experience='Опыт работы', projects='Свои проекты', skills='Навыки и инструменты', education='Образование', courses='Курсы', languages='Языки'),
+  labels=dict(summary='Профиль', experience='Опыт работы', projects='Свои проекты', skills='Навыки и инструменты', education='Образование', courses='Курсы', recs='Рекомендации', languages='Языки'),
   summary='Продуктовый и UI-дизайнер, 5+ лет в финтехе, SaaS и Web3. В Nexa Agency пришёл джуном и стал лид-дизайнером. Сейчас вместе со вторым дизайнером делаю аргентинский сайт YouHodler, от первой идеи до страницы в продакшене. В своих проектах не только рисую, но и собираю продукт с помощью AI-инструментов. Живу в Генте, ищу работу в Бельгии, рассматриваю и удалёнку.',
   stats=[['2–3×', 'быстрее дизайн-производство с AI-инструментами и шаблонами'], ['4 часа', 'на лендинг в Webflow. Раньше уходил 1 день'], ['~60%', 'минус ручной работы у команды acquisition'], ['20M+', 'пользователей у Telegram Mini App, над которым я работал']],
   experience=[
@@ -120,7 +124,7 @@ h3{font-size:16px;font-weight:650}h3 span{font-weight:450;color:#515154}.date{fo
 .rows{display:grid;grid-template-columns:170px 1fr;gap:7px 18px}.rows dt{font-weight:600}.rows>*{break-inside:avoid}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}.stats dt{font-size:28px;line-height:1.1;font-weight:600;letter-spacing:-.035em}.stats dd{margin-top:4px;font-size:13px;line-height:1.35;color:#515154}
 @media(max-width:560px){.stats{grid-template-columns:1fr 1fr}body{padding:28px 18px}.rows{grid-template-columns:1fr;gap:2px}.rows dd{margin-bottom:9px}}
-@media print{.stats{margin-top:12pt;gap:12pt}.stats dt{font-size:18pt}.stats dd{font-size:8.6pt}body{padding:0;font-size:9.6pt;line-height:1.42}h1{font-size:24pt}.title{font-size:12pt;margin:3px 0 8px}.contact{font-size:9pt}section{margin-top:13pt}h2{font-size:13pt;margin-bottom:4pt}h3{font-size:10.6pt}.date{font-size:8.8pt}.job{margin-top:8pt}ul.list li{margin:1.5pt 0}section:has(.rows){break-inside:avoid}.rows{grid-template-columns:118px 1fr;gap:4pt 14pt}a{color:inherit}}
+@media print{.stats{margin-top:12pt;gap:12pt}.stats dt{font-size:18pt}.stats dd{font-size:8.6pt}body{padding:0;font-size:9.6pt;line-height:1.42}h1{font-size:24pt}.title{font-size:12pt;margin:3px 0 8px}.contact{font-size:9pt}section{margin-top:13pt}h2{font-size:13pt;margin-bottom:4pt}h3{font-size:10.6pt}.date{font-size:8.8pt}.job{margin-top:8pt}ul.list li{margin:1.5pt 0}.rec{margin:0 0 7px;break-inside:avoid}.rec span{color:#666}section:has(.rows){break-inside:avoid}.rows{grid-template-columns:118px 1fr;gap:4pt 14pt}a{color:inherit}}
 '''
 
 def page(lang, d):
@@ -142,7 +146,7 @@ def page(lang, d):
 <ul class="contact"><li>{d['location']}</li><li>{d['badge']}</li><li><a href="{SITE}">oleksieienko.com</a></li><li><a href="mailto:contact@oleksieienko.com">contact@oleksieienko.com</a></li><li><a href="tel:+32471782348">+32 471 78 23 48</a></li><li><a href="https://www.linkedin.com/in/roman-oleksieienko-b03606228/">LinkedIn</a></li><li><a href="https://t.me/olexmar">Telegram</a></li></ul></header>
 <main>
 <dl class="stats">{''.join(f'<div><dt>{n}</dt><dd>{t}</dd></div>' for n, t in d['stats'])}</dl>
-{sec('summary', f"<p>{d['summary']}</p>")}{sec('experience', jobs)}{sec('projects', rows([(n, t + link(u)) for n, t, u in d['projects']]))}{sec('skills', rows(d['skills']))}{sec('education', f'<div class="head"><h3>{e["inst"]}</h3><div class="date">{e["date"]}</div></div><p>{e["major"]}</p>')}{sec('courses', ul(f'{a} — {b}' for a, b in COURSES))}{sec('languages', ul(d['languages']))}</main>
+{sec('summary', f"<p>{d['summary']}</p>")}{sec('experience', jobs)}{sec('projects', rows([(n, t + link(u)) for n, t, u in d['projects']]))}{sec('skills', rows(d['skills']))}{sec('education', f'<div class="head"><h3>{e["inst"]}</h3><div class="date">{e["date"]}</div></div><p>{e["major"]}</p>')}{sec('courses', ul(f'{a} — {b}' for a, b in COURSES))}{sec('recs', ''.join(f'<p class="rec" lang="en">“{q}”<br><span>{n}</span></p>' for q, n in RECS))}{sec('languages', ul(d['languages']))}</main>
 </div></body></html>
 '''
 
@@ -154,7 +158,7 @@ for lang, d in CV.items():
 
 data = {}
 for lang, d in CV.items():
-    data[lang] = dict(downloadFile=f'cv/roman-oleksieienko-cv-{lang}.pdf', downloadName=f'Roman-Oleksieienko-CV-{lang.upper()}.pdf', downloadLabel=d['download'],
+    data[lang] = dict(recs=RECS, downloadFile=f'cv/roman-oleksieienko-cv-{lang}.pdf', downloadName=f'Roman-Oleksieienko-CV-{lang.upper()}.pdf', downloadLabel=d['download'],
                       **{k: d[k] for k in ('name', 'title', 'hint', 'location', 'badge', 'labels', 'summary', 'stats', 'experience', 'projects', 'skills', 'education', 'languages')})
 index = ROOT / 'index.html'
 block = '/* CV:START, written by scripts/build-cv.py */\nconst CV_I18N=' + json.dumps(data, ensure_ascii=False, indent=1).replace('</', '<\\/') + ';\n/* CV:END */'
