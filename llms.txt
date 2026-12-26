@@ -1,0 +1,23 @@
+# Roman Oleksieienko
+
+> Product and UI designer in Ghent, Belgium, with 5+ years in fintech, SaaS and Web3. Open to roles in Belgium and to remote work.
+
+- Email: contact@oleksieienko.com
+- LinkedIn: https://www.linkedin.com/in/roman-oleksieienko-b03606228/
+- Languages: Ukrainian and Russian (native), English (B2), Norwegian (B1), Dutch (A1)
+
+## Resume
+
+- [Resume in English](https://oleksieienko.com/cv/roman-oleksieienko-cv-en.html)
+- [Resume in Dutch](https://oleksieienko.com/cv/roman-oleksieienko-cv-nl.html)
+- [Resume in Russian](https://oleksieienko.com/cv/roman-oleksieienko-cv-ru.html)
+
+## Work, all on https://oleksieienko.com/
+
+- YouHodler (May 2024 to now): web and graphic designer. youhodler.ar, the site for Argentina, made together with a second designer, plus animations and campaigns.
+- Nexa Agency (July 2021 to May 2024): joined as a junior, became Lead Designer, 12+ client products. Warriors Cats and Cherry, two Telegram Mini Apps, were made there.
+- Homeletter (2026): own project, a tool for finding a rental home in Belgium. Before the public launch.
+- CoinFlip (2024 and 2026): crypto wallet concept, live at https://coinflip-wallet.vercel.app
+- Maison Vael (2026): concept fashion store in Next.js
+- Design Scout (2026): private library of website references
+- ARC.TRADE and Wagmio: crypto trading and crypto education
