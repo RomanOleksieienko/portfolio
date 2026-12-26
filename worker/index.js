@@ -158,7 +158,12 @@ export class Stats {
     return Response.json((await this[`op_${op}`](a)) ?? null);
   }
 
-  async op_limit({ kind, ip, max, ms }) { return this.allow(`${kind}:${await this.who(ip, "")}`, max, ms); }
+  async op_limit({ kind, ip, max, ms }) { return this.allow(`${kind}:${await this.who(network(ip), "")}`, max, ms); }
+  op_limit_all({ kind, max, ms }) { return this.allow(`all:${kind}`, max, ms); }
+  op_is_mine({ code }) { return !!code && this.mine().some((x) => x.code === code); }
+  // signing out ends every open session, on all devices: the signature depends on this number
+  op_epoch() { return this.meta("epoch") || ""; }
+  op_new_epoch() { this.setMeta("epoch", crypto.randomUUID()); }
   // the game: three letters, metres and the car. Nothing about who it was
   op_top({ n }) { return this.sql.exec("SELECT name, MAX(m) AS m, car FROM scores GROUP BY name ORDER BY m DESC, ts LIMIT ?", n).toArray(); }
   op_scores() { return this.sql.exec("SELECT id, ts, name, m, car FROM scores ORDER BY m DESC, ts LIMIT 50").toArray(); }
@@ -179,11 +184,12 @@ export class Stats {
   async op_track(e) {
     if (e.me && this.mine().some((x) => x.code === e.me)) return true;
     const who = await this.who(e.ip, e.ua);
-    if (!this.allow(`track:${who}`, 90, 60e3)) return false;
+    const net = await this.who(network(e.ip), "");
+    if (!this.allow(`track:${who}`, 90, 60e3) || !this.allow(`tracknet:${net}`, 400, 60e3)) return false;
     const now = Date.now(), d = day(now);
     const known = this.all("SELECT id FROM visits WHERE id=?", e.visit)[0];
     if (!known) {
-      if (e.event !== "view") return false;
+      if (e.event !== "view" || !this.allow(`visits:${net}`, 60, 3600e3) || !this.allow("all:visits", 3000, DAY)) return false;
       const seen = this.all("SELECT 1 FROM visits WHERE who=? AND start>? LIMIT 1", who, now - DAY)[0];
       this.sql.exec("INSERT INTO visits VALUES(?,?,?,0,?,?,?,?,?,?,?,?,?)", e.visit, now, now, who, e.country, e.city, e.org, e.device, e.browser, e.os, e.ref, e.lang);
       this.sql.exec("INSERT INTO days(day,views,people) VALUES(?,1,?) ON CONFLICT(day) DO UPDATE SET views=views+1, people=people+excluded.people", d, seen ? 0 : 1);
@@ -290,9 +296,25 @@ const mine = async (request, env) => ((env.ADMIN_PASSWORD || "").length >= 12 &&
 const clean = (v, max) => String(v ?? "").replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, max);
 const json = (data, status, headers) => new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json", "X-Content-Type-Options": "nosniff", ...headers } });
 
+// reads at most `max` bytes, then stops: a huge request never fills the memory
+async function readText(request, max) {
+  if (Number(request.headers.get("Content-Length")) > max) return null;
+  if (!request.body) return "";
+  const reader = request.body.getReader(), parts = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) { await reader.cancel().catch(() => {}); return null; }
+    parts.push(value);
+  }
+  return new TextDecoder().decode(await new Blob(parts).arrayBuffer());
+}
+
 async function readJson(request, max) {
-  const text = await request.text();
-  if (text.length > max) return null;
+  const text = await readText(request, max);
+  if (text === null) return null;
   try {
     const v = JSON.parse(text);
     return v && typeof v === "object" ? v : null;
@@ -386,6 +408,7 @@ async function handleScores(request, env, origin) {
   if (!Number.isInteger(m) || m < 1 || m > 9999 || !Number.isInteger(car) || !CARS[car]) return json({ error: "bad score" }, 400, headers);
   const ip = ipOf(request);
   if (!(await stats(env, "limit", { kind: "sc", ip, max: 4, ms: 60e3 })) || !(await stats(env, "limit", { kind: "scday", ip, max: 40, ms: DAY }))) return json({ error: "slow down" }, 429, headers);
+  if (!(await stats(env, "limit_all", { kind: "scores", max: 2000, ms: DAY }))) return json({ error: "slow down" }, 429, headers);
   return json(await stats(env, "score", { name, m, car }), 200, headers);
 }
 
@@ -432,9 +455,9 @@ const same = async (a, b) => {
   for (let i = 0; i < x.length; i++) diff |= x.charCodeAt(i) ^ y.charCodeAt(i);
   return diff === 0;
 };
-async function signedIn(request, secret) {
+async function signedIn(request, env, secret) {
   const [, until, mac] = (request.headers.get("Cookie") || "").match(/(?:^|;\s*)__Host-admin=(\d{13})\.([0-9a-f]{64})(?:;|$)/) || [];
-  return !!until && Number(until) > Date.now() && (await same(mac, await sign(secret, until)));
+  return !!until && Number(until) > Date.now() && (await same(mac, await sign(secret, until + (await stats(env, "epoch")))));
 }
 const cookie = (value, age) => `__Host-admin=${value}; Path=/; Max-Age=${age}; HttpOnly; Secure; SameSite=Strict`;
 
@@ -444,16 +467,21 @@ async function handleAdmin(request, env, url) {
   const back = (headers = {}) => new Response(null, { status: 303, headers: { Location: "/admin", ...headers } });
   if (request.method === "POST") {
     if (request.headers.get("Origin") !== url.origin) return page("Админка", `<main class="login"><h1>Запрос отклонён</h1></main>`, 403);
-    const form = new URLSearchParams((await request.text()).slice(0, 4000));
+    const form = new URLSearchParams((await readText(request, 4000)) || "");
     if (url.pathname === "/admin/login") {
       const ip = ipOf(request);
       if (!(await stats(env, "limit", { kind: "login", ip, max: 8, ms: 15 * 60e3 }))) return loginPage("Слишком много попыток. Подожди 15 минут.", 429);
+      // a ceiling for guesses from everywhere together; Roman's own networks are never locked out by strangers
+      if (!(await stats(env, "is_mine", { code: await mine(request, env) })) && !(await stats(env, "limit_all", { kind: "login", max: 100, ms: 3600e3 }))) return loginPage("Слишком много попыток. Подожди час.", 429);
       if (!(await same(form.get("password") || "", secret))) return loginPage("Пароль не подошёл.", 401);
       const until = String(Date.now() + SESSION);
-      return back({ "Set-Cookie": cookie(`${until}.${await sign(secret, until)}`, SESSION / 1000) });
+      return back({ "Set-Cookie": cookie(`${until}.${await sign(secret, until + (await stats(env, "epoch")))}`, SESSION / 1000) });
     }
-    if (!(await signedIn(request, secret))) return loginPage("", 401);
-    if (url.pathname === "/admin/logout") return back({ "Set-Cookie": cookie("", 0) });
+    if (!(await signedIn(request, env, secret))) return loginPage("", 401);
+    if (url.pathname === "/admin/logout") {
+      await stats(env, "new_epoch");
+      return back({ "Set-Cookie": cookie("", 0) });
+    }
     if (url.pathname === "/admin/link") {
       await makeLink(env, form.get("name"));
       return back();
@@ -485,7 +513,7 @@ async function handleAdmin(request, env, url) {
     return new Response("not found", { status: 404 });
   }
   if (url.pathname !== "/admin") return new Response("not found", { status: 404 });
-  if (!(await signedIn(request, secret))) return loginPage();
+  if (!(await signedIn(request, env, secret))) return loginPage();
   const me = await mine(request, env);
   if (me) await stats(env, "mine", { code: me });
   const days = [7, 30, 90].includes(Number(url.searchParams.get("days"))) ? Number(url.searchParams.get("days")) : 30;
@@ -613,13 +641,13 @@ export default {
     if (url.pathname === "/ws") {
       if (!ALLOWED_ORIGINS.has(origin)) return new Response("forbidden", { status: 403 });
       const inner = new Request(request);
-      inner.headers.set("X-Who", (await sha("room|" + ipOf(request))).slice(0, 16));
+      inner.headers.set("X-Who", (await sha("room|" + network(ipOf(request)))).slice(0, 16));
       return env.CURSOR_ROOM.get(env.CURSOR_ROOM.idFromName("global")).fetch(inner);
     }
     if (url.pathname === "/guestbook") return handleGuestbook(request, env, origin, ctx);
     if (url.pathname === "/scores") return handleScores(request, env, origin);
     if (url.pathname === "/track") return handleTrack(request, env, origin, ctx);
-    if (url.pathname === "/telegram") return handleTelegram(request, env, stats, { notes: notes(env), report: async (p) => (await summary(env, p)).text, link: (name) => makeLink(env, name) });
+    if (url.pathname === "/telegram") return handleTelegram(request, env, stats, { readText, notes: notes(env), report: async (p) => (await summary(env, p)).text, link: (name) => makeLink(env, name) });
     if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) return handleAdmin(request, env, url);
     if (url.pathname === "/stats") return new Response(null, { status: 302, headers: { Location: "/admin" } });
     return new Response("not found", { status: 404, headers: corsHeaders(origin) });

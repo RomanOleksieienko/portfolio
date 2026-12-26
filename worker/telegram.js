@@ -40,12 +40,12 @@ export async function connect(env, stats, origin) {
 export const noteButtons = (ts, shown) => [[shown ? { text: "Скрыть", callback_data: `hide:${ts}` } : { text: "Показать на сайте", callback_data: `show:${ts}` }, { text: "Удалить", callback_data: `ask:${ts}` }]];
 
 // notes: {set(ts, ok), remove(ts)}; report(period) → text; link(name) → address
-export async function handleTelegram(request, env, stats, { notes, report, link }) {
+export async function handleTelegram(request, env, stats, { readText, notes, report, link }) {
   const no = () => new Response("not found", { status: 404 });
   if (!botReady(env) || request.method !== "POST") return no();
   if ((await digest(request.headers.get("X-Telegram-Bot-Api-Secret-Token") || "")) !== (await digest(await hookSecret(env)))) return no();
-  const raw = await request.text();
-  if (raw.length > 100000) return no();
+  const raw = await readText(request, 100000);
+  if (raw === null) return no();
   let u;
   try { u = JSON.parse(raw); } catch (e) { return no(); }
   const done = new Response("ok");
