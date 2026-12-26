@@ -1172,7 +1172,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 @media (prefers-reduced-motion:reduce){.rec-card{transition:none}.rec-card:hover{transform:none}}
 </style>
 <link rel="stylesheet" href="wallpaper/wallpaper.css?v=12">
-<link rel="stylesheet" href="guestbook/guestbook.css?v=2">
+<link rel="stylesheet" href="guestbook/guestbook.css?v=4">
 </head>
 <body>
 <div id="welcome" data-theme="light" data-i18n-attr="aria-label:lock.aria" aria-label="Enter Roman's portfolio">
@@ -1233,7 +1233,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 </section>
 
 <!-- PERSONAL WIDGETS -->
-<button type="button" class="note-stack" onclick="openWin('win-guestbook')"><span class="note-back" aria-hidden="true"></span><span class="note-front"><b data-i18n="guestbook.invite">Leave me a note</b><svg viewBox="0 0 62 54" aria-hidden="true"><path pathLength="1" d="M17 9c-1 5-1 8 0 13"/><path pathLength="1" d="M42 7c-1 5-1 9 1 13"/><path pathLength="1" d="M5 31c8 19 39 21 50-4"/></svg><span data-i18n="guestbook.inviteSub">Draw or write</span></span></button>
+<section class="stickies" aria-label="Guestbook" data-i18n-attr="aria-label:guestbook.title"><button type="button" class="sticky sticky-cta" onclick="openWin('win-guestbook')"><b data-i18n="guestbook.invite">Leave me a note</b><svg viewBox="0 0 62 54" aria-hidden="true"><path pathLength="1" d="M17 9c-1 5-1 8 0 13"/><path pathLength="1" d="M42 7c-1 5-1 9 1 13"/><path pathLength="1" d="M5 31c8 19 39 21 50-4"/></svg></button><div class="sticky-rest"></div></section>
 
 <aside class="desktop-widgets" aria-label="Profile highlights">
   <div class="appearance-widget">
@@ -1620,7 +1620,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
           <div class="ios-group" id="ios-group-projects"></div>
         </section>
 
-        <button type="button" class="m-note" onclick="openMobileDetail('guestbook')"><span class="note-back" aria-hidden="true"></span><span class="note-front"><b data-i18n="guestbook.invite">Leave me a note</b><svg viewBox="0 0 62 54" aria-hidden="true"><path pathLength="1" d="M17 9c-1 5-1 8 0 13"/><path pathLength="1" d="M42 7c-1 5-1 9 1 13"/><path pathLength="1" d="M5 31c8 19 39 21 50-4"/></svg><span data-i18n="guestbook.inviteSub">Draw or write</span></span></button>
+        <section class="stickies m-stickies" aria-label="Guestbook" data-i18n-attr="aria-label:guestbook.title"><button type="button" class="sticky sticky-cta" onclick="openMobileDetail('guestbook')"><b data-i18n="guestbook.invite">Leave me a note</b><svg viewBox="0 0 62 54" aria-hidden="true"><path pathLength="1" d="M17 9c-1 5-1 8 0 13"/><path pathLength="1" d="M42 7c-1 5-1 9 1 13"/><path pathLength="1" d="M5 31c8 19 39 21 50-4"/></svg></button><div class="sticky-rest"></div></section>
 
         <button type="button" class="rec-card m-rec" onclick="openMobileDetail('recs')"><q lang="en">He quickly became my <span style="white-space:nowrap">go-to</span> person for anything visual.</q><small><span class="rec-who"><img src="images/people/davide.webp" width="24" height="24" alt="">Davide Cervetto</span><b data-i18n="rec.read">Read recommendations</b></small></button>
 
@@ -1694,7 +1694,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 
 <div id="game-m" hidden></div>
 <script src="animations/vendor/lottie.min.js"></script>
-<script src="guestbook/guestbook.js?v=1"></script>
+<script src="guestbook/guestbook.js?v=2"></script>
 <script>
 // ── LOCK SCREEN → PERSONAL DESKTOP ────────────────────────
 (function(){
@@ -1793,7 +1793,7 @@ const I18N={
     'mobile.home.title':"Hi, I'm Roman",
     'game.title':'Ghent night drive','game.play':'Play','game.meta':'Small arcade game','dock.procreateTip':'Procreate · sketches','dock.blenderTip':'Blender · 3D scenes','dock.c4dTip':'Cinema 4D · 3D and motion','dock.flTip':'FL Studio · music','dock.geminiTip':'Gemini · AI collaborator','game.close':'Close',
     'rec.title':'Recommendations','rec.read':'Read recommendations','rec.meta':'What teammates say','rec.all':'All six on LinkedIn',
-    'guestbook.title':'Guestbook','guestbook.invite':'Leave me a note','guestbook.inviteSub':'Draw or write','guestbook.draw':'Draw here','guestbook.messagePlaceholder':'or write a few words','guestbook.namePlaceholder':'Your name','guestbook.send':'Pin it','guestbook.sent':'Thank you! Your note will appear here once I have seen it.','guestbook.blank':'The note is empty. Draw or write something first.','guestbook.slow':'One note a minute. Try again in a moment.','guestbook.noLinks':'Links are not allowed here.','guestbook.undo':'Undo','guestbook.thick':'Thick line','guestbook.pen':'Pen colour','guestbook.paper':'Paper colour','guestbook.empty':'No notes yet. Yours can be the first.',
+    'guestbook.title':'Guestbook','guestbook.joke1':'I move things 2px to the left until everyone feels better.','guestbook.joke2':'Yes, I can make the logo bigger. No, I won\'t be happy about it.','guestbook.joke3':'Currently on final_final_v7, this time for real.','guestbook.limit':'That\'s your two notes for today. Come back tomorrow.','guestbook.full':'The board is full right now. Try again later.','guestbook.invite':'Leave me a note','guestbook.draw':'Draw here','guestbook.messagePlaceholder':'or write a few words','guestbook.namePlaceholder':'Your name','guestbook.send':'Pin it','guestbook.sent':'Thank you! Your note will appear here once I have seen it.','guestbook.blank':'The note is empty. Draw or write something first.','guestbook.slow':'One note a minute. Try again in a moment.','guestbook.noLinks':'Links are not allowed here.','guestbook.undo':'Undo','guestbook.thick':'Thick line','guestbook.pen':'Pen colour','guestbook.paper':'Paper colour','guestbook.empty':'No notes yet. Yours can be the first.',
     'guestbook.sending':'Sending…','guestbook.loading':'Loading…',
     'guestbook.error':"Couldn't load the guestbook.",'guestbook.sendError':"Couldn't send — try again.",'guestbook.spotlightMeta':'Leave a public note'
   },
@@ -1864,7 +1864,7 @@ const I18N={
     'mobile.home.title':'Привет, я Роман',
     'game.title':'Ночной Гент','game.play':'Играть','game.meta':'Маленькая аркада','dock.procreateTip':'Procreate · скетчи','dock.blenderTip':'Blender · 3D-сцены','dock.c4dTip':'Cinema 4D · 3D и анимация','dock.flTip':'FL Studio · музыка','dock.geminiTip':'Gemini · AI-помощник','game.close':'Закрыть',
     'rec.title':'Рекомендации','rec.read':'Читать рекомендации','rec.meta':'Что говорят коллеги','rec.all':'Все шесть в LinkedIn',
-    'guestbook.title':'Гостевая книга','guestbook.invite':'Оставь мне заметку','guestbook.inviteSub':'Нарисуй или напиши','guestbook.draw':'Рисуй тут','guestbook.messagePlaceholder':'или напиши пару слов','guestbook.namePlaceholder':'Твоё имя','guestbook.send':'Приколоть','guestbook.sent':'Спасибо! Заметка появится здесь, когда я её посмотрю.','guestbook.blank':'Заметка пустая. Сначала нарисуй или напиши что-нибудь.','guestbook.slow':'Одна заметка в минуту. Попробуй чуть позже.','guestbook.noLinks':'Ссылки здесь нельзя.','guestbook.undo':'Отменить','guestbook.thick':'Толстая линия','guestbook.pen':'Цвет ручки','guestbook.paper':'Цвет бумаги','guestbook.empty':'Заметок пока нет. Твоя может быть первой.',
+    'guestbook.title':'Гостевая книга','guestbook.joke1':'Двигаю всё на 2px влево, пока всем не полегчает.','guestbook.joke2':'Да, логотип можно больше. Нет, рад я не буду.','guestbook.joke3':'Сейчас работаю над final_final_v7, на этот раз точно.','guestbook.limit':'На сегодня твои две заметки готовы. Приходи завтра.','guestbook.full':'Доска сейчас заполнена. Попробуй позже.','guestbook.invite':'Оставь заметку','guestbook.draw':'Рисуй тут','guestbook.messagePlaceholder':'или напиши пару слов','guestbook.namePlaceholder':'Твоё имя','guestbook.send':'Приколоть','guestbook.sent':'Спасибо! Заметка появится здесь, когда я её посмотрю.','guestbook.blank':'Заметка пустая. Сначала нарисуй или напиши что-нибудь.','guestbook.slow':'Одна заметка в минуту. Попробуй чуть позже.','guestbook.noLinks':'Ссылки здесь нельзя.','guestbook.undo':'Отменить','guestbook.thick':'Толстая линия','guestbook.pen':'Цвет ручки','guestbook.paper':'Цвет бумаги','guestbook.empty':'Заметок пока нет. Твоя может быть первой.',
     'guestbook.sending':'Отправка…','guestbook.loading':'Загрузка…',
     'guestbook.error':'Не удалось загрузить гостевую книгу.','guestbook.sendError':'Не получилось отправить — попробуй ещё раз.','guestbook.spotlightMeta':'Оставить публичную заметку'
   },
@@ -1935,7 +1935,7 @@ const I18N={
     'mobile.home.title':'Hoi, ik ben Roman',
     'game.title':'Nachtrit door Gent','game.play':'Spelen','game.meta':'Klein arcadespel','dock.procreateTip':'Procreate · schetsen','dock.blenderTip':'Blender · 3D-scènes','dock.c4dTip':'Cinema 4D · 3D en motion','dock.flTip':'FL Studio · muziek','dock.geminiTip':'Gemini · AI-samenwerking','game.close':'Sluiten',
     'rec.title':'Aanbevelingen','rec.read':'Lees aanbevelingen','rec.meta':'Wat collega’s zeggen','rec.all':'Alle zes op LinkedIn',
-    'guestbook.title':'Gastenboek','guestbook.invite':'Laat een briefje achter','guestbook.inviteSub':'Teken of schrijf iets','guestbook.draw':'Teken hier','guestbook.messagePlaceholder':'of schrijf een paar woorden','guestbook.namePlaceholder':'Je naam','guestbook.send':'Prik het op','guestbook.sent':'Dank je! Je briefje verschijnt hier zodra ik het gezien heb.','guestbook.blank':'Het briefje is leeg. Teken of schrijf eerst iets.','guestbook.slow':'Eén briefje per minuut. Probeer het zo opnieuw.','guestbook.noLinks':'Links zijn hier niet toegestaan.','guestbook.undo':'Terug','guestbook.thick':'Dikke lijn','guestbook.pen':'Kleur van de pen','guestbook.paper':'Kleur van het papier','guestbook.empty':'Nog geen briefjes. Dat van jou kan het eerste zijn.',
+    'guestbook.title':'Gastenboek','guestbook.joke1':'Ik schuif dingen 2px naar links tot iedereen zich beter voelt.','guestbook.joke2':'Ja, het logo kan groter. Nee, blij word ik er niet van.','guestbook.joke3':'Nu bezig met final_final_v7, deze keer echt.','guestbook.limit':'Dat waren je twee briefjes voor vandaag. Kom morgen terug.','guestbook.full':'Het bord is nu vol. Probeer het later opnieuw.','guestbook.invite':'Laat een briefje achter','guestbook.draw':'Teken hier','guestbook.messagePlaceholder':'of schrijf een paar woorden','guestbook.namePlaceholder':'Je naam','guestbook.send':'Prik het op','guestbook.sent':'Dank je! Je briefje verschijnt hier zodra ik het gezien heb.','guestbook.blank':'Het briefje is leeg. Teken of schrijf eerst iets.','guestbook.slow':'Eén briefje per minuut. Probeer het zo opnieuw.','guestbook.noLinks':'Links zijn hier niet toegestaan.','guestbook.undo':'Terug','guestbook.thick':'Dikke lijn','guestbook.pen':'Kleur van de pen','guestbook.paper':'Kleur van het papier','guestbook.empty':'Nog geen briefjes. Dat van jou kan het eerste zijn.',
     'guestbook.sending':'Versturen…','guestbook.loading':'Laden…',
     'guestbook.error':'Kon het gastenboek niet laden.','guestbook.sendError':'Versturen mislukt — probeer opnieuw.','guestbook.spotlightMeta':'Laat een openbaar berichtje achter'
   }

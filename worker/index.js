@@ -276,27 +276,29 @@ const entriesOf = async (env) => JSON.parse((await env.GUESTBOOK.get("entries"))
 
 async function handleGuestbook(request, env, origin) {
   const headers = corsHeaders(origin);
-  if (request.method === "GET") return json((await entriesOf(env)).filter((e) => e.ok !== false).slice(-60).reverse().map(({ ok, ...e }) => e), 200, headers);
+  if (request.method === "GET") return json((await entriesOf(env)).filter((e) => e.ok !== false).slice(-24).reverse().map(({ ok, ...e }) => e), 200, headers);
   if (request.method !== "POST") return json({ error: "method not allowed" }, 405, headers);
   if (!ALLOWED_ORIGINS.has(origin)) return json({ error: "forbidden" }, 403, headers);
   const body = await readJson(request, 40000);
   if (!body) return json({ error: "bad json" }, 400, headers);
   // a hidden field a real visitor never fills in: pretend success, drop silently
   if (body.hp) return json({ ok: true }, 200, headers);
-  const name = clean(body.name, 40);
-  const message = clean(body.message, 300);
+  const name = clean(body.name, 24);
+  const message = clean(body.message, 120);
   const d = body.d === undefined ? null : drawing(body.d);
   if (body.d !== undefined && !d) return json({ error: "bad drawing" }, 400, headers);
   if (!message && !d?.s.length) return json({ error: "empty note" }, 400, headers);
   if (/https?:|www\.|<a\s|\[url/i.test(name + " " + message)) return json({ error: "links are not allowed" }, 400, headers);
   const ip = ipOf(request);
-  if (!(await stats(env, "limit", { kind: "gb", ip, max: 1, ms: 60e3 })) || !(await stats(env, "limit", { kind: "gbday", ip, max: 10, ms: DAY }))) return json({ error: "slow down" }, 429, headers);
+  if (!(await stats(env, "limit", { kind: "gb", ip, max: 1, ms: 60e3 }))) return json({ error: "slow down" }, 429, headers);
+  if (!(await stats(env, "limit", { kind: "gbday", ip, max: 2, ms: DAY }))) return json({ error: "day limit" }, 429, headers);
   const entries = await entriesOf(env);
+  if (entries.filter((e) => e.ok === false).length >= 40) return json({ error: "board is full" }, 429, headers);
   // ok:false keeps the note off the site until Roman approves it in the admin
   // ts is also the note's number in the admin, so two notes never share one
   const ts = Math.max(Date.now(), ...entries.map((e) => (Number(e.ts) || 0) + 1));
   entries.push({ name, message, ts, ...(d ? { d } : {}), ok: false });
-  while (entries.length > 500) entries.shift();
+  while (entries.length > 200) entries.shift();
   await env.GUESTBOOK.put("entries", JSON.stringify(entries));
   return json({ ok: true }, 200, headers);
 }
