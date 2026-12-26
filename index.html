@@ -39,69 +39,6 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--theme-x:85vw;--theme-y:15vh}
 
-/* ── WELCOME (boot "hello") — liquid glass ──────────── */
-#welcome{position:fixed;inset:0;z-index:100000;overflow:hidden;
-  --mx:50%;--my:50%;
-  background:#0b0d12;
-  display:flex;align-items:center;justify-content:center;
-  transition:opacity .9s ease;cursor:pointer}
-#welcome.gone{opacity:0;pointer-events:none}
-
-/* слой 1 — обои сайта, сильно размытые: то, что стекло преломляет */
-#welcome::before{content:'';position:absolute;inset:-8%;
-  background:url('wallpaper.jpg?v=2') center/cover no-repeat;
-  filter:blur(70px) saturate(1.35) brightness(.62);transform:scale(1.14);
-  animation:welDrift 26s ease-in-out infinite alternate}
-/* слой 2 — медленные цветные пятна, дают стеклу переливы */
-#welcome::after{content:'';position:absolute;inset:-20%;pointer-events:none;
-  background:
-    radial-gradient(38% 44% at 24% 32%,rgba(120,175,255,.55),transparent 70%),
-    radial-gradient(34% 40% at 76% 26%,rgba(255,138,190,.42),transparent 72%),
-    radial-gradient(44% 46% at 62% 78%,rgba(126,255,224,.34),transparent 70%);
-  filter:blur(46px);opacity:.9;
-  animation:welBlobs 22s ease-in-out infinite alternate}
-@keyframes welDrift{to{transform:scale(1.2) translate3d(1.6%,-1.4%,0)}}
-@keyframes welBlobs{
-  33%{transform:translate3d(-3%,2.5%,0) scale(1.08)}
-  66%{transform:translate3d(2.6%,-2%,0) scale(1.04)}
-  to {transform:translate3d(-1.4%,-3%,0) scale(1.1)}}
-
-/* Lottie "welcome" — парит прямо над жидким фоном, без панели/рамки */
-#lottie-welcome{position:relative;z-index:2;
-  width:min(60vw,560px);max-width:92vw;
-  filter:drop-shadow(0 0 40px rgba(160,210,255,.55)) drop-shadow(0 18px 44px rgba(0,0,0,.5));
-  opacity:0;transform:scale(.96);
-  transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.22,1,.36,1)}
-#lottie-welcome.in{opacity:1;transform:scale(1)}
-#lottie-welcome svg{width:100%;height:auto;display:block;overflow:visible}
-/* мягкое ледяное свечение позади штриха — без рамки, только blur-halo */
-#lottie-welcome::before{content:'';position:absolute;z-index:-1;
-  left:50%;top:50%;transform:translate(-50%,-50%);
-  width:130%;height:220%;pointer-events:none;
-  background:radial-gradient(45% 55% at 50% 50%,rgba(190,220,255,.5),transparent 70%);
-  filter:blur(46px);mix-blend-mode:screen;
-  opacity:0;animation:glowIn 1.4s .3s ease forwards}
-@keyframes glowIn{to{opacity:.85}}
-/* бегущий световой блик по стеклу — стартует после отрисовки штриха */
-#lottie-welcome::after{content:'';position:absolute;inset:-6% -30%;z-index:3;pointer-events:none;
-  background:linear-gradient(100deg,
-    transparent 40%,rgba(255,255,255,.65) 49%,transparent 58%);
-  mix-blend-mode:screen;opacity:0;
-  animation:glassSweep 2.2s 6s cubic-bezier(.4,0,.2,1) 1}
-@keyframes glassSweep{
-  0%{transform:translateX(-60%);opacity:0}
-  12%{opacity:.9}
-  55%{opacity:.5}
-  100%{transform:translateX(60%);opacity:0}}
-
-#welcome-hint{position:absolute;bottom:38px;left:0;right:0;text-align:center;z-index:2;
-  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',sans-serif;font-size:12px;letter-spacing:.06em;
-  color:rgba(255,255,255,.62);text-shadow:0 1px 12px rgba(0,0,0,.45);
-  opacity:0;transition:opacity .6s;animation:hintIn .6s 2.4s forwards}
-@keyframes hintIn{to{opacity:1}}
-@media(prefers-reduced-motion:reduce){
-  #lottie-welcome{transition:opacity .3s ease!important;transform:none!important}}
-
 body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Inter',sans-serif;overflow:hidden;width:100vw;height:100vh;-webkit-font-smoothing:antialiased}
 #desktop{position:fixed;inset:0;background:url('wallpaper.jpg?v=2') center/cover no-repeat}
 
@@ -550,28 +487,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display'
   mix-blend-mode:soft-light}
 @keyframes desktopDrift{to{transform:translate3d(2.5%,-2%,0) scale(1.06)}}
 
-/* Lock screen — the same world, before the desktop wakes up. */
-#welcome{background:linear-gradient(145deg,#779bbf,#b7cada 48%,#b6a9c4);color:#fff;cursor:pointer}
-#welcome::before{inset:-18%;background:
-    radial-gradient(42% 48% at 16% 20%,rgba(159,205,239,.72),transparent 72%),
-    radial-gradient(38% 46% at 84% 16%,rgba(232,184,215,.46),transparent 74%),
-    radial-gradient(48% 46% at 58% 92%,rgba(173,220,208,.42),transparent 75%);
-  filter:blur(46px) saturate(1.08);animation:desktopDrift 22s ease-in-out infinite alternate}
-#welcome[data-theme="dark"]{background:linear-gradient(180deg,#323232 0%,#484848 20%,#606060 40%,#787878 60%,#929292 80%,#acacac 100%)}
-#welcome[data-theme="dark"]::before{background:none}
-#welcome::after{inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");filter:none;opacity:.18;mix-blend-mode:soft-light;animation:none}
-#welcome[data-theme="dark"]::after{opacity:.17}
-.lock-screen{position:relative;z-index:3;width:min(760px,88vw);height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:70px 20px 38px}
-.lock-date{font-size:20px;font-weight:500;letter-spacing:-.2px;text-shadow:0 2px 18px rgba(28,45,69,.22)}
-.lock-time{font-size:clamp(112px,14vw,194px);font-weight:200;line-height:.9;letter-spacing:-8px;margin-top:8px;font-variant-numeric:tabular-nums;text-shadow:0 10px 40px rgba(28,45,69,.18)}
-.lock-identity{margin-top:auto;display:flex;flex-direction:column;align-items:center}
-.lock-avatar{width:70px;height:70px;border-radius:25px;object-fit:cover;object-position:center 28%;border:1px solid rgba(255,255,255,.48);box-shadow:0 12px 34px rgba(31,51,75,.25)}
-.lock-name{font-size:18px;font-weight:650;margin-top:12px;letter-spacing:-.25px}.lock-role{font-size:13px;color:rgba(255,255,255,.7);margin-top:2px}
-.unlock-button{appearance:none;border:0;margin-top:18px;padding:10px 17px;border-radius:19px;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',sans-serif;font-size:12px;font-weight:600;line-height:1;letter-spacing:.02em;cursor:pointer;
-  background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.10));backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:.5px solid rgba(255,255,255,.36);box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 10px 30px rgba(34,53,78,.18)}
-.unlock-button:hover{background:rgba(255,255,255,.25)}.unlock-button:active{transform:scale(.97)}
-.lock-footnote{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:15px}
-
 #menubar{height:38px;padding:0 15px;background:var(--bar-bg);border-bottom:.5px solid var(--bar-border);box-shadow:0 1px 18px rgba(0,0,0,.08);color:var(--bar-ink);transition:background .3s ease,border-color .3s ease,color .3s ease}
 .mb-apple{margin-right:8px;border:0;background:transparent}.mb-apple img{filter:var(--system-icon-filter);opacity:.78}.mb-item{font-size:12.5px;color:var(--bar-muted);height:28px}.mb-item.bold{color:var(--bar-ink)}.mb-item:hover,.mb-icon:hover{background:var(--bar-hover)}
 .mb-o{filter:var(--system-icon-filter);opacity:.68}.mb-icon{height:30px}.mb-r #mb-dt{font-size:12px;color:var(--bar-muted);padding-right:4px}
@@ -637,7 +552,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
   .desktop-profile{top:62px}.desktop-profile-photo-wrap,.desktop-profile-photo{width:124px;height:124px}.desktop-profile{grid-template-columns:124px 1fr}.desktop-profile h1{font-size:36px;margin-bottom:7px}.profile-actions{margin-top:12px}.desktop-icons{top:294px;row-gap:3px}.desk-ic{min-height:78px}.desk-ic img{width:50px;height:50px}#dock{bottom:7px;gap:7px}.di{width:42px;height:42px}.di img,.di .tech-app{width:42px;height:42px}.di .tech-app{border-radius:11px}
   .desktop-widgets{top:45px;gap:7px}.appearance-widget{min-height:54px}.appearance-orb{width:52px;height:52px;flex-basis:52px}.appearance-glyph{width:26px;height:26px}.weather-card{height:94px;padding:10px}.weather-temp{font-size:27px;margin-top:2px}.weather-meta{font-size:10px}.languages-widget{padding:9px;border-radius:18px}.languages-widget .widget-kicker{margin-bottom:6px}.language-row{padding:5px 1px 4px}.language-meter{margin-top:4px}.language-footer{margin-top:5px}
 }
-@media(prefers-reduced-motion:reduce){#desktop::before,#welcome::before{animation:none}.profile-action,.desk-ic,.appearance-orb,.appearance-glyph{transition:none!important}.appearance-orb.is-animating::after{animation:none!important}.yh-scroll-page,.yh-scroll-thumb{animation:none!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){#desktop::before{animation:none}.profile-action,.desk-ic,.appearance-orb,.appearance-glyph{transition:none!important}.appearance-orb.is-animating::after{animation:none!important}.yh-scroll-page,.yh-scroll-thumb{animation:none!important;transform:none!important}}
 
 /* ══════════════════════════════════════════════════════
    MOBILE — iOS 26 Settings + Liquid Glass (≤900px)
@@ -821,7 +736,6 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 @media(prefers-reduced-motion:reduce){.m-street i{animation:none!important}}#mobile.reduce-motion .m-street i{animation:none!important}
 
 @media (max-width:900px){
-  #welcome{display:none !important}
   #desktop{display:none !important}
   #mobile{display:flex !important}
 }
@@ -1175,25 +1089,12 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 <link rel="stylesheet" href="guestbook/guestbook.css?v=4">
 </head>
 <body>
-<div id="welcome" data-theme="light" data-i18n-attr="aria-label:lock.aria" aria-label="Enter Roman's portfolio">
-  <div class="lock-screen">
-    <div class="lock-date" id="lock-date">Tuesday, August 11</div>
-    <div class="lock-time" id="lock-time">09:41</div>
-    <div class="lock-identity">
-      <img class="lock-avatar" src="images/roman-lilac.jpg" alt="Roman">
-      <div class="lock-name">Roman</div>
-      <div class="lock-role" data-i18n="terminal.roleValue">Product / UI Designer</div>
-      <button class="unlock-button" type="button"><span data-i18n="lock.unlock">Click to enter</span>&nbsp;&nbsp;→</button>
-      <div class="lock-footnote" data-i18n="lock.footer">Portfolio OS · press any key</div>
-    </div>
-  </div>
-</div>
 <div id="desktop" data-theme="light">
 
 <!-- MENUBAR -->
 <div id="menubar">
   <div class="mb-l">
-    <button class="mb-apple" type="button" onclick="lockDesktop()" data-i18n-attr="aria-label:menubar.lockAria" aria-label="Lock portfolio"><img src="icons/ui/apple.svg" alt=""></button>
+    <button class="mb-apple" type="button" onclick="openWin('win-about')" data-i18n-attr="aria-label:common.aboutMe" aria-label="About Me"><img src="icons/ui/apple.svg" alt=""></button>
     <span class="mb-item bold">Roman</span>
     <span class="mb-item" data-i18n="common.work">Work</span>
     <span class="mb-item" data-i18n="common.about">About</span>
@@ -1694,42 +1595,16 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 
 <div id="game-m" hidden></div>
 <script src="animations/vendor/lottie.min.js"></script>
+<script src="track.js?v=1"></script>
 <script src="guestbook/guestbook.js?v=2"></script>
 <script>
-// ── LOCK SCREEN → PERSONAL DESKTOP ────────────────────────
-(function(){
-  const wel=document.getElementById('welcome');
-  if(!wel) return;
-  // A mobile portfolio should open like an app, without a desktop boot gate.
-  if(window.matchMedia('(max-width:900px)').matches){ wel.style.display='none'; return; }
-
-  function toDesktop(){
-    if(wel.classList.contains('gone')) return;
-    wel.classList.add('gone');
-    wel.setAttribute('aria-hidden','true');
-    try{sessionStorage.setItem('unlocked','1')}catch(e){}
-    setTimeout(()=>{if(typeof playDeskVideos==='function')playDeskVideos()},350);
-  }
-  window.unlockDesktop=toDesktop;
-  window.lockDesktop=function(){
-    closeSpotlight();
-    wel.classList.remove('gone');
-    wel.removeAttribute('aria-hidden');
-  };
-  wel.addEventListener('click', toDesktop);
-  window.addEventListener('keydown',e=>{if(!wel.classList.contains('gone') && e.key!=='Tab')toDesktop()});
-  // The lock screen is a greeting, not a gate: it opens by itself.
-  let seen=false;try{seen=sessionStorage.getItem('unlocked')==='1'}catch(e){}
-  setTimeout(toDesktop, seen?150:1900);
-})();
-
 // ── LANGUAGE (EN/RU/NL interface strings) ──────────────
 let LANG='en';
 const I18N={
   en:{
     'common.work':'Work','common.about':'About','common.contact':'Contact','common.skills':'Skills',
     'common.aboutMe':'About Me','common.projects':'Projects','common.screens':'Screens','common.selectedWork':'Selected Work','widgets.music.onRepeat':'On repeat','widgets.music.playing':'Now playing','widgets.music.play':'Play preview','widgets.music.pause':'Pause','widgets.music.open':'Apple Music ↗','weather.high':'H','weather.low':'L','weather.condition.mostlyCloudy':'Mostly cloudy','common.allWork':'All work',
-    'menubar.lockAria':"Lock portfolio",'menubar.search':"Search Roman's portfolio",
+    'menubar.search':"Search Roman's portfolio",
     'menubar.wifiTitle':'Wi-Fi','menubar.spotlightTitle':'Spotlight Search','menubar.controlCenterTitle':'Control Center',
     'menubar.langTitle':'Language',
     'hero.eyebrow':'Product / UI Designer · Belgium and remote','hero.title':"Hi, I'm Roman.",
@@ -1788,7 +1663,6 @@ const I18N={
     'mobile.home.experience':'Experience','mobile.home.noResults':'No projects match','mobile.home.preferences':'Preferences',
     'mobile.home.reduceMotion':'Reduce Motion','mobile.home.footer':'Portfolio OS · Roman, 2026',
     'mobile.prefs.language':'Language','mobile.home.more':'More projects','mobile.next':'Next project',
-    'lock.unlock':'Click to enter','lock.footer':'Portfolio OS · press any key','lock.aria':"Enter Roman's portfolio",
     'languages.nativeCap':'Native','languages.fluentCap':'B2','languages.learningCap':'A1 · Learning',
     'mobile.home.title':"Hi, I'm Roman",
     'game.title':'Ghent night drive','game.play':'Play','game.meta':'Small arcade game','dock.procreateTip':'Procreate · sketches','dock.blenderTip':'Blender · 3D scenes','dock.c4dTip':'Cinema 4D · 3D and motion','dock.flTip':'FL Studio · music','dock.geminiTip':'Gemini · AI collaborator','game.close':'Close',
@@ -1800,7 +1674,7 @@ const I18N={
   ru:{
     'common.work':'Работа','common.about':'Обо мне','common.contact':'Контакты','common.skills':'Навыки',
     'common.aboutMe':'Обо мне','common.projects':'Проекты','common.screens':'Скриншоты','common.selectedWork':'Избранные проекты','widgets.music.onRepeat':'На повторе','widgets.music.playing':'Сейчас играет','widgets.music.play':'Включить превью','widgets.music.pause':'Пауза','widgets.music.open':'Apple Music ↗','weather.high':'Макс.','weather.low':'мин.','weather.condition.mostlyCloudy':'В основном облачно','common.allWork':'Все работы',
-    'menubar.lockAria':'Заблокировать портфолио','menubar.search':'Поиск по портфолио Романа',
+    'menubar.search':'Поиск по портфолио Романа',
     'menubar.wifiTitle':'Wi-Fi','menubar.spotlightTitle':'Поиск Spotlight','menubar.controlCenterTitle':'Пункт управления',
     'menubar.langTitle':'Язык',
     'hero.eyebrow':'Продуктовый / UI-дизайнер · Бельгия и удалённо','hero.title':'Привет, я Роман.',
@@ -1859,7 +1733,6 @@ const I18N={
     'mobile.home.experience':'Опыт','mobile.home.noResults':'Ничего не найдено по запросу','mobile.home.preferences':'Настройки',
     'mobile.home.reduceMotion':'Меньше анимации','mobile.home.footer':'Portfolio OS · Роман, 2026',
     'mobile.prefs.language':'Язык','mobile.home.more':'Ещё проекты','mobile.next':'Следующий проект',
-    'lock.unlock':'Нажмите, чтобы войти','lock.footer':'Portfolio OS · нажмите любую клавишу','lock.aria':'Войти в портфолио Романа',
     'languages.nativeCap':'Родной','languages.fluentCap':'B2','languages.learningCap':'A1 · Учу',
     'mobile.home.title':'Привет, я Роман',
     'game.title':'Ночной Гент','game.play':'Играть','game.meta':'Маленькая аркада','dock.procreateTip':'Procreate · скетчи','dock.blenderTip':'Blender · 3D-сцены','dock.c4dTip':'Cinema 4D · 3D и анимация','dock.flTip':'FL Studio · музыка','dock.geminiTip':'Gemini · AI-помощник','game.close':'Закрыть',
@@ -1871,7 +1744,7 @@ const I18N={
   nl:{
     'common.work':'Werk','common.about':'Over mij','common.contact':'Contact','common.skills':'Vaardigheden',
     'common.aboutMe':'Over mij','common.projects':'Projecten','common.screens':'Schermen','common.selectedWork':'Uitgelicht werk','widgets.music.onRepeat':'Op repeat','widgets.music.playing':'Speelt nu','widgets.music.play':'Preview afspelen','widgets.music.pause':'Pauze','widgets.music.open':'Apple Music ↗','weather.high':'H','weather.low':'L','weather.condition.mostlyCloudy':'Overwegend bewolkt','common.allWork':'Alle werk',
-    'menubar.lockAria':'Portfolio vergrendelen','menubar.search':"Zoek in Romans portfolio",
+    'menubar.search':"Zoek in Romans portfolio",
     'menubar.wifiTitle':'Wifi','menubar.spotlightTitle':'Spotlight-zoekfunctie','menubar.controlCenterTitle':'Bedieningspaneel',
     'menubar.langTitle':'Taal',
     'hero.eyebrow':'Product/UI-designer · België en remote','hero.title':'Hoi, ik ben Roman.',
@@ -1930,7 +1803,6 @@ const I18N={
     'mobile.home.experience':'Ervaring','mobile.home.noResults':'Geen projecten gevonden voor','mobile.home.preferences':'Voorkeuren',
     'mobile.home.reduceMotion':'Beweging beperken','mobile.home.footer':'Portfolio OS · Roman, 2026',
     'mobile.prefs.language':'Taal','mobile.home.more':'Meer projecten','mobile.next':'Volgend project',
-    'lock.unlock':'Klik om te starten','lock.footer':'Portfolio OS · druk op een toets','lock.aria':"Start Romans portfolio",
     'languages.nativeCap':'Moedertaal','languages.fluentCap':'B2','languages.learningCap':'A1 · Leren',
     'mobile.home.title':'Hoi, ik ben Roman',
     'game.title':'Nachtrit door Gent','game.play':'Spelen','game.meta':'Klein arcadespel','dock.procreateTip':'Procreate · schetsen','dock.blenderTip':'Blender · 3D-scènes','dock.c4dTip':'Cinema 4D · 3D en motion','dock.flTip':'FL Studio · muziek','dock.geminiTip':'Gemini · AI-samenwerking','game.close':'Sluiten',
@@ -1976,7 +1848,6 @@ function projTags(key){const base=P[key].tags,trd=PROJ_I18N[LANG]?.[key]?.tags;r
 function setDesktopTheme(theme,persist=true){
   if(theme!=='light'&&theme!=='dark')theme='light';
   document.getElementById('desktop').dataset.theme=theme;
-  document.getElementById('welcome').dataset.theme=theme;
   const isDark=theme==='dark',button=document.getElementById('appearance-toggle');
   button.setAttribute('aria-pressed',String(isDark));
   button.setAttribute('aria-label',tr(isDark?'widgets.appearance.ariaLight':'widgets.appearance.ariaDark'));
@@ -2777,7 +2648,7 @@ function renderDeskCases(){
   arrows.forEach(b=>b.onclick=()=>box.scrollBy({left:+b.dataset.dir*(box.clientWidth-12),behavior:REDUCED.matches?'auto':'smooth'}));
   box.onscroll=edge;edge();
   if(REDUCED.matches)return;
-  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!document.getElementById('welcome')?.matches(':not(.gone)'))v.play().catch(()=>{});else v.pause()}),{threshold:.2});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.2});
   // the card films run slower than in the cases: the first screen should stay calm
   box.querySelectorAll('video').forEach(v=>{v.defaultPlaybackRate=v.playbackRate=.7;io.observe(v)});
 }
@@ -2833,8 +2704,6 @@ function tick(){
   document.getElementById('wc-dn').textContent=d.toUpperCase();
   document.getElementById('wc-d').textContent=day;
   document.getElementById('mb-dt').innerHTML=d.slice(0,3)+' '+day+' '+mon+'  '+h+':'+m;
-  const lockTime=document.getElementById('lock-time');if(lockTime)lockTime.textContent=h+':'+m;
-  const lockDate=document.getElementById('lock-date');if(lockDate)lockDate.textContent=d+', '+new Intl.DateTimeFormat('en',{month:'long',day:'numeric'}).format(now);
   const d2=new Date(now);d2.setDate(day+2);
   const d3=new Date(now);d3.setDate(day+3);
   document.getElementById('wc-l2').textContent=DAYS[d2.getDay()].slice(0,3)+', '+d2.getDate()+' '+MONS[d2.getMonth()];
@@ -3692,23 +3561,6 @@ addEventListener('message',e=>{
 
 // ── GUESTBOOK (Cloudflare Worker + KV) ──────────────────
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-// ── ANALYTICS (fire-and-forget, never blocks the UI) ────
-const LIVE_API='https://roman-portfolio-live.romanoleksieienko.workers.dev';
-// ?notrack=1 once on your own devices → you're never counted again; ?notrack=0 undoes it.
-(function(){try{const q=new URLSearchParams(location.search);if(q.get('notrack')==='1')localStorage.setItem('notrack','1');if(q.get('notrack')==='0')localStorage.removeItem('notrack')}catch(e){}})();
-const TRACK_OFF=(()=>{try{return location.hostname!=='oleksieienko.com'&&location.hostname!=='www.oleksieienko.com'||localStorage.getItem('notrack')==='1'||navigator.webdriver}catch(e){return false}})();
-// where the visit came from: ?ref=cv / ?ref=linkedin … wins over the browser referrer
-const TRACK_REF=(()=>{try{const q=new URLSearchParams(location.search);const tag=q.get('ref')||q.get('utm_source');if(tag)return 'tag:'+tag.slice(0,40);return document.referrer?new URL(document.referrer).hostname:''}catch(e){return ''}})();
-const VISIT=(()=>{try{return crypto.randomUUID()}catch(e){return ''}})(); // lives only while the page is open: no cookies, nothing stored
-function trackEvent(event,meta){
-  if(TRACK_OFF)return;
-  try{
-    const payload=JSON.stringify({event,meta:meta||{},lang:LANG,ref:TRACK_REF,visit:VISIT});
-    // sendBeacon always sends credentials, which the worker's CORS rejects — fetch without them.
-    fetch(LIVE_API+'/track',{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:true,credentials:'omit'}).catch(()=>{});
-  }catch(e){}
-}
-
 // ── LIVE CURSORS (Cloudflare Durable Object presence) ───
 let liveSocket=null;
 const liveCursorEls={};
@@ -3765,9 +3617,15 @@ if(matchMedia('(max-width:900px)').matches)loadGuestbook();else mountGuestbook(d
 connectLiveCursors();
 restoreLang();
 trackEvent('view',{});
-// how long the page was really looked at
-(()=>{let from=document.hidden?0:Date.now(),sum=0;const stop=()=>{if(!from)return;sum+=Date.now()-from;from=0;trackEvent('time',{key:String(Math.round(sum/1000))})};
-document.addEventListener('visibilitychange',()=>document.hidden?stop():from=Date.now());addEventListener('pagehide',stop)})();
+trackReading(()=>{
+  if(matchMedia('(max-width:900px)').matches)return currentDetail?.type==='project'?{key:currentDetail.key,el:document.getElementById('mobile')}:null;
+  const win=document.getElementById('win-finder'),row=document.querySelector('.sb-row.active[data-project]');
+  return row&&getComputedStyle(win).display!=='none'?{key:row.dataset.project,el:document.getElementById('fc')}:null;
+});
+// oleksieienko.com/?case=coinflip opens that case straight away
+(()=>{const key=new URLSearchParams(location.search).get('case');
+if(!Object.hasOwn(P,key||''))return;
+if(matchMedia('(max-width:900px)').matches)openMobileDetail('project',key);else openProjectDesktop(key)})();
 </script>
 <script src="wallpaper/designer.js?v=3"></script>
 <script src="wallpaper/wallpaper.js?v=10"></script>
