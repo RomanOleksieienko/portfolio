@@ -4,6 +4,8 @@ const ALLOWED_ORIGINS = new Set([
   "http://localhost:8791",
 ]);
 
+const LIVE_ORIGINS = new Set(["https://oleksieienko.com", "https://www.oleksieienko.com"]);
+
 const COLORS = ["#0a84ff", "#30d158", "#ff9f0a", "#ff375f", "#bf5af2", "#64d2ff", "#ffd60a"];
 
 function corsHeaders(origin) {
@@ -12,6 +14,7 @@ function corsHeaders(origin) {
     "Access-Control-Allow-Origin": allow,
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
+    "Vary": "Origin",
   };
 }
 
@@ -23,30 +26,39 @@ export class CursorRoom {
   }
 
   async fetch(request) {
+    if (new URL(request.url).pathname === "/count") return Response.json(this.sessions.size);
     if (request.headers.get("Upgrade") !== "websocket") {
       return new Response("expected websocket", { status: 426 });
     }
+    // A room for people, not for floods: a few tabs per address, a ceiling for everyone.
+    const who = request.headers.get("X-Who") || "";
+    const mine = [...this.sessions.values()].filter((s) => s.who === who).length;
+    if (this.sessions.size >= 150 || mine >= 6) return new Response("busy", { status: 429 });
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
     server.accept();
 
     const id = crypto.randomUUID().slice(0, 8);
     const color = COLORS[Math.floor(Math.random() * COLORS.length)];
-    this.sessions.set(server, { id, color });
+    this.sessions.set(server, { id, color, who, second: 0, sent: 0 });
 
     server.send(JSON.stringify({ type: "hello", id, color }));
     this.broadcastCount();
 
     server.addEventListener("message", (evt) => {
+      const me = this.sessions.get(server);
+      const second = Math.floor(Date.now() / 1000);
+      if (!me || typeof evt.data !== "string" || evt.data.length > 200) return;
+      if (me.second !== second) Object.assign(me, { second, sent: 0 });
+      if (++me.sent > 40) return;
       let data;
       try {
         data = JSON.parse(evt.data);
       } catch (e) {
         return;
       }
-      if (data.type !== "move") return;
-      const meta = this.sessions.get(server);
-      if (!meta) return;
+      if (data?.type !== "move" || !Number.isFinite(data.x) || !Number.isFinite(data.y)) return;
+      const meta = me;
       const x = Math.max(0, Math.min(1, Number(data.x)));
       const y = Math.max(0, Math.min(1, Number(data.y)));
       const payload = JSON.stringify({ type: "move", id: meta.id, color: meta.color, x, y });
@@ -88,228 +100,336 @@ export class CursorRoom {
   }
 }
 
-// ── Analytics: lightweight event tracking + a private stats page ──
-function countryFlag(cc) {
-  if (!cc || cc.length !== 2) return "";
-  const A = 127397;
-  return String.fromCodePoint(...[...cc.toUpperCase()].map((c) => c.charCodeAt(0) + A));
+// ── Stats: visits live in their own database (Durable Object with SQLite) ──
+// No cookies and no IP addresses are stored. A visitor is a code made from the address with a random
+// salt that is thrown away every night, so yesterday's visitors cannot be recognised today.
+const DAY = 86400e3;
+const KEEP_DAYS = 90;
+const day = (ts) => new Date(ts).toLocaleDateString("sv-SE", { timeZone: "Europe/Brussels" });
+
+export class Stats {
+  constructor(state, env) {
+    this.state = state;
+    this.env = env;
+    this.sql = state.storage.sql;
+    this.sql.exec(`
+      CREATE TABLE IF NOT EXISTS visits(id TEXT PRIMARY KEY, start INTEGER, last INTEGER, seconds INTEGER DEFAULT 0, who TEXT, country TEXT, city TEXT, org TEXT, device TEXT, browser TEXT, os TEXT, ref TEXT, lang TEXT);
+      CREATE INDEX IF NOT EXISTS visits_start ON visits(start);
+      CREATE TABLE IF NOT EXISTS events(visit TEXT, ts INTEGER, event TEXT, key TEXT);
+      CREATE INDEX IF NOT EXISTS events_visit ON events(visit);
+      CREATE INDEX IF NOT EXISTS events_ts ON events(ts);
+      CREATE TABLE IF NOT EXISTS days(day TEXT PRIMARY KEY, views INTEGER DEFAULT 0, people INTEGER DEFAULT 0, cases INTEGER DEFAULT 0);
+      CREATE TABLE IF NOT EXISTS links(code TEXT PRIMARY KEY, name TEXT, created INTEGER);
+      CREATE TABLE IF NOT EXISTS limits(k TEXT PRIMARY KEY, n INTEGER, until INTEGER);
+      CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT);`);
+  }
+  all(q, ...a) { return this.sql.exec(q, ...a).toArray(); }
+  meta(k) { return this.all("SELECT v FROM meta WHERE k=?", k)[0]?.v; }
+  setMeta(k, v) { this.sql.exec("INSERT INTO meta VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v", k, v); }
+
+  async who(ip, ua) {
+    const today = day(Date.now());
+    if (this.meta("saltDay") !== today) {
+      this.setMeta("salt", crypto.randomUUID() + crypto.randomUUID());
+      this.setMeta("saltDay", today);
+    }
+    return (await sha(`${this.meta("salt")}|${ip}|${ua}`)).slice(0, 20);
+  }
+  // true while `k` was used no more than `max` times in the last `ms`
+  allow(k, max, ms) {
+    const now = Date.now();
+    const row = this.all("SELECT n, until FROM limits WHERE k=?", k)[0];
+    if (!row || row.until < now) {
+      this.sql.exec("DELETE FROM limits WHERE until<?", now);
+      this.sql.exec("INSERT OR REPLACE INTO limits VALUES(?,1,?)", k, now + ms);
+      return true;
+    }
+    this.sql.exec("UPDATE limits SET n=n+1 WHERE k=?", k);
+    return row.n < max;
+  }
+
+  async fetch(request) {
+    const { op, ...a } = await request.json();
+    return Response.json((await this[`op_${op}`](a)) ?? null);
+  }
+
+  async op_limit({ kind, ip, max, ms }) { return this.allow(`${kind}:${await this.who(ip, "")}`, max, ms); }
+  op_free({ kind }) { this.sql.exec("DELETE FROM limits WHERE k LIKE ?", `${kind}:%`); }
+
+  async op_track(e) {
+    const who = await this.who(e.ip, e.ua);
+    if (!this.allow(`track:${who}`, 90, 60e3)) return false;
+    const now = Date.now(), d = day(now);
+    const known = this.all("SELECT id FROM visits WHERE id=?", e.visit)[0];
+    if (!known) {
+      if (e.event !== "view") return false;
+      const seen = this.all("SELECT 1 FROM visits WHERE who=? AND start>? LIMIT 1", who, now - DAY)[0];
+      this.sql.exec("INSERT INTO visits VALUES(?,?,?,0,?,?,?,?,?,?,?,?,?)", e.visit, now, now, who, e.country, e.city, e.org, e.device, e.browser, e.os, e.ref, e.lang);
+      this.sql.exec("INSERT INTO days(day,views,people) VALUES(?,1,?) ON CONFLICT(day) DO UPDATE SET views=views+1, people=people+excluded.people", d, seen ? 0 : 1);
+      if (!(await this.state.storage.getAlarm())) await this.state.storage.setAlarm(now + DAY);
+      return true;
+    }
+    if (this.all("SELECT COUNT(*) n FROM events WHERE visit=?", e.visit)[0].n >= 200) return false;
+    if (e.event === "time") {
+      this.sql.exec("UPDATE visits SET last=?, seconds=MAX(seconds,?) WHERE id=?", now, Math.min(6 * 3600, Number(e.key) || 0), e.visit);
+      return true;
+    }
+    this.sql.exec("UPDATE visits SET last=? WHERE id=?", now, e.visit);
+    this.sql.exec("INSERT INTO events VALUES(?,?,?,?)", e.visit, now, e.event, e.key);
+    if (e.event === "project_open") this.sql.exec("INSERT INTO days(day,cases) VALUES(?,1) ON CONFLICT(day) DO UPDATE SET cases=cases+1", d);
+    return true;
+  }
+
+  // Details older than 90 days are removed every night; only the daily totals stay.
+  async alarm() {
+    const old = Date.now() - KEEP_DAYS * DAY;
+    this.sql.exec("DELETE FROM events WHERE ts<?", old);
+    this.sql.exec("DELETE FROM visits WHERE start<?", old);
+    this.sql.exec("DELETE FROM limits WHERE until<?", Date.now());
+    await this.state.storage.setAlarm(Date.now() + DAY);
+  }
+
+  async op_report({ days }) {
+    // Take the daily totals of the first counter over, once.
+    if (!this.meta("imported")) {
+      const old = JSON.parse((await this.env.GUESTBOOK.get("stats:counts")) || "{}");
+      for (const [d, e] of Object.entries(old.days || {})) this.sql.exec("INSERT INTO days VALUES(?,?,0,?) ON CONFLICT(day) DO UPDATE SET views=views+excluded.views, cases=cases+excluded.cases", d, e.view || 0, e.project_open || 0);
+      this.setMeta("imported", "1");
+    }
+    const from = Date.now() - days * DAY;
+    const top = (col) => this.all(`SELECT ${col} k, COUNT(*) n FROM visits WHERE start>? AND ${col}<>'' GROUP BY k ORDER BY n DESC LIMIT 12`, from);
+    const keys = (event) => this.all("SELECT key k, COUNT(DISTINCT visit) n FROM events WHERE event=? AND ts>? GROUP BY k ORDER BY n DESC LIMIT 14", event, from);
+    const visits = this.all("SELECT * FROM visits WHERE start>? ORDER BY start DESC LIMIT 60", from);
+    for (const v of visits) v.events = this.all("SELECT ts, event, key FROM events WHERE visit=? ORDER BY ts LIMIT 40", v.id);
+    return {
+      total: this.all("SELECT COUNT(*) visits, COUNT(DISTINCT who) people, COALESCE(AVG(NULLIF(seconds,0)),0) seconds FROM visits WHERE start>?", from)[0],
+      cv: this.all("SELECT COUNT(DISTINCT visit) n FROM events WHERE event='cv_download' AND ts>?", from)[0].n,
+      series: this.all("SELECT * FROM days WHERE day>? ORDER BY day", day(from)),
+      refs: this.all("SELECT ref k, COUNT(*) n FROM visits WHERE start>? GROUP BY k ORDER BY n DESC LIMIT 12", from),
+      countries: top("country"), orgs: top("org"), devices: top("device"), cases: keys("project_open"), windows: keys("window_open"), visits,
+      links: this.all("SELECT l.*, (SELECT COUNT(*) FROM visits WHERE ref='tag:'||l.code) n, (SELECT MAX(start) FROM visits WHERE ref='tag:'||l.code) last FROM links l ORDER BY created DESC"),
+    };
+  }
+  op_link({ code, name }) { this.sql.exec("INSERT INTO links VALUES(?,?,?) ON CONFLICT(code) DO UPDATE SET name=excluded.name", code, name, Date.now()); }
+  op_unlink({ code }) { this.sql.exec("DELETE FROM links WHERE code=?", code); }
+}
+
+const stats = async (env, op, args = {}) =>
+  (await env.STATS.get(env.STATS.idFromName("main")).fetch("https://stats/", { method: "POST", body: JSON.stringify({ op, ...args }) })).json();
+
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+const sha = async (s) => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
+const ipOf = (request) => request.headers.get("CF-Connecting-IP") || "";
+const clean = (v, max) => String(v ?? "").replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, max);
+const json = (data, status, headers) => new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json", "X-Content-Type-Options": "nosniff", ...headers } });
+
+async function readJson(request, max) {
+  const text = await request.text();
+  if (text.length > max) return null;
+  try {
+    const v = JSON.parse(text);
+    return v && typeof v === "object" ? v : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function agent(ua) {
+  const os = /iPhone|iPad/.test(ua) ? "iOS" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows" : /Mac OS X/.test(ua) ? "macOS" : /Linux/.test(ua) ? "Linux" : "";
+  const browser = /Edg\//.test(ua) ? "Edge" : /OPR\//.test(ua) ? "Opera" : /Firefox|FxiOS/.test(ua) ? "Firefox" : /LinkedInApp/.test(ua) ? "LinkedIn" : /Instagram/.test(ua) ? "Instagram" : /CriOS|Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "";
+  return { os, browser, device: /Mobi|Android|iPhone|iPad/i.test(ua) ? "mobile" : "desktop" };
 }
 
 async function handleTrack(request, env, origin) {
   const headers = corsHeaders(origin);
-  if (request.method !== "POST") return new Response("method not allowed", { status: 405, headers });
-  let body;
-  try {
-    body = await request.json();
-  } catch (e) {
-    return new Response(JSON.stringify({ error: "bad json" }), { status: 400, headers: { ...headers, "Content-Type": "application/json" } });
-  }
+  if (request.method !== "POST") return json({ error: "method not allowed" }, 405, headers);
   // Dev and automated traffic never reaches the stats.
   const ua = request.headers.get("User-Agent") || "";
-  if (origin !== "https://oleksieienko.com" && origin !== "https://www.oleksieienko.com") return new Response(JSON.stringify({ ok: true, skipped: "origin" }), { headers: { ...headers, "Content-Type": "application/json" } });
-  if (/HeadlessChrome|Playwright|bot|crawler|spider/i.test(ua)) return new Response(JSON.stringify({ ok: true, skipped: "bot" }), { headers: { ...headers, "Content-Type": "application/json" } });
-  const event = String(body.event || "").slice(0, 40);
-  if (!event) return new Response(JSON.stringify({ error: "missing event" }), { status: 400, headers: { ...headers, "Content-Type": "application/json" } });
-  const meta = body.meta && typeof body.meta === "object" ? body.meta : {};
-  const key = meta.key ? String(meta.key).slice(0, 60) : "";
-  const lang = String(body.lang || "").slice(0, 5);
-  const country = request.cf?.country || "";
-  const ref = String(body.ref || "").slice(0, 120);
-  const device = /Mobi|Android|iPhone|iPad/i.test(request.headers.get("User-Agent") || "") ? "mobile" : "desktop";
-
-  const raw = (await env.GUESTBOOK.get("stats:counts")) || "{}";
-  const counts = JSON.parse(raw);
-  counts.events = counts.events || {};
-  counts.events[event] = (counts.events[event] || 0) + 1;
-  if (key) {
-    counts.byKey = counts.byKey || {};
-    counts.byKey[event] = counts.byKey[event] || {};
-    counts.byKey[event][key] = (counts.byKey[event][key] || 0) + 1;
-  }
-  if (lang) { counts.langs = counts.langs || {}; counts.langs[lang] = (counts.langs[lang] || 0) + 1; }
-  if (country) { counts.countries = counts.countries || {}; counts.countries[country] = (counts.countries[country] || 0) + 1; }
-  if (ref) { counts.referrers = counts.referrers || {}; counts.referrers[ref] = (counts.referrers[ref] || 0) + 1; }
-  counts.devices = counts.devices || {};
-  counts.devices[device] = (counts.devices[device] || 0) + 1;
-  const day = new Date().toISOString().slice(0, 10);
-  counts.days = counts.days || {};
-  counts.days[day] = counts.days[day] || {};
-  counts.days[day][event] = (counts.days[day][event] || 0) + 1;
-  await env.GUESTBOOK.put("stats:counts", JSON.stringify(counts));
-
-  const recentRaw = (await env.GUESTBOOK.get("stats:recent")) || "[]";
-  const recent = JSON.parse(recentRaw);
-  recent.push({ event, key, lang, country, device, ref, ts: Date.now() });
-  while (recent.length > 300) recent.shift();
-  await env.GUESTBOOK.put("stats:recent", JSON.stringify(recent));
-
-  return new Response(JSON.stringify({ ok: true }), { headers: { ...headers, "Content-Type": "application/json" } });
-}
-
-// Everything shown on the stats page came from visitors, so it is escaped before it goes into HTML.
-const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-
-function statsRow(label, count, max) {
-  const n = Number(count) || 0;
-  const pct = max > 0 ? Math.round((n / max) * 100) : 0;
-  return `<div class="row"><span class="label">${esc(label)}</span><div class="bar"><div class="fill" style="width:${pct}%"></div></div><span class="count">${n}</span></div>`;
-}
-
-async function handleStats(request, env) {
-  const url = new URL(request.url);
-  if (url.searchParams.get("key") !== env.STATS_KEY) {
-    return new Response("Forbidden — add ?key=... to the URL", { status: 403 });
-  }
-  const counts = JSON.parse((await env.GUESTBOOK.get("stats:counts")) || "{}");
-  const recent = JSON.parse((await env.GUESTBOOK.get("stats:recent")) || "[]").slice().reverse().slice(0, 60);
-
-  const projectOpens = counts.byKey?.project_open || {};
-  const windowOpens = counts.byKey?.window_open || {};
-  const maxProj = Math.max(1, ...Object.values(projectOpens));
-  const maxWin = Math.max(1, ...Object.values(windowOpens));
-  const maxCountry = Math.max(1, ...Object.values(counts.countries || {}));
-  const maxLang = Math.max(1, ...Object.values(counts.langs || {}));
-  const maxDevice = Math.max(1, ...Object.values(counts.devices || {}));
-  const maxRef = Math.max(1, ...Object.values(counts.referrers || {}));
-
-  const sortEntries = (obj) => Object.entries(obj || {}).sort((a, b) => b[1] - a[1]);
-  const days = Object.entries(counts.days || {}).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 60);
-  const maxDay = Math.max(1, ...days.map(([, e]) => e.view || 0));
-  const daysHtml = days.map(([d, e]) => statsRow(`${d} · ${e.project_open || 0} cases`, e.view || 0, maxDay)).join("");
-
-  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portfolio Stats</title>
-<style>
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0b0d12;color:#e8ecf3;margin:0;padding:32px 20px 80px;max-width:880px;margin-left:auto;margin-right:auto}
-h1{font-size:22px;margin:0 0 4px}
-.sub{color:rgba(255,255,255,.4);font-size:13px;margin-bottom:28px}
-h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.45);margin:32px 0 10px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:8px}
-.big{display:flex;gap:14px;flex-wrap:wrap}
-.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px 20px;min-width:120px}
-.card .n{font-size:26px;font-weight:700}
-.card .l{font-size:11px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
-.row{display:flex;align-items:center;gap:10px;margin-bottom:7px;font-size:13px}
-.row .label{width:130px;flex-shrink:0;color:rgba(255,255,255,.85);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bar{flex:1;height:8px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden}
-.bar .fill{height:100%;background:#0a84ff;border-radius:4px}
-.row .count{width:34px;text-align:right;color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums}
-.feed{font-size:12px;color:rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.06);padding:6px 0;display:flex;justify-content:space-between;gap:10px}
-.feed b{color:#e8ecf3;font-weight:500}
-.empty{color:rgba(255,255,255,.35);font-size:13px}
-</style></head><body>
-<h1>Portfolio Stats</h1>
-<div class="sub">roman-portfolio-live · updated on every page load</div>
-
-<div class="big">
-  <div class="card"><div class="n">${counts.events?.view || 0}</div><div class="l">Page views</div></div>
-  <div class="card"><div class="n">${Object.values(projectOpens).reduce((a, b) => a + b, 0)}</div><div class="l">Case opens</div></div>
-  <div class="card"><div class="n">${counts.events?.cv_download || 0}</div><div class="l">CV downloads</div></div>
-  <div class="card"><div class="n">${counts.events?.guestbook_post || 0}</div><div class="l">Guestbook posts</div></div>
-</div>
-
-<h2>Views per day (UTC)</h2>
-${daysHtml || '<div class="empty">No data yet.</div>'}
-<h2>Cases opened</h2>
-${sortEntries(projectOpens).map(([k, c]) => statsRow(k, c, maxProj)).join("") || '<div class="empty">No data yet.</div>'}
-
-<h2>Windows / apps opened</h2>
-${sortEntries(windowOpens).map(([k, c]) => statsRow(k, c, maxWin)).join("") || '<div class="empty">No data yet.</div>'}
-
-<h2>Countries</h2>
-${sortEntries(counts.countries).slice(0, 12).map(([k, c]) => statsRow(countryFlag(k) + " " + k, c, maxCountry)).join("") || '<div class="empty">No data yet.</div>'}
-
-<h2>Language</h2>
-${sortEntries(counts.langs).map(([k, c]) => statsRow(k.toUpperCase(), c, maxLang)).join("") || '<div class="empty">No data yet.</div>'}
-
-<h2>Device</h2>
-${sortEntries(counts.devices).map(([k, c]) => statsRow(k, c, maxDevice)).join("") || '<div class="empty">No data yet.</div>'}
-
-<h2>Top referrers</h2>
-${sortEntries(counts.referrers).slice(0, 10).map(([k, c]) => statsRow(k || "(direct)", c, maxRef)).join("") || '<div class="empty">No data yet.</div>'}
-
-<h2>Recent activity</h2>
-${recent.map((e) => `<div class="feed"><span><b>${esc(e.event)}</b>${e.key ? " · " + esc(e.key) : ""} ${countryFlag(e.country)} ${esc(e.device)}</span><span>${new Date(e.ts).toLocaleString()}</span></div>`).join("") || '<div class="empty">No data yet.</div>'}
-
-</body></html>`;
-
-  return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+  if (!LIVE_ORIGINS.has(origin)) return json({ ok: true, skipped: "origin" }, 200, headers);
+  if (!ua || /Headless|Playwright|bot|crawler|spider|preview/i.test(ua)) return json({ ok: true, skipped: "bot" }, 200, headers);
+  const body = await readJson(request, 2000);
+  const event = String(body?.event || "");
+  const visit = String(body?.visit || "");
+  if (!/^[a-z_]{1,40}$/.test(event) || !/^[0-9a-f-]{36}$/.test(visit)) return json({ error: "bad request" }, 400, headers);
+  const cf = request.cf || {};
+  const ok = await stats(env, "track", {
+    event, visit, ip: ipOf(request), ua: ua.slice(0, 400), key: clean(body.meta?.key, 60), lang: clean(body.lang, 5), ref: clean(body.ref, 120),
+    country: /^[A-Z]{2}$/.test(cf.country || "") ? cf.country : "", city: clean(cf.city, 60), org: clean(cf.asOrganization, 80), ...agent(ua),
+  });
+  return json({ ok }, ok ? 200 : 429, headers);
 }
 
 // ── Guestbook: simple append-only list in KV ──
+const entriesOf = async (env) => JSON.parse((await env.GUESTBOOK.get("entries")) || "[]");
+
 async function handleGuestbook(request, env, origin) {
-  const headers = { "Content-Type": "application/json", ...corsHeaders(origin) };
+  const headers = corsHeaders(origin);
+  if (request.method === "GET") return json((await entriesOf(env)).slice(-200).reverse(), 200, headers);
+  if (request.method !== "POST") return json({ error: "method not allowed" }, 405, headers);
+  if (!ALLOWED_ORIGINS.has(origin)) return json({ error: "forbidden" }, 403, headers);
+  const body = await readJson(request, 4000);
+  if (!body) return json({ error: "bad json" }, 400, headers);
+  // a hidden field a real visitor never fills in: pretend success, drop silently
+  if (body.hp) return json({ ok: true }, 200, headers);
+  const name = clean(body.name, 40);
+  const message = clean(body.message, 300);
+  if (!name || !message) return json({ error: "name and message required" }, 400, headers);
+  if (/https?:|www\.|<a\s|\[url/i.test(name + " " + message)) return json({ error: "links are not allowed" }, 400, headers);
+  const ip = ipOf(request);
+  if (!(await stats(env, "limit", { kind: "gb", ip, max: 1, ms: 60e3 })) || !(await stats(env, "limit", { kind: "gbday", ip, max: 10, ms: DAY }))) return json({ error: "slow down" }, 429, headers);
+  const entries = await entriesOf(env);
+  entries.push({ name, message, ts: Date.now() });
+  while (entries.length > 500) entries.shift();
+  await env.GUESTBOOK.put("entries", JSON.stringify(entries));
+  return json({ ok: true }, 200, headers);
+}
 
-  if (request.method === "GET") {
-    const raw = await env.GUESTBOOK.get("entries");
-    const entries = raw ? JSON.parse(raw) : [];
-    return new Response(JSON.stringify(entries.slice(-200).reverse()), { headers });
-  }
+// ── Admin: password on the server, signed cookie, no scripts on the page ──
+const SESSION = 7 * DAY;
+const sign = async (secret, text) => {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode("admin-session|" + secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return hex(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(text)));
+};
+// compares digests, so the time it takes says nothing about the password
+const same = async (a, b) => {
+  const [x, y] = [await sha(a), await sha(b)];
+  let diff = 0;
+  for (let i = 0; i < x.length; i++) diff |= x.charCodeAt(i) ^ y.charCodeAt(i);
+  return diff === 0;
+};
+async function signedIn(request, secret) {
+  const [, until, mac] = (request.headers.get("Cookie") || "").match(/(?:^|;\s*)__Host-admin=(\d{13})\.([0-9a-f]{64})(?:;|$)/) || [];
+  return !!until && Number(until) > Date.now() && (await same(mac, await sign(secret, until)));
+}
+const cookie = (value, age) => `__Host-admin=${value}; Path=/; Max-Age=${age}; HttpOnly; Secure; SameSite=Strict`;
 
+async function handleAdmin(request, env, url) {
+  const secret = env.ADMIN_PASSWORD || "";
+  if (secret.length < 12) return page("Админка", `<main class="login"><h1>Админка закрыта</h1><p>Пароль ещё не задан или короче 12 символов.</p></main>`, 503);
+  const back = (headers = {}) => new Response(null, { status: 303, headers: { Location: "/admin", ...headers } });
   if (request.method === "POST") {
-    let body;
-    try {
-      body = await request.json();
-    } catch (e) {
-      return new Response(JSON.stringify({ error: "bad json" }), { status: 400, headers });
+    if (request.headers.get("Origin") !== url.origin) return page("Админка", `<main class="login"><h1>Запрос отклонён</h1></main>`, 403);
+    const form = new URLSearchParams((await request.text()).slice(0, 4000));
+    if (url.pathname === "/admin/login") {
+      const ip = ipOf(request);
+      if (!(await stats(env, "limit", { kind: "login", ip, max: 8, ms: 15 * 60e3 }))) return loginPage("Слишком много попыток. Подожди 15 минут.", 429);
+      if (!(await same(form.get("password") || "", secret))) return loginPage("Пароль не подошёл.", 401);
+      const until = String(Date.now() + SESSION);
+      return back({ "Set-Cookie": cookie(`${until}.${await sign(secret, until)}`, SESSION / 1000) });
     }
-    if (body.hp) {
-      // honeypot field a real visitor never fills in — pretend success, drop silently
-      return new Response(JSON.stringify({ ok: true }), { headers });
+    if (!(await signedIn(request, secret))) return loginPage("", 401);
+    if (url.pathname === "/admin/logout") return back({ "Set-Cookie": cookie("", 0) });
+    if (url.pathname === "/admin/link") {
+      const name = clean(form.get("name"), 40);
+      const code = name.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 24) || "link-" + crypto.randomUUID().slice(0, 4);
+      if (name) await stats(env, "link", { code, name });
+      return back();
     }
-    const ip = request.headers.get("CF-Connecting-IP") || "";
-    if (ip) {
-      const rl = `rl:gb:${ip}`;
-      if (await env.GUESTBOOK.get(rl)) return new Response(JSON.stringify({ error: "slow down" }), { status: 429, headers });
-      await env.GUESTBOOK.put(rl, "1", { expirationTtl: 60 });
+    if (url.pathname === "/admin/unlink") {
+      await stats(env, "unlink", { code: String(form.get("code") || "") });
+      return back();
     }
-    const name = String(body.name || "").trim().slice(0, 40);
-    const message = String(body.message || "").trim().slice(0, 300);
-    if (!name || !message) {
-      return new Response(JSON.stringify({ error: "name and message required" }), { status: 400, headers });
+    if (url.pathname === "/admin/note-delete") {
+      const ts = Number(form.get("ts"));
+      const entries = await entriesOf(env);
+      const i = entries.findIndex((e) => e.ts === ts);
+      if (i >= 0) {
+        entries.splice(i, 1);
+        await env.GUESTBOOK.put("entries", JSON.stringify(entries));
+      }
+      return back();
     }
-    const raw = await env.GUESTBOOK.get("entries");
-    const entries = raw ? JSON.parse(raw) : [];
-    entries.push({ name, message, ts: Date.now() });
-    while (entries.length > 500) entries.shift();
-    await env.GUESTBOOK.put("entries", JSON.stringify(entries));
-    const countsRaw = (await env.GUESTBOOK.get("stats:counts")) || "{}";
-    const counts = JSON.parse(countsRaw);
-    counts.events = counts.events || {};
-    counts.events.guestbook_post = (counts.events.guestbook_post || 0) + 1;
-    await env.GUESTBOOK.put("stats:counts", JSON.stringify(counts));
-    return new Response(JSON.stringify({ ok: true }), { headers });
+    return new Response("not found", { status: 404 });
   }
+  if (url.pathname !== "/admin") return new Response("not found", { status: 404 });
+  if (!(await signedIn(request, secret))) return loginPage();
+  const days = [7, 30, 90].includes(Number(url.searchParams.get("days"))) ? Number(url.searchParams.get("days")) : 30;
+  const [r, notes, online] = await Promise.all([
+    stats(env, "report", { days }),
+    entriesOf(env),
+    env.CURSOR_ROOM.get(env.CURSOR_ROOM.idFromName("global")).fetch("https://room/count").then((x) => x.json()).catch(() => 0),
+  ]);
+  return page("Портфолио: гости", adminHtml(r, notes, online, days));
+}
 
-  return new Response("method not allowed", { status: 405, headers });
+// Everything on this page came from visitors, so it is escaped before it goes into HTML.
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const flag = (cc) => (/^[A-Z]{2}$/.test(cc || "") ? String.fromCodePoint(...[...cc].map((c) => 127397 + c.charCodeAt(0))) : "");
+const land = (cc) => { try { return new Intl.DisplayNames(["ru"], { type: "region" }).of(cc); } catch (e) { return cc; } };
+const when = (ts) => new Date(ts).toLocaleString("ru-RU", { timeZone: "Europe/Brussels", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const long = (s) => (s < 1 ? "меньше секунды" : s < 60 ? `${Math.round(s)} с` : `${Math.floor(s / 60)} мин ${Math.round(s % 60)} с`);
+const CASES = { youhodler: "YouHodler", homeletter: "Homeletter", coinflip: "CoinFlip", maisonvael: "Maison Vael", designscout: "Design Scout", arctrade: "ARC.TRADE", wagmio: "Wagmio", nexa: "Nexa Agency", motion3d: "3D & Motion", warriors: "Warriors Cats", cherry: "Cherry" };
+const WINDOWS = { resume: "Резюме", "win-cv": "Резюме", about: "Обо мне", "win-about": "Обо мне", contact: "Контакты", "win-contact": "Контакты", skills: "Навыки", "win-skills": "Навыки", guestbook: "Гостевая", "win-guestbook": "Гостевая", "win-game": "Игра", "win-finder": "Все работы", language: "Язык" };
+const did = (e) => e.event === "project_open" ? CASES[e.key] || e.key : e.event === "window_open" ? WINDOWS[e.key] || e.key : e.event === "cv_download" ? "Скачал(а) резюме" : e.event === "wallpaper" ? "Сменил(а) обои" : e.event === "lang_switch" ? `Язык ${e.key.toUpperCase()}` : `${e.event} ${e.key}`;
+
+function adminHtml(r, notes, online, days) {
+  const names = Object.fromEntries(r.links.map((l) => [l.code, l.name]));
+  const from = (ref) => (!ref ? "Напрямую" : ref.startsWith("tag:") ? names[ref.slice(4)] || ref.slice(4) : ref.replace(/^www\./, ""));
+  const list = (title, rows, label) => {
+    const max = Math.max(1, ...rows.map((x) => x.n));
+    return `<section><h2>${title}</h2>${rows.map((x) => `<div class="row"><span>${esc(label(x.k))}</span><b>${x.n}</b><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect width="${Math.round((x.n / max) * 100)}" height="4" rx="1"/></svg></div>`).join("") || `<p class="none">Пока пусто</p>`}</section>`;
+  };
+  const byDay = Object.fromEntries(r.series.map((d) => [d.day, d]));
+  const series = Array.from({ length: days }, (_, i) => { const d = day(Date.now() - (days - 1 - i) * DAY); return { day: d, views: 0, cases: 0, ...byDay[d] }; });
+  const max = Math.max(4, ...series.map((d) => d.views));
+  const step = 1000 / days;
+  const nice = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("ru-RU", { day: "numeric", month: "short" });
+  const chart = `<figure class="chart"><svg viewBox="0 0 1000 180" preserveAspectRatio="none" role="img" aria-label="Заходы по дням">${series.map((d, i) => `<g><title>${nice(d.day)}: ${d.views} заходов, ${d.cases} кейсов</title><rect class="hit" x="${i * step}" y="0" width="${step}" height="180"/><rect x="${i * step + step * 0.14}" y="${180 - (d.views / max) * 172}" width="${step * 0.72}" height="${(d.views / max) * 172}" rx="3"/></g>`).join("")}</svg><figcaption><span>${nice(series[0].day)}</span><span>максимум ${Math.max(...series.map((d) => d.views))} за день</span><span>${nice(series.at(-1).day)}</span></figcaption></figure>`;
+  const visits = r.visits.map((v) => `<article><header><b>${flag(v.country)} ${esc(v.city || land(v.country) || "Неизвестно")}</b><time>${when(v.start)}</time></header>
+    <p>${esc([from(v.ref), v.org, v.device === "mobile" ? "Телефон" : "Компьютер", v.os, v.browser, v.lang.toUpperCase()].filter(Boolean).join(" · "))}</p>
+    <p class="path">${v.events.map((e) => `<span>${esc(did(e))}</span>`).join("") || "<em>Только главная</em>"}${v.seconds ? `<i>${long(v.seconds)}</i>` : ""}</p></article>`).join("");
+  return `<main><header class="top"><h1>Гости портфолио</h1><nav>${[7, 30, 90].map((d) => `<a href="/admin?days=${d}"${d === days ? ' aria-current="page"' : ""}>${d} дней</a>`).join("")}</nav><form method="post" action="/admin/logout"><button>Выйти</button></form></header>
+  <dl class="nums"><div><dt>Сейчас на сайте</dt><dd>${Number(online) || 0}</dd></div><div><dt>Заходы</dt><dd>${r.total.visits}</dd></div><div><dt>Гости</dt><dd>${r.total.people}</dd></div><div><dt>Смотрят в среднем</dt><dd>${r.total.seconds ? long(r.total.seconds) : "0 с"}</dd></div><div><dt>Скачали резюме</dt><dd>${r.cv}</dd></div></dl>
+  ${chart}
+  <section class="links"><h2>Ссылки для откликов</h2><p>Отправь каждой компании свою ссылку, и здесь будет видно, открыли ли её.</p>
+    <form method="post" action="/admin/link"><input name="name" maxlength="40" placeholder="Название компании" aria-label="Название компании" required><button>Создать ссылку</button></form>
+    ${r.links.map((l) => `<div class="link"><b>${esc(l.name)}</b><code>https://oleksieienko.com/?ref=${esc(l.code)}</code><span>${l.n ? `Открыли: ${l.n}, последний раз ${when(l.last)}` : "Ещё не открывали"}</span><form method="post" action="/admin/unlink"><input type="hidden" name="code" value="${esc(l.code)}"><button class="quiet">Убрать</button></form></div>`).join("")}</section>
+  <div class="lists">${list("Откуда пришли", r.refs, from)}${list("Какие кейсы открывали", r.cases, (k) => CASES[k] || k)}${list("Что ещё открывали", r.windows, (k) => WINDOWS[k] || k)}${list("Страны", r.countries, (k) => `${flag(k)} ${land(k)}`)}${list("Сеть или компания", r.orgs, (k) => k)}${list("Устройства", r.devices, (k) => (k === "mobile" ? "Телефон" : "Компьютер"))}</div>
+  <section class="visits"><h2>Последние заходы</h2>${visits || `<p class="none">Пока никого</p>`}</section>
+  <section class="notes"><h2>Гостевая книга</h2>${notes.slice(-50).reverse().map((n) => `<article><header><b>${esc(n.name)}</b><time>${when(n.ts)}</time></header><p>${esc(n.message)}</p><form method="post" action="/admin/note-delete"><input type="hidden" name="ts" value="${Number(n.ts)}"><button class="quiet">Удалить навсегда</button></form></article>`).join("") || `<p class="none">Записей нет</p>`}</section>
+  <footer>Без куки и без IP-адресов. Подробности заходов хранятся ${KEEP_DAYS} дней, потом остаются только числа по дням.</footer></main>`;
+}
+
+const loginPage = (error = "", status = 200) => page("Вход", `<main class="login"><h1>Гости портфолио</h1><form method="post" action="/admin/login"><label for="p">Пароль</label><input id="p" type="password" name="password" autocomplete="current-password" autofocus required>${error ? `<p role="alert">${error}</p>` : ""}<button>Войти</button></form></main>`, status);
+
+const CSS = `*{box-sizing:border-box}body{margin:0;background:#f4f4f2;color:#17181c;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}main{max-width:1120px;margin:0 auto;padding:36px 24px 72px}h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.03em}h2{margin:0 0 14px;font-size:18px;letter-spacing:-.02em}p{margin:0}
+.top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:32px}.top h1{margin-right:auto}nav{display:flex;padding:3px;border-radius:12px;background:#e6e6e2}nav a{padding:8px 14px;border-radius:9px;color:#5b5d65;text-decoration:none;font-weight:600;font-size:14px}nav a[aria-current]{background:#fff;color:#17181c}
+button,input{font:inherit}button{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#17181c;color:#fff;font-weight:600;cursor:pointer}button.quiet,.top button{background:#e6e6e2;color:#17181c}input{min-height:44px;padding:0 14px;border:1px solid #cfcfca;border-radius:12px;background:#fff;color:inherit;font-size:16px}:focus-visible{outline:2.5px solid #2457f5;outline-offset:2px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;margin:0 0 28px}.nums dt{color:#6a6c74;font-size:14px}.nums dd{margin:2px 0 0;font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.03em}
+.chart{margin:0 0 44px}.chart svg{display:block;width:100%;height:180px}.chart rect{fill:#2457f5}.chart .hit{fill:transparent}.chart g:hover .hit{fill:rgba(36,87,245,.08)}figcaption{display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid #d9d9d4;color:#6a6c74;font-size:13px}
+section{min-width:0}.links,.visits,.notes{margin-bottom:44px}.links>p{margin:-8px 0 14px;color:#6a6c74}.links>form{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.links>form input{flex:1 1 220px;max-width:340px}.link{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:12px 0;border-top:1px solid #d9d9d4}.link code{user-select:all;font:13px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}.link span{margin-left:auto;color:#6a6c74}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px 36px;margin-bottom:44px}.row{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:6px 0}.row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row svg{grid-column:1/-1;width:100%;height:4px;margin-top:4px}.row rect{fill:#2457f5}.none{color:#6a6c74}
+article{padding:16px 0;border-top:1px solid #d9d9d4}article header{display:flex;justify-content:space-between;gap:12px}article time{color:#6a6c74;white-space:nowrap}article p{color:#4c4e56;overflow-wrap:anywhere}.path{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.path span{padding:3px 10px;border-radius:8px;background:#e3e9ff;color:#1b3fb8;font-size:13.5px;font-weight:600}.path i,.path em{padding:3px 0;font-style:normal;color:#6a6c74;font-size:13.5px}.notes article form{margin-top:10px}footer{color:#6a6c74;font-size:13px}
+.login{max-width:380px;padding-top:18vh}.login h1{margin-bottom:22px}.login form{display:grid;gap:10px}.login label{font-weight:600}.login [role=alert]{color:#b3261e}
+@media(prefers-color-scheme:dark){body{background:#121316;color:#f1f1ee}nav,button.quiet,.top button{background:#25272c;color:#f1f1ee}nav a{color:#a2a5ae}nav a[aria-current]{background:#3a3d45;color:#fff}button{background:#f1f1ee;color:#121316}input{background:#1b1d21;border-color:#3a3d45}.chart rect,.row rect{fill:#6f93ff}.chart .hit{fill:transparent}figcaption,article,.link{border-color:#2b2d33}article p{color:#c3c5cc}.nums dt,figcaption,.links>p,.link span,article time,.none,.path i,.path em,footer{color:#9a9da6}.path span{background:#22305e;color:#c5d3ff}.login [role=alert]{color:#ff8f86}}`;
+
+function page(title, body, status = 200) {
+  const nonce = crypto.randomUUID();
+  return new Response(`<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title><style nonce="${nonce}">${CSS}</style></head><body>${body}</body></html>`, {
+    status,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "same-origin",
+      "Strict-Transport-Security": "max-age=31536000", "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+      "Content-Security-Policy": `default-src 'none'; style-src 'nonce-${nonce}'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'`,
+    },
+  });
 }
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const origin = request.headers.get("Origin") || "";
-
-    if (request.method === "OPTIONS") {
-      return new Response(null, { headers: corsHeaders(origin) });
-    }
-
+    if (request.method === "OPTIONS") return new Response(null, { headers: corsHeaders(origin) });
     if (url.pathname === "/ws") {
-      const id = env.CURSOR_ROOM.idFromName("global");
-      const stub = env.CURSOR_ROOM.get(id);
-      return stub.fetch(request);
+      if (!ALLOWED_ORIGINS.has(origin)) return new Response("forbidden", { status: 403 });
+      const inner = new Request(request);
+      inner.headers.set("X-Who", (await sha("room|" + ipOf(request))).slice(0, 16));
+      return env.CURSOR_ROOM.get(env.CURSOR_ROOM.idFromName("global")).fetch(inner);
     }
-
-    if (url.pathname === "/guestbook") {
-      return handleGuestbook(request, env, origin);
-    }
-
-    if (url.pathname === "/track") {
-      return handleTrack(request, env, origin);
-    }
-
-    if (url.pathname === "/stats") {
-      return handleStats(request, env);
-    }
-
+    if (url.pathname === "/guestbook") return handleGuestbook(request, env, origin);
+    if (url.pathname === "/track") return handleTrack(request, env, origin);
+    if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) return handleAdmin(request, env, url);
+    if (url.pathname === "/stats") return new Response(null, { status: 302, headers: { Location: "/admin" } });
     return new Response("not found", { status: 404, headers: corsHeaders(origin) });
   },
 };

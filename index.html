@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.mzstatic.com; media-src 'self' https://*.itunes.apple.com; connect-src 'self' https://roman-portfolio-live.romanoleksieienko.workers.dev wss://roman-portfolio-live.romanoleksieienko.workers.dev https://api.open-meteo.com https://wttr.in; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0b1226" media="(max-width:900px)">
 <title>Roman Oleksieienko — Product / UX-UI Designer</title>
 <meta name="description" content="Product &amp; UX/UI Designer in Ghent, Belgium — Design Lead at YouHodler. Case studies in fintech, crypto, and mobile product design.">
@@ -32,7 +34,7 @@
 {"@context":"https://schema.org","@type":"Person","name":"Roman Oleksieienko","alternateName":"Roman","url":"https://oleksieienko.com/","image":"https://oleksieienko.com/images/roman-portrait.jpg","jobTitle":"Product / UX-UI Designer","email":"mailto:contact@oleksieienko.com","worksFor":{"@type":"Organization","name":"YouHodler"},"address":{"@type":"PostalAddress","addressLocality":"Ghent","addressCountry":"BE"},"sameAs":["https://www.linkedin.com/in/roman-oleksieienko-b03606228/","https://t.me/olexmar"]}
 </script>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&amp;display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--theme-x:85vw;--theme-y:15vh}
@@ -799,7 +801,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .m-hero{position:relative;overflow:hidden;padding:26px 20px 176px;color:#fff;background:
   radial-gradient(1.2px 1.2px at 12% 9%,#fff,transparent),radial-gradient(1px 1px at 31% 22%,#cfe0ff,transparent),radial-gradient(1.4px 1.4px at 47% 7%,#fff,transparent),radial-gradient(1px 1px at 58% 30%,#fff,transparent),radial-gradient(1.2px 1.2px at 71% 15%,#cfe0ff,transparent),radial-gradient(1px 1px at 88% 36%,#fff,transparent),radial-gradient(1px 1px at 94% 58%,#cfe0ff,transparent),radial-gradient(1px 1px at 6% 52%,#fff,transparent),
   linear-gradient(180deg,#0b1226 0,#16244a 62%,#2b3a63 100%)}
-.m-hero-top{display:flex;align-items:flex-start;justify-content:space-between}.m-hero-top img{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:50% 30%;box-shadow:0 0 0 2px rgba(255,255,255,.22)}
+.m-hero-top{display:flex;align-items:flex-start;justify-content:space-between}.m-hero-top img{width:88px;height:88px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.22)}
 .m-free{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:16px;background:rgba(255,255,255,.1);font-size:13px;font-weight:600}
 .m-hero h1{margin:20px 0 6px;font-size:clamp(36px,11vw,44px);line-height:1.05;font-weight:700;letter-spacing:-.04em}
 .m-role{margin:0;font-size:15px;line-height:1.4;font-weight:600;color:rgba(255,255,255,.86)}.m-copy{margin:14px 0 0;max-width:34em;font-size:17px;line-height:1.5;color:rgba(255,255,255,.74)}
@@ -839,6 +841,9 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
   #mobile{display:flex !important}
 }
 
+/* project logos in the Finder list */
+.sb-row .sb-logo{border-radius:5px;object-fit:cover}
+
 /* ── DESKTOP CASE CARDS — work is the first thing you see ── */
 .desk-work{--left:clamp(48px,8vw,126px);position:absolute;z-index:2;left:var(--left);top:clamp(322px,40vh,440px);width:min(calc(100vw - var(--left) - 292px - clamp(22px,3.2vw,50px) - 36px),1240px)}
 .desk-work-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--desk-ink)}
@@ -850,8 +855,8 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .desk-case{appearance:none;border:0;padding:0;margin:0;font:inherit;text-align:left;color:var(--desk-ink);cursor:pointer;background:transparent;
   transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s;outline:none}
 .desk-case-win{border-radius:12px;overflow:hidden;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.7);
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 14px 34px rgba(20,32,48,.18),0 2px 6px rgba(20,32,48,.1);
-  backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);transition:box-shadow .35s}
+  backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
+#desktop.wall-canvas .desk-case-win{background:#fff;border-color:rgba(20,32,48,.1);backdrop-filter:none;-webkit-backdrop-filter:none}#desktop.wall-canvas[data-theme="dark"] .desk-case-win{background:#2a2a2d;border-color:rgba(255,255,255,.12)}
 .desk-case-bar{display:flex;align-items:center;gap:4px;height:20px;padding:0 8px}
 .desk-case-bar i{width:7px;height:7px;border-radius:50%;background:rgba(22,33,50,.18)}
 .desk-case:hover .desk-case-bar i:nth-child(1),.desk-case.is-ghost .desk-case-bar i:nth-child(1){background:#ff5f57}
@@ -864,7 +869,6 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .desk-case-name{margin:0;padding:7px 14px 0;font-size:16px;font-weight:650;letter-spacing:-.02em}
 .desk-case-sub{margin:3px 14px 14px;font-size:12.5px;line-height:1.35;color:var(--desk-muted);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .desk-case:hover,.desk-case:focus-visible,.desk-case.is-ghost{transform:translateY(-6px)}
-.desk-case:hover .desk-case-win,.desk-case:focus-visible .desk-case-win,.desk-case.is-ghost .desk-case-win{box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 26px 50px rgba(20,32,48,.26),0 4px 10px rgba(20,32,48,.12)}
 .desk-case:hover .desk-case-media img,.desk-case:hover .desk-case-media video{transform:scale(1.04)}
 .desk-case:focus-visible .desk-case-win{outline:2px solid #0a84ff;outline-offset:2px}
 #desktop[data-theme="dark"] .desk-case-win{background:rgba(40,46,58,.62);border-color:rgba(255,255,255,.16)}
@@ -1122,7 +1126,8 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .hl-open{display:grid;grid-template-columns:1fr 1fr;gap:var(--hl-gap);align-items:center;margin-bottom:96px}.fc.cs .hl-open{margin-bottom:var(--v)}
 .hl-open .hl-film-main{height:auto;min-height:0;width:100%;aspect-ratio:4/5;border-radius:24px;overflow:hidden}
 .hl-open .hl-intro{margin:0!important;padding-left:8px}.hl-open .hl-intro h2{font-size:clamp(26px,4cqi,36px);line-height:1.1;margin-bottom:26px}.hl-open .hl-intro h3{margin:0 0 6px}.hl-open .hl-intro p+h3{margin-top:18px}
-.fc.cs .m3d{display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--g)}.fc.cs .m3d>*{grid-column:1/-1}.fc.cs .m3d>.yh-capture~.yh-capture{grid-column:auto;margin-bottom:28px!important}.fc.cs .m3d>.yh-capture~.yh-capture>video{aspect-ratio:4/5;object-fit:cover}
+.m3-g{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--g,12px);margin-bottom:var(--v,56px)}.m3{position:relative;grid-column:span var(--w);aspect-ratio:var(--r);margin:0;border-radius:18px;overflow:hidden;background:#0b0d14}.m3>img,.m3>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.m3.is-orbit{background:radial-gradient(80% 90% at 50% 45%,#26345f,#0b1022)}.m3.is-orbit>img{object-fit:contain;padding:4%;box-sizing:border-box}
+.m3.is-toys{display:flex;align-items:center;justify-content:space-evenly;background:#dfe9fb}.m3.is-toys>img{position:static;width:20%;height:78%;object-fit:contain}.fc.cs .m3d .yh-story{margin-bottom:28px}.yh-mobile-case .m3-g{gap:12px;margin-bottom:56px}.yh-mobile-case.m3d .yh-story{margin-bottom:24px}.yh-mobile-case .m3:not([style*="--w:2"]){grid-column:1/-1}.yh-mobile-case .m3[style*="--w:2"]{grid-column:span 3}.yh-mobile-case .m3[style*="--w:2"]:has(+.m3:not([style*="--w:2"])){grid-column:1/-1;aspect-ratio:1}
 /* Argentina */
 .ar b{font-weight:600;color:var(--hl-ink)}
 .ar-scenes{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:28px var(--hl-gap,24px)}.ar-scenes .is-big{grid-column:1/-1}.ar-scenes video{width:100%;height:auto;border-radius:22px;background:#0a0f18}
@@ -1174,7 +1179,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .sf .sf-stage{border-radius:24px;overflow:hidden}
 .yh-mobile-case .sf{margin:0 0 56px}.yh-mobile-case .hl-text+.sf{margin-top:-20px}
 </style>
-<link rel="stylesheet" href="wallpaper/wallpaper.css?v=9">
+<link rel="stylesheet" href="wallpaper/wallpaper.css?v=10">
 </head>
 <body>
 <div id="welcome" data-theme="light" data-i18n-attr="aria-label:lock.aria" aria-label="Enter Roman's portfolio">
@@ -1182,7 +1187,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
     <div class="lock-date" id="lock-date">Tuesday, August 11</div>
     <div class="lock-time" id="lock-time">09:41</div>
     <div class="lock-identity">
-      <img class="lock-avatar" src="images/roman-portrait.jpg" alt="Roman">
+      <img class="lock-avatar" src="images/roman-hi.jpg" alt="Roman">
       <div class="lock-name">Roman</div>
       <div class="lock-role" data-i18n="terminal.roleValue">Product / UI Designer</div>
       <button class="unlock-button" type="button"><span data-i18n="lock.unlock">Click to enter</span>&nbsp;&nbsp;→</button>
@@ -1221,7 +1226,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 
 <!-- PERSONAL INTRO — visible before any app opens -->
 <section class="desktop-profile" aria-labelledby="desktop-profile-title">
-  <div class="desktop-profile-photo-wrap"><img class="desktop-profile-photo" src="images/roman-portrait.jpg" alt="Roman working at a café with his MacBook"></div>
+  <div class="desktop-profile-photo-wrap"><img class="desktop-profile-photo" src="images/roman-hi.jpg" width="720" height="720" alt="Roman winking and showing a peace sign"></div>
   <div>
     <div class="desktop-eyebrow" data-i18n="hero.eyebrow">Product / UI Designer · Belgium and remote</div>
     <h1 id="desktop-profile-title" data-i18n="hero.title">Hi, I’m Roman.</h1>
@@ -1319,18 +1324,18 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
     <div class="finder-body">
       <div class="finder-sb">
         <div class="sb-label" data-i18n="common.work">Work</div>
-        <div class="sb-row active" data-project="youhodler" onclick="showProj('youhodler',this);trackEvent('project_open',{key:'youhodler'})"><img src="icons/Folder.svg">YouHodler</div>
-        <div class="sb-row" data-project="nexa" onclick="showProj('nexa',this);trackEvent('project_open',{key:'nexa'})"><img src="icons/Folder.svg">Nexa Agency</div>
+        <div class="sb-row active" data-project="youhodler" onclick="showProj('youhodler',this);trackEvent('project_open',{key:'youhodler'})"><img class="sb-logo" src="images/youhodler-logo.svg" alt="">YouHodler</div>
+        <div class="sb-row" data-project="nexa" onclick="showProj('nexa',this);trackEvent('project_open',{key:'nexa'})"><img class="sb-logo" src="images/nexa-logo.png" alt="">Nexa Agency</div>
         <div class="sb-label" data-i18n="common.projects">Projects</div>
-        <div class="sb-row" data-project="wagmio" onclick="showProj('wagmio',this);trackEvent('project_open',{key:'wagmio'})"><img src="icons/Folder.svg">Wagmio</div>
-        <div class="sb-row" data-project="coinflip" onclick="showProj('coinflip',this);trackEvent('project_open',{key:'coinflip'})"><img src="icons/Folder.svg">CoinFlip</div>
-        <div class="sb-row" data-project="warriors" onclick="showProj('warriors',this);trackEvent('project_open',{key:'warriors'})"><img src="icons/Folder.svg">Warriors Cats</div>
-        <div class="sb-row" data-project="cherry" onclick="showProj('cherry',this);trackEvent('project_open',{key:'cherry'})"><img src="icons/Folder.svg">Cherry</div>
-        <div class="sb-row" data-project="arctrade" onclick="showProj('arctrade',this);trackEvent('project_open',{key:'arctrade'})"><img src="icons/Folder.svg">ARC.TRADE</div>
-        <div class="sb-row" data-project="maisonvael" onclick="showProj('maisonvael',this);trackEvent('project_open',{key:'maisonvael'})"><img src="icons/Folder.svg">Maison Vael</div>
-        <div class="sb-row" data-project="homeletter" onclick="showProj('homeletter',this);trackEvent('project_open',{key:'homeletter'})"><img src="icons/Folder.svg">Homeletter</div>
-        <div class="sb-row" data-project="designscout" onclick="showProj('designscout',this);trackEvent('project_open',{key:'designscout'})"><img src="icons/Folder.svg">Design Scout</div>
-        <div class="sb-row" data-project="motion3d" onclick="showProj('motion3d',this);trackEvent('project_open',{key:'motion3d'})"><img src="icons/Folder.svg">3D &amp; Motion</div>
+        <div class="sb-row" data-project="wagmio" onclick="showProj('wagmio',this);trackEvent('project_open',{key:'wagmio'})"><img class="sb-logo" src="images/logos/wagmio.webp" alt="">Wagmio</div>
+        <div class="sb-row" data-project="coinflip" onclick="showProj('coinflip',this);trackEvent('project_open',{key:'coinflip'})"><img class="sb-logo" src="images/coinflip-logo.svg" alt="">CoinFlip</div>
+        <div class="sb-row" data-project="warriors" onclick="showProj('warriors',this);trackEvent('project_open',{key:'warriors'})"><img class="sb-logo" src="images/logos/warriors.webp" alt="">Warriors Cats</div>
+        <div class="sb-row" data-project="cherry" onclick="showProj('cherry',this);trackEvent('project_open',{key:'cherry'})"><img class="sb-logo" src="images/logos/cherry.webp" alt="">Cherry</div>
+        <div class="sb-row" data-project="arctrade" onclick="showProj('arctrade',this);trackEvent('project_open',{key:'arctrade'})"><img class="sb-logo" src="images/logos/arctrade.svg" alt="">ARC.TRADE</div>
+        <div class="sb-row" data-project="maisonvael" onclick="showProj('maisonvael',this);trackEvent('project_open',{key:'maisonvael'})"><img class="sb-logo" src="images/logos/maisonvael.webp" alt="">Maison Vael</div>
+        <div class="sb-row" data-project="homeletter" onclick="showProj('homeletter',this);trackEvent('project_open',{key:'homeletter'})"><img class="sb-logo" src="screens/homeletter/icon.svg" alt="">Homeletter</div>
+        <div class="sb-row" data-project="designscout" onclick="showProj('designscout',this);trackEvent('project_open',{key:'designscout'})"><img class="sb-logo" src="images/logos/designscout.svg" alt="">Design Scout</div>
+        <div class="sb-row" data-project="motion3d" onclick="showProj('motion3d',this);trackEvent('project_open',{key:'motion3d'})"><img class="sb-logo" src="images/logos/motion3d.webp" alt="">3D &amp; Motion</div>
         <div class="sb-label" data-i18n="finder.sb.me">Me</div>
         <div class="sb-row" onclick="toggleWin('win-terminal')"><img src="icons/Terminal.svg"><span data-i18n="common.skills">Skills</span></div>
         <div class="sb-row" onclick="toggleWin('win-notes')"><img src="icons/Notes.svg"><span data-i18n="common.aboutMe">About Me</span></div>
@@ -1605,7 +1610,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
     <div class="ios-screen home active" id="ios-home">
       <div class="ios-page-scroll">
         <section class="m-hero" aria-labelledby="ios-intro-title">
-          <div class="m-hero-top"><img src="images/roman-portrait.jpg" width="88" height="88" alt="Roman working at a café with his MacBook" fetchpriority="high"><span class="m-free"><span class="ios-dot"></span><span data-i18n="mobile.home.available">Available</span></span></div>
+          <div class="m-hero-top"><img src="images/roman-hi.jpg" width="88" height="88" alt="Roman winking and showing a peace sign" fetchpriority="high"><span class="m-free"><span class="ios-dot"></span><span data-i18n="mobile.home.available">Available</span></span></div>
           <h1 id="ios-intro-title" data-i18n="mobile.home.title">Hi, I’m Roman</h1>
           <p class="m-role" data-i18n="hero.eyebrow">Product / UI Designer · Belgium and remote</p>
           <p class="m-copy" data-i18n="hero.paragraph">I design fintech and crypto products that feel obvious the moment you open them.</p>
@@ -1770,7 +1775,7 @@ const I18N={
     'spotlight.selectedWork.meta':'Open all case studies','spotlight.about.meta':'Background, principles and tools','spotlight.skills.meta':'Design, code and daily stack',
     'spotlight.youhodler.meta':'Fintech · Product design','spotlight.nexa.meta':'12+ products · Lead Product Designer',
     'spotlight.wagmio.meta':'Crypto education · UI/UX','spotlight.arctrade.meta':'Trading platform · Product & front-end','spotlight.maisonvael.meta':'Fashion e-commerce · Brand & front-end','spotlight.homeletter.meta':'Rental search · Product, brand & website','spotlight.designscout.meta':'Reference library · Product & engineering',
-    'spotlight.motion3d.meta':'Personal practice · Blender',
+    'spotlight.motion3d.meta':'Coins, campaigns, mockups',
     'mobile.home.available':'Available','mobile.home.statYears':'Years','mobile.home.statProducts':'Products','mobile.home.statUsers':'Users',
     'mobile.home.whatIDesign':'What I design','mobile.home.whatIDesignBody':'From discovery and product flows to polished UI, prototypes, design systems, and engineering handoff.',
     'mobile.home.chip.fintech':'Fintech','mobile.home.chip.crypto':'Crypto & Web3','mobile.home.chip.mobile':'Mobile apps',
@@ -1840,7 +1845,7 @@ const I18N={
     'spotlight.selectedWork.meta':'Открыть все кейсы','spotlight.about.meta':'Бэкграунд, принципы и инструменты','spotlight.skills.meta':'Дизайн, код и рабочий стек',
     'spotlight.youhodler.meta':'Финтех · Продуктовый дизайн','spotlight.nexa.meta':'12+ продуктов · Lead Product Designer',
     'spotlight.wagmio.meta':'Крипто-образование · UI/UX','spotlight.arctrade.meta':'Трейдинг-платформа · Продукт и фронтенд','spotlight.maisonvael.meta':'Fashion e-commerce · Бренд и фронтенд','spotlight.homeletter.meta':'Поиск аренды · Продукт, бренд и сайт','spotlight.designscout.meta':'Библиотека референсов · Продукт и разработка',
-    'spotlight.motion3d.meta':'Личная практика · Blender',
+    'spotlight.motion3d.meta':'Монеты, кампании, мокапы',
     'mobile.home.available':'Открыт','mobile.home.statYears':'Года','mobile.home.statProducts':'Продукта','mobile.home.statUsers':'Пользователя',
     'mobile.home.whatIDesign':'Чем занимаюсь','mobile.home.whatIDesignBody':'От discovery и продуктовых флоу до полированного UI, прототипов, дизайн-систем и передачи в разработку.',
     'mobile.home.chip.fintech':'Финтех','mobile.home.chip.crypto':'Крипто и Web3','mobile.home.chip.mobile':'Мобильные приложения',
@@ -1910,7 +1915,7 @@ const I18N={
     'spotlight.selectedWork.meta':'Bekijk alle cases','spotlight.about.meta':'Achtergrond, principes en tools','spotlight.skills.meta':'Design, code en dagelijkse tools',
     'spotlight.youhodler.meta':'Fintech · Productdesign','spotlight.nexa.meta':'12+ producten · Lead Product Designer',
     'spotlight.wagmio.meta':'Crypto-educatie · UI/UX','spotlight.arctrade.meta':'Tradingplatform · Product & front-end','spotlight.maisonvael.meta':'Mode-e-commerce · Merk & front-end','spotlight.homeletter.meta':'Huurwoningen zoeken · Product, merk & website','spotlight.designscout.meta':'Referentiebibliotheek · Product & engineering',
-    'spotlight.motion3d.meta':'Persoonlijke praktijk · Blender',
+    'spotlight.motion3d.meta':'Munten, campagnes, mock-ups',
     'mobile.home.available':'Beschikbaar','mobile.home.statYears':'Jaar','mobile.home.statProducts':'Producten','mobile.home.statUsers':'Gebruikers',
     'mobile.home.whatIDesign':'Wat ik ontwerp','mobile.home.whatIDesignBody':'Van discovery en productflows tot verfijnde UI, prototypes, design systems en overdracht naar engineering.',
     'mobile.home.chip.fintech':'Fintech','mobile.home.chip.crypto':'Crypto & Web3','mobile.home.chip.mobile':'Mobiele apps',
@@ -1940,7 +1945,7 @@ const PROJ_I18N={
     maisonvael:{sub:'Люксовый fashion-магазин · Next.js',tags:['E-commerce','Айдентика','Арт-дирекшн с AI','Next.js']},
     homeletter:{sub:'Поиск аренды в Бельгии · Продукт, бренд и сайт',tags:['Продуктовый дизайн','Айдентика','Веб-приложение','3D и моушн']},
     designscout:{sub:'Приватная библиотека референсов · Node.js',tags:['Продуктовый дизайн','Автоматизация','Node.js','Безопасность']},
-    motion3d:{sub:'Личная практика · Blender',tags:['3D','Моушн-дизайн','Blender','Личное']}
+    motion3d:{sub:'Монеты, кампании и мокапы',tags:['3D','Моушн-дизайн','Blender','Кампании']}
   },
   nl:{
     youhodler:{sub:'YouHodler Argentinië · Web, motion en campagnes',tags:['Webdesign','Motion','3D','Campagnes']},
@@ -1953,7 +1958,7 @@ const PROJ_I18N={
     maisonvael:{sub:'Luxe mode-webshop · Next.js',tags:['E-commerce','Huisstijl','AI-artdirection','Next.js']},
     homeletter:{sub:'Huurwoningen in België · Product, merk & website',tags:['Productdesign','Huisstijl','Webapp','3D & motion']},
     designscout:{sub:'Privé referentiebibliotheek · Node.js',tags:['Productdesign','Automatisering','Node.js','Beveiliging']},
-    motion3d:{sub:'Persoonlijke praktijk · Blender',tags:['3D','Motion design','Blender','Persoonlijk']}
+    motion3d:{sub:'Munten, campagnes en mock-ups',tags:['3D','Motion design','Blender','Campagnes']}
   }
 };
 function tr(key){return (I18N[LANG]&&I18N[LANG][key])??I18N.en[key]??key}
@@ -2202,7 +2207,7 @@ const P = {
     screens:[]
   },
   wagmio:{
-    emoji:'🟠', bg:'linear-gradient(135deg,#7c2d12,#431407)',
+    logo:'images/logos/wagmio.webp', emoji:'🟠', bg:'linear-gradient(135deg,#7c2d12,#431407)',
     name:'Wagmio', period:'2024–2025', role:'UI/UX Designer',
     sub:'Crypto Education · Web & App',
     desc:'Brand identity and product UI for Wagmio — a crypto education platform built around trading signals, bootcamps, and community. Dark, high-energy aesthetic with orange/black palette. Web dashboard, mobile app, and marketing.',
@@ -2221,7 +2226,7 @@ const P = {
     screens:['screens/coinflip/v2-home.webp','screens/coinflip/v2-send.webp','screens/coinflip/v2-buy.webp']
   },
   warriors:{
-    emoji:'🐱', bg:'linear-gradient(135deg,#3b1f6b,#1a0c3a)',
+    logo:'images/logos/warriors.webp', emoji:'🐱', bg:'linear-gradient(135deg,#3b1f6b,#1a0c3a)',
     name:'Warriors Cats', period:'2024', role:'UI Designer',
     sub:'Telegram Mini App · Play-to-Earn Game',
     desc:'UI design for Warriors Cats — a Telegram mini-app PvP game where players battle cats to earn coins. Battle arenas, character selection, leaderboards, airdrop screens, and reward flows optimized for Telegram WebApp.',
@@ -2230,7 +2235,7 @@ const P = {
     screens:['screens/warriors_cats.png','screens/warriors_cats2.png','screens/cat_2.png','screens/cat_3.png']
   },
   cherry:{
-    emoji:'🍒', bg:'linear-gradient(135deg,#7f1d1d,#3d0808)',
+    logo:'images/logos/cherry.webp', emoji:'🍒', bg:'linear-gradient(135deg,#7f1d1d,#3d0808)',
     name:'Cherry', period:'2024', role:'UI Designer',
     sub:'Telegram Mini App · Token Rewards',
     desc:'Designed Cherry — a Telegram mini-app where users earn CHERRY tokens through tasks, referrals, and Telegram Premium bonuses. Dark pink brand, gamified reward flows, wallet connect, leaderboard, and invite screens.',
@@ -2239,7 +2244,7 @@ const P = {
     screens:['screens/cherry.png','screens/cherry2.png','screens/cherry_3.png','screens/cherry_4.png']
   },
   arctrade:{
-    emoji:'📈', bg:'linear-gradient(135deg,#831843,#1a0510)',
+    logo:'images/logos/arctrade.svg', emoji:'📈', bg:'linear-gradient(135deg,#831843,#1a0510)',
     name:'ARC.TRADE', period:'2026', role:'Product Designer & Front-End Architect',
     sub:'Crypto Trading Platform · Next.js',
     desc:'A multilingual crypto trading platform front-end built as an architecture-first showcase — marketing site, live-feeling trading UI, and the SEO/i18n scaffolding needed to scale to many coins and locales without rewriting routes. Token-based design system, live order book, charting, and per-coin/per-locale content architecture. Front-end only — no backend, no real order execution.',
@@ -2249,7 +2254,7 @@ const P = {
     screens:['screens/arctrade/home.png','screens/arctrade/platform.png','screens/arctrade/markets.png','screens/arctrade/buy_btc.png']
   },
   maisonvael:{
-    emoji:'🧥', bg:'linear-gradient(135deg,#8a6a4f,#2a211b)',
+    logo:'images/logos/maisonvael.webp', emoji:'🧥', bg:'linear-gradient(135deg,#8a6a4f,#2a211b)',
     name:'Maison Vael', period:'2026', role:'Brand, Art Direction & Front-End',
     sub:'Luxury Fashion E-commerce · Next.js',
     desc:'A concept store for an invented Parisian label in the quiet-luxury register of The Row and Khaite, with the browsing clarity of Massimo Dutti. Brand, art direction, a 58-piece catalogue with AI-generated campaign and packshot photography, and a full Next.js storefront: mega menu, search, filters, colour variants, wishlist, bag, journal.',
@@ -2268,7 +2273,7 @@ const P = {
     screens:['screens/homeletter/m-home.webp','screens/homeletter/home.webp','screens/homeletter/wall.webp']
   },
   designscout:{
-    emoji:'🔭', bg:'linear-gradient(135deg,#2b3a8f,#0b0d18)',
+    logo:'images/logos/designscout.svg', emoji:'🔭', bg:'linear-gradient(135deg,#2b3a8f,#0b0d18)',
     name:'Design Scout', period:'2026', role:'Product Design & Engineering',
     sub:'Private Reference Library · Node.js',
     desc:'An invite-only library of 4,878 websites, collected automatically from 13 design galleries. Every site is captured on desktop and phone, sorted by subject, colour and style, and cut apart into its header, buttons and logo. A Playwright collector feeds a small platform with its own accounts, invites and security checks.',
@@ -2277,11 +2282,11 @@ const P = {
     screens:['screens/designscout/library.jpg','screens/designscout/detail.jpg','screens/designscout/headers.jpg','screens/designscout/buttons.jpg','screens/designscout/logos.jpg']
   },
   motion3d:{
-    emoji:'🌀', bg:'linear-gradient(135deg,#7c3aed,#1a0b2e)',
+    logo:'images/logos/motion3d.webp', emoji:'🌀', bg:'linear-gradient(135deg,#7c3aed,#1a0b2e)',
     name:'3D & Motion', period:'2026', role:'3D & Motion Design',
-    sub:'Personal Practice · Blender',
-    desc:'Personal 3D and motion design practice in Blender — coin loops, logo animation, and neon crypto-brand motion studies, made outside client work to explore movement, light, and material.',
-    tags:[['3D','to'],['Motion Design','tb'],['Blender','tp'],['Personal','tg']],
+    sub:'Coins, campaigns and mockups',
+    desc:'3D scenes and motion: coins, campaigns for YouHodler Argentina and brand mockups for Homeletter and CoinFlip.',
+    tags:[['3D','to'],['Motion Design','tb'],['Blender','tp'],['Campaigns','tg']],
     layout:'case', caseRenderer:'motion3d',
     screens:[]
   }
@@ -2582,23 +2587,18 @@ function renderCoinflipCase(mobile=false){
 }
 
 function renderMotion3DCase(mobile=false){
-  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const auto=reducedMotion?'':'autoplay ';
-  const clip=(src,title,meta)=>`<figure class="yh-capture"><video ${auto}loop muted playsinline preload="metadata"><source src="${src}" type="video/mp4"></video><figcaption><strong>${title}</strong><span>${meta}</span></figcaption></figure>`;
+  const D='screens/3d/',H='screens/homeletter/',C='screens/coinflip/';
+  const img=(src,alt,w=3,r='16/9')=>`<figure class="m3" style="--w:${w};--r:${r}"><img src="${src}.webp" alt="${alt}" loading="lazy" decoding="async"></figure>`;
+  const film=(src,poster,alt,w=6,r='16/9')=>`<figure class="m3" data-films style="--w:${w};--r:${r}"><video data-hl-film data-src="${src}" poster="${poster}" muted loop playsinline preload="none" aria-label="${alt}"></video>${FILM_BUTTON('Pause or play')}</figure>`;
+  const text=(title,p)=>`<section class="yh-story"><h3>${title}</h3><p>${p}</p></section>`;
   return `<div class="m3d yh-case${mobile?' yh-mobile-case':''}">
-    <section class="yh-story yh-story-intro">
-      <div class="yh-story-kicker">3D &amp; Motion Design · 2026</div><h3>Modeling and animating crypto brand motion in Blender</h3>
-      <p>Outside product UI, I model and animate coin, logo, and neon-brand motion loops in Blender — the kind of asset that ends up as an app icon, a marketing loop, or a hero background rather than a screen of its own.</p>
-    </section>
-    ${clip('screens/coinflip/3d/coin-loop.mp4','Coin loop','Blender · 2K 60fps')}
-    <section class="yh-story">
-      <h3>Logo and brand-mark motion studies</h3>
-      <p>Turning a flat logo into something that holds attention for a few seconds — wave, wipe, and reveal studies built to loop cleanly for a hero section or a launch teaser.</p>
-    </section>
-    ${clip('screens/coinflip/3d/logo-wave.mp4','Logo wave','Blender motion study')}
-    ${clip('screens/coinflip/3d/neon-crypto.mp4','Neon crypto','Blender motion study')}
-    ${clip('screens/coinflip/3d/neon-cascade.mp4','Neon cascade','Blender motion study')}
-    <div class="yh-case-note">Personal 3D/motion practice, modeled and rendered in Blender.</div>
+    <div class="m3-g">${film(D+'coin-loop.mp4',C+'3d/coin-loop.webp','A Bitcoin coin turns into Ethereum',6,'16/11')}<figure class="m3 is-orbit" style="--w:6;--r:16/9"><img src="${D}orbit.webp" alt="Crypto coins on one orbit" loading="lazy" decoding="async"></figure></div>
+    ${text('Campaigns for YouHodler Argentina','Scenes for promo banners, app store events and emails: trading in pesos, QR cashback and the 13th salary.')}
+    <div class="m3-g">${img(D+'tv','Three old TV sets with campaign slogans',6)}${film('screens/films/motion-rubik.mp4','screens/films/motion-rubik.webp','A cube of coins turns',3)}${film(D+'led.mp4',D+'led.webp','A LED wall turns a peso sign into USDT',3)}${img(D+'cage','Blue wire basket',2,'4/5')}${img(D+'basket','Basket with campaign stickers',2,'4/5')}${img(D+'notebook','Notebook with the campaign slogan',2,'4/5')}${img(D+'blackfriday','Black Friday scene with a phone, a QR code and a shopping bag',3)}${img(D+'strip','A strip of campaign posters',3)}${img(D+'disc-orange','Golden disc award and a QR code on orange',3)}${img(D+'disc-night','Golden disc award and a QR code on a dark stage',3)}</div>
+    ${text('Christmas and New Year','The same phone and QR code in snow, on a summer patio and under fireworks. The ice melts and freezes again in a loop.')}
+    <div class="m3-g">${film(D+'ice.mp4',D+'ice.webp','A phone frozen in a block of ice slowly thaws')}${img(D+'snow','Phone and Christmas trees in the snow',3)}${img(D+'fireworks','Phone and a Christmas tree under fireworks',3)}<figure class="m3 is-toys" style="--w:6;--r:16/6">${['toy-USDT_a','toy-bow','toy-USDC_b','toy-USDT_c'].map(n=>`<img src="${D}${n}.webp" alt="" loading="lazy" decoding="async">`).join('')}</figure>${img(D+'thirteen','Chrome number 13 between two coins',3)}${img(D+'slot','A coin drops into a white slot',3)}${img(D+'dome','Coins under a glass dome',3)}${img(D+'piggy','White piggy bank with a coin',3)}</div>
+    ${text('Homeletter and CoinFlip','A brand film that builds the letter h, and both brands on real objects.')}
+    <div class="m3-g">${film(H+'film.mp4',H+'poster-door.jpg','The Homeletter film')}${img(H+'door','Homeletter on a front door',2,'4/5')}${img(H+'seal','Homeletter wax seal',2,'4/5')}${img(H+'tote','Homeletter tote bag',2,'4/5')}${img(C+'m-phones-wide','CoinFlip on two phones',6)}${img(C+'m-coin-wide','CoinFlip coin',3)}${img(C+'m-wall-wide','CoinFlip posters on a wall',3)}</div>
   </div>`;
 }
 
@@ -3026,7 +3026,7 @@ function skillsDataLang(){
 
 function aboutHeroHtml(){return `
   <div class="ios-hero">
-    <img class="ios-avatar-photo" src="images/roman-portrait.jpg" alt="Roman">
+    <img class="ios-avatar-photo" src="images/roman-street.jpg" alt="Roman in Brussels with a coffee">
     <div class="ios-hero-name">Roman</div>
     <div class="ios-hero-sub"><span class="ios-dot"></span>&nbsp;${tr('aboutHero.available')}</div>
     <div class="ios-hero-note">${tr('aboutHero.note')}</div>
@@ -3057,7 +3057,7 @@ function aboutHtml(){return `
 
 function contactHtml(){return `
   <div class="ios-hero" style="padding-bottom:16px">
-    <img class="ios-avatar-photo" src="images/roman-portrait.jpg" alt="Roman">
+    <img class="ios-avatar-photo" src="images/roman-street.jpg" alt="Roman in Brussels with a coffee">
     <div class="ios-hero-name">${tr('contact.heroTitle')}</div>
     <div class="ios-hero-note">${tr('contact.heroNote')}</div>
   </div>
@@ -3720,10 +3720,11 @@ const LIVE_API='https://roman-portfolio-live.romanoleksieienko.workers.dev';
 const TRACK_OFF=(()=>{try{return location.hostname!=='oleksieienko.com'&&location.hostname!=='www.oleksieienko.com'||localStorage.getItem('notrack')==='1'||navigator.webdriver}catch(e){return false}})();
 // where the visit came from: ?ref=cv / ?ref=linkedin … wins over the browser referrer
 const TRACK_REF=(()=>{try{const q=new URLSearchParams(location.search);const tag=q.get('ref')||q.get('utm_source');if(tag)return 'tag:'+tag.slice(0,40);return document.referrer?new URL(document.referrer).hostname:''}catch(e){return ''}})();
+const VISIT=(()=>{try{return crypto.randomUUID()}catch(e){return ''}})(); // lives only while the page is open: no cookies, nothing stored
 function trackEvent(event,meta){
   if(TRACK_OFF)return;
   try{
-    const payload=JSON.stringify({event,meta:meta||{},lang:LANG,ref:TRACK_REF});
+    const payload=JSON.stringify({event,meta:meta||{},lang:LANG,ref:TRACK_REF,visit:VISIT});
     // sendBeacon always sends credentials, which the worker's CORS rejects — fetch without them.
     fetch(LIVE_API+'/track',{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:true,credentials:'omit'}).catch(()=>{});
   }catch(e){}
@@ -3785,7 +3786,11 @@ loadGuestbook();
 connectLiveCursors();
 restoreLang();
 trackEvent('view',{});
+// how long the page was really looked at
+(()=>{let from=document.hidden?0:Date.now(),sum=0;const stop=()=>{if(!from)return;sum+=Date.now()-from;from=0;trackEvent('time',{key:String(Math.round(sum/1000))})};
+document.addEventListener('visibilitychange',()=>document.hidden?stop():from=Date.now());addEventListener('pagehide',stop)})();
 </script>
-<script src="wallpaper/wallpaper.js?v=9"></script>
+<script src="wallpaper/designer.js?v=1"></script>
+<script src="wallpaper/wallpaper.js?v=10"></script>
 </body>
 </html>
