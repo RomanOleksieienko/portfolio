@@ -1,3 +1,5 @@
+import { botReady, connect, handleTelegram, noteButtons, say } from "./telegram.js";
+
 const ALLOWED_ORIGINS = new Set([
   "https://oleksieienko.com",
   "https://www.oleksieienko.com",
@@ -118,6 +120,7 @@ export class Stats {
       CREATE TABLE IF NOT EXISTS events(visit TEXT, ts INTEGER, event TEXT, key TEXT);
       CREATE INDEX IF NOT EXISTS events_visit ON events(visit);
       CREATE INDEX IF NOT EXISTS events_ts ON events(ts);
+      CREATE TABLE IF NOT EXISTS reads(visit TEXT, key TEXT, seconds INTEGER, depth INTEGER, PRIMARY KEY(visit, key));
       CREATE TABLE IF NOT EXISTS days(day TEXT PRIMARY KEY, views INTEGER DEFAULT 0, people INTEGER DEFAULT 0, cases INTEGER DEFAULT 0);
       CREATE TABLE IF NOT EXISTS links(code TEXT PRIMARY KEY, name TEXT, created INTEGER);
       CREATE TABLE IF NOT EXISTS limits(k TEXT PRIMARY KEY, n INTEGER, until INTEGER);
@@ -167,7 +170,9 @@ export class Stats {
       this.sql.exec("INSERT INTO visits VALUES(?,?,?,0,?,?,?,?,?,?,?,?,?)", e.visit, now, now, who, e.country, e.city, e.org, e.device, e.browser, e.os, e.ref, e.lang);
       this.sql.exec("INSERT INTO days(day,views,people) VALUES(?,1,?) ON CONFLICT(day) DO UPDATE SET views=views+1, people=people+excluded.people", d, seen ? 0 : 1);
       if (!(await this.state.storage.getAlarm())) await this.state.storage.setAlarm(now + DAY);
-      return true;
+      // a personal link was opened: say so, at most once in half an hour for each link
+      const link = e.ref.startsWith("tag:") && this.all("SELECT code, name FROM links WHERE code=?", e.ref.slice(4))[0];
+      return link && this.allow(`ping:${link.code}`, 1, 30 * 60e3) ? { link: link.name } : true;
     }
     if (this.all("SELECT COUNT(*) n FROM events WHERE visit=?", e.visit)[0].n >= 200) return false;
     if (e.event === "time") {
@@ -175,6 +180,12 @@ export class Stats {
       return true;
     }
     this.sql.exec("UPDATE visits SET last=? WHERE id=?", now, e.visit);
+    if (e.event === "case_read") {
+      if (!Object.hasOwn(CASES, e.key)) return false;
+      if (this.all("SELECT COUNT(*) n FROM reads WHERE visit=?", e.visit)[0].n >= 30) return false;
+      this.sql.exec("INSERT INTO reads VALUES(?,?,?,?) ON CONFLICT(visit,key) DO UPDATE SET seconds=MAX(seconds,excluded.seconds), depth=MAX(depth,excluded.depth)", e.visit, e.key, e.s, e.p);
+      return true;
+    }
     this.sql.exec("INSERT INTO events VALUES(?,?,?,?)", e.visit, now, e.event, e.key);
     if (e.event === "project_open") this.sql.exec("INSERT INTO days(day,cases) VALUES(?,1) ON CONFLICT(day) DO UPDATE SET cases=cases+1", d);
     return true;
@@ -185,6 +196,7 @@ export class Stats {
     const old = Date.now() - KEEP_DAYS * DAY;
     this.sql.exec("DELETE FROM events WHERE ts<?", old);
     this.sql.exec("DELETE FROM visits WHERE start<?", old);
+    this.sql.exec("DELETE FROM reads WHERE visit NOT IN (SELECT id FROM visits)");
     this.sql.exec("DELETE FROM limits WHERE until<?", Date.now());
     await this.state.storage.setAlarm(Date.now() + DAY);
   }
@@ -200,16 +212,45 @@ export class Stats {
     const top = (col) => this.all(`SELECT ${col} k, COUNT(*) n FROM visits WHERE start>? AND ${col}<>'' GROUP BY k ORDER BY n DESC LIMIT 12`, from);
     const keys = (event) => this.all("SELECT key k, COUNT(DISTINCT visit) n FROM events WHERE event=? AND ts>? GROUP BY k ORDER BY n DESC LIMIT 14", event, from);
     const visits = this.all("SELECT * FROM visits WHERE start>? ORDER BY start DESC LIMIT 60", from);
-    for (const v of visits) v.events = this.all("SELECT ts, event, key FROM events WHERE visit=? ORDER BY ts LIMIT 40", v.id);
+    for (const v of visits) {
+      v.events = this.all("SELECT ts, event, key FROM events WHERE visit=? ORDER BY ts LIMIT 40", v.id);
+      v.reads = this.all("SELECT key, seconds, depth FROM reads WHERE visit=? ORDER BY seconds DESC", v.id);
+    }
     return {
       total: this.all("SELECT COUNT(*) visits, COUNT(DISTINCT who) people, COALESCE(AVG(NULLIF(seconds,0)),0) seconds FROM visits WHERE start>?", from)[0],
       cv: this.all("SELECT COUNT(DISTINCT visit) n FROM events WHERE event='cv_download' AND ts>?", from)[0].n,
       series: this.all("SELECT * FROM days WHERE day>? ORDER BY day", day(from)),
       refs: this.all("SELECT ref k, COUNT(*) n FROM visits WHERE start>? GROUP BY k ORDER BY n DESC LIMIT 12", from),
-      countries: top("country"), orgs: top("org"), devices: top("device"), cases: keys("project_open"), windows: keys("window_open"), visits,
+      countries: top("country"), orgs: top("org"), devices: top("device"), cases: this.reading(from, Date.now()), out: keys("link"), windows: keys("window_open"), visits,
       links: this.all("SELECT l.*, (SELECT COUNT(*) FROM visits WHERE ref='tag:'||l.code) n, (SELECT MAX(start) FROM visits WHERE ref='tag:'||l.code) last FROM links l ORDER BY created DESC"),
     };
   }
+  // which cases were looked at, by how many visits, how long and how far down
+  reading(from, to) {
+    return this.all(`SELECT k, COUNT(*) n, AVG(seconds) seconds, AVG(depth) depth FROM (
+      SELECT key k, visit, MAX(seconds) seconds, MAX(depth) depth FROM (
+        SELECT DISTINCT key, visit, NULL seconds, NULL depth FROM events WHERE event='project_open' AND ts>=? AND ts<?
+        UNION ALL SELECT r.key, r.visit, r.seconds, r.depth FROM reads r JOIN visits v ON v.id=r.visit WHERE v.start>=? AND v.start<?
+      ) GROUP BY key, visit) GROUP BY k ORDER BY n DESC, seconds DESC LIMIT 14`, from, to, from, to);
+  }
+  op_summary({ from, to }) {
+    const by = (col) => this.all(`SELECT ${col} k, COUNT(*) n FROM visits WHERE start>=? AND start<? GROUP BY k ORDER BY n DESC LIMIT 6`, from, to);
+    return {
+      total: this.all("SELECT COUNT(*) visits, COUNT(DISTINCT who) people, COALESCE(AVG(NULLIF(seconds,0)),0) seconds FROM visits WHERE start>=? AND start<?", from, to)[0],
+      cv: this.all("SELECT COUNT(DISTINCT visit) n FROM events WHERE event='cv_download' AND ts>=? AND ts<?", from, to)[0].n,
+      cases: this.reading(from, to), refs: by("ref"), countries: by("country"), links: this.all("SELECT code, name FROM links"),
+    };
+  }
+  op_bot() { return { chat: this.meta("tgChat") || "" }; }
+  op_bot_code({ code }) { this.setMeta("tgCode", JSON.stringify({ code, until: Date.now() + 15 * 60e3 })); }
+  op_bot_pair({ code, chat }) {
+    const want = JSON.parse(this.meta("tgCode") || "{}");
+    if (!want.code || want.code !== code || want.until < Date.now()) return false;
+    this.sql.exec("DELETE FROM meta WHERE k='tgCode'");
+    this.setMeta("tgChat", chat);
+    return true;
+  }
+  op_bot_off() { this.sql.exec("DELETE FROM meta WHERE k IN ('tgChat','tgCode')"); }
   op_link({ code, name }) { this.sql.exec("INSERT INTO links VALUES(?,?,?) ON CONFLICT(code) DO UPDATE SET name=excluded.name", code, name, Date.now()); }
   op_unlink({ code }) { this.sql.exec("DELETE FROM links WHERE code=?", code); }
 }
@@ -240,7 +281,7 @@ function agent(ua) {
   return { os, browser, device: /Mobi|Android|iPhone|iPad/i.test(ua) ? "mobile" : "desktop" };
 }
 
-async function handleTrack(request, env, origin) {
+async function handleTrack(request, env, origin, ctx) {
   const headers = corsHeaders(origin);
   if (request.method !== "POST") return json({ error: "method not allowed" }, 405, headers);
   // Dev and automated traffic never reaches the stats.
@@ -252,11 +293,14 @@ async function handleTrack(request, env, origin) {
   const visit = String(body?.visit || "");
   if (!/^[a-z_]{1,40}$/.test(event) || !/^[0-9a-f-]{36}$/.test(visit)) return json({ error: "bad request" }, 400, headers);
   const cf = request.cf || {};
+  const int = (v, max) => Math.max(0, Math.min(max, Math.round(Number(v)) || 0));
+  const place = { country: /^[A-Z]{2}$/.test(cf.country || "") ? cf.country : "", city: clean(cf.city, 60), org: clean(cf.asOrganization, 80), ...agent(ua) };
   const ok = await stats(env, "track", {
     event, visit, ip: ipOf(request), ua: ua.slice(0, 400), key: clean(body.meta?.key, 60), lang: clean(body.lang, 5), ref: clean(body.ref, 120),
-    country: /^[A-Z]{2}$/.test(cf.country || "") ? cf.country : "", city: clean(cf.city, 60), org: clean(cf.asOrganization, 80), ...agent(ua),
+    s: int(body.meta?.s, 6 * 3600), p: int(body.meta?.p, 100), ...place,
   });
-  return json({ ok }, ok ? 200 : 429, headers);
+  if (ok?.link) ctx.waitUntil(say(env, stats, `Открыли ссылку «${ok.link}»\n${[place.city || land(place.country), place.org, place.device === "mobile" ? "телефон" : "компьютер"].filter(Boolean).join(", ")}`));
+  return json({ ok: !!ok }, ok ? 200 : 429, headers);
 }
 
 // ── Guestbook: simple append-only list in KV ──
@@ -274,7 +318,33 @@ function drawing(d) {
 }
 const entriesOf = async (env) => JSON.parse((await env.GUESTBOOK.get("entries")) || "[]");
 
-async function handleGuestbook(request, env, origin) {
+async function makeLink(env, raw) {
+  const name = clean(raw, 40);
+  if (!name) return "";
+  const code = name.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 24) || "link-" + crypto.randomUUID().slice(0, 4);
+  await stats(env, "link", { code, name });
+  return `https://oleksieienko.com/?ref=${code}`;
+}
+
+const notes = (env) => ({
+  get: async (ts) => (await entriesOf(env)).find((e) => e.ts === ts),
+  set: async (ts, ok) => {
+    const entries = await entriesOf(env), note = entries.find((e) => e.ts === ts);
+    if (!note) return false;
+    note.ok = ok;
+    await env.GUESTBOOK.put("entries", JSON.stringify(entries));
+    return true;
+  },
+  remove: async (ts) => {
+    const entries = await entriesOf(env), i = entries.findIndex((e) => e.ts === ts);
+    if (i < 0) return false;
+    entries.splice(i, 1);
+    await env.GUESTBOOK.put("entries", JSON.stringify(entries));
+    return true;
+  },
+});
+
+async function handleGuestbook(request, env, origin, ctx) {
   const headers = corsHeaders(origin);
   if (request.method === "GET") return json((await entriesOf(env)).filter((e) => e.ok !== false).slice(-24).reverse().map(({ ok, ...e }) => e), 200, headers);
   if (request.method !== "POST") return json({ error: "method not allowed" }, 405, headers);
@@ -300,6 +370,7 @@ async function handleGuestbook(request, env, origin) {
   entries.push({ name, message, ts, ...(d ? { d } : {}), ok: false });
   while (entries.length > 200) entries.shift();
   await env.GUESTBOOK.put("entries", JSON.stringify(entries));
+  ctx.waitUntil(say(env, stats, `Новая заметка${name ? ` от ${name}` : ""}\n\n${[message, d?.s.length ? "Есть рисунок, его видно в админке." : ""].filter(Boolean).join("\n\n")}`, [...noteButtons(ts, false), [{ text: "Открыть админку", url: new URL("/admin", request.url).href }]]));
   return json({ ok: true }, 200, headers);
 }
 
@@ -339,9 +410,7 @@ async function handleAdmin(request, env, url) {
     if (!(await signedIn(request, secret))) return loginPage("", 401);
     if (url.pathname === "/admin/logout") return back({ "Set-Cookie": cookie("", 0) });
     if (url.pathname === "/admin/link") {
-      const name = clean(form.get("name"), 40);
-      const code = name.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 24) || "link-" + crypto.randomUUID().slice(0, 4);
-      if (name) await stats(env, "link", { code, name });
+      await makeLink(env, form.get("name"));
       return back();
     }
     if (url.pathname === "/admin/unlink") {
@@ -349,22 +418,19 @@ async function handleAdmin(request, env, url) {
       return back();
     }
     if (url.pathname === "/admin/note-show" || url.pathname === "/admin/note-hide") {
-      const entries = await entriesOf(env);
-      const note = entries.find((e) => e.ts === Number(form.get("ts")));
-      if (note) {
-        note.ok = url.pathname.endsWith("show");
-        await env.GUESTBOOK.put("entries", JSON.stringify(entries));
-      }
+      await notes(env).set(Number(form.get("ts")), url.pathname.endsWith("show"));
       return back();
     }
     if (url.pathname === "/admin/note-delete") {
-      const ts = Number(form.get("ts"));
-      const entries = await entriesOf(env);
-      const i = entries.findIndex((e) => e.ts === ts);
-      if (i >= 0) {
-        entries.splice(i, 1);
-        await env.GUESTBOOK.put("entries", JSON.stringify(entries));
-      }
+      await notes(env).remove(Number(form.get("ts")));
+      return back();
+    }
+    if (url.pathname === "/admin/telegram" && botReady(env)) {
+      const r = await connect(env, stats, url.origin);
+      return page("Telegram", `<main class="login"><h1>Telegram-бот</h1>${r.error ? `<p>${esc(r.error)}</p>` : `<p>Открой бота и нажми «Start». Ссылка работает 15 минут.</p><p><a href="${esc(r.url)}">Открыть бота</a></p>`}<p><a href="/admin">Назад в админку</a></p></main>`);
+    }
+    if (url.pathname === "/admin/telegram-off") {
+      await stats(env, "bot_off");
       return back();
     }
     return new Response("not found", { status: 404 });
@@ -372,12 +438,13 @@ async function handleAdmin(request, env, url) {
   if (url.pathname !== "/admin") return new Response("not found", { status: 404 });
   if (!(await signedIn(request, secret))) return loginPage();
   const days = [7, 30, 90].includes(Number(url.searchParams.get("days"))) ? Number(url.searchParams.get("days")) : 30;
-  const [r, notes, online] = await Promise.all([
+  const [r, entries, online, bot] = await Promise.all([
     stats(env, "report", { days }),
     entriesOf(env),
     env.CURSOR_ROOM.get(env.CURSOR_ROOM.idFromName("global")).fetch("https://room/count").then((x) => x.json()).catch(() => 0),
+    stats(env, "bot"),
   ]);
-  return page("Портфолио: гости", adminHtml(r, notes, online, days));
+  return page("Портфолио: гости", adminHtml(r, entries, online, days, !botReady(env) ? "none" : bot.chat ? "on" : "off"));
 }
 
 // Everything on this page came from visitors, so it is escaped before it goes into HTML.
@@ -387,8 +454,9 @@ const land = (cc) => { try { return new Intl.DisplayNames(["ru"], { type: "regio
 const when = (ts) => new Date(ts).toLocaleString("ru-RU", { timeZone: "Europe/Brussels", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const long = (s) => (s < 1 ? "меньше секунды" : s < 60 ? `${Math.round(s)} с` : `${Math.floor(s / 60)} мин ${Math.round(s % 60)} с`);
 const CASES = { youhodler: "YouHodler", homeletter: "Homeletter", coinflip: "CoinFlip", maisonvael: "Maison Vael", designscout: "Design Scout", arctrade: "ARC.TRADE", wagmio: "Wagmio", nexa: "Nexa Agency", motion3d: "3D & Motion", warriors: "Warriors Cats", cherry: "Cherry" };
-const WINDOWS = { resume: "Резюме", "win-cv": "Резюме", about: "Обо мне", "win-about": "Обо мне", contact: "Контакты", "win-contact": "Контакты", skills: "Навыки", "win-skills": "Навыки", guestbook: "Гостевая", "win-guestbook": "Гостевая", "win-game": "Игра", "win-finder": "Все работы", language: "Язык" };
-const did = (e) => e.event === "project_open" ? CASES[e.key] || e.key : e.event === "window_open" ? WINDOWS[e.key] || e.key : e.event === "guestbook_post" ? "Оставил(а) заметку" : e.event === "cv_download" ? "Скачал(а) резюме" : e.event === "wallpaper" ? "Сменил(а) обои" : e.event === "lang_switch" ? `Язык ${e.key.toUpperCase()}` : `${e.event} ${e.key}`;
+const WINDOWS = { resume: "Резюме", "win-cv": "Резюме", about: "Обо мне", "win-about": "Обо мне", contact: "Контакты", "win-contact": "Контакты", skills: "Навыки", "win-skills": "Навыки", guestbook: "Гостевая", "win-guestbook": "Гостевая", "win-game": "Игра", "win-recs": "Рекомендации", recs: "Рекомендации", "win-finder": "Все работы", language: "Язык" };
+const OUT = { mailto: "Почта", tel: "Телефон", "linkedin.com": "LinkedIn", "t.me": "Telegram", "coinflip-wallet.vercel.app": "Сайт CoinFlip", "music.apple.com": "Apple Music" };
+const did = (e) => e.event === "project_open" ? CASES[e.key] || e.key : e.event === "window_open" ? WINDOWS[e.key] || e.key : e.event === "guestbook_post" ? "Оставил(а) заметку" : e.event === "cv_download" ? "Скачал(а) резюме" : e.event === "link" ? `Перешёл(а): ${OUT[e.key] || e.key}` : e.event === "wallpaper" ? "Сменил(а) обои" : e.event === "lang_switch" ? `Язык ${e.key.toUpperCase()}` : `${e.event} ${e.key}`;
 
 const PAPERS = ["#ffe27a", "#ffc9d6", "#c4ecd0", "#c9e1ff", "#fffdf6"], PENS = ["#22232a", "#2457f5", "#e5362b", "#12915a", "#8a3ffc"];
 const noteHtml = (n) => {
@@ -398,13 +466,13 @@ const noteHtml = (n) => {
   return `<article>${pic}<header><b>${esc(n.name || "Без имени")}</b><time>${when(ts)}</time></header><p>${esc(n.message)}</p><div class="acts">${n.ok === false ? act("note-show", "Показать на сайте") : act("note-hide", "Скрыть", ' class="quiet"')}${act("note-delete", "Удалить навсегда", ' class="quiet"')}</div></article>`;
 };
 
-function adminHtml(r, notes, online, days) {
+function adminHtml(r, notes, online, days, bot) {
   const waiting = notes.filter((n) => n.ok === false).length;
   const names = Object.fromEntries(r.links.map((l) => [l.code, l.name]));
   const from = (ref) => (!ref ? "Напрямую" : ref.startsWith("tag:") ? names[ref.slice(4)] || ref.slice(4) : ref.replace(/^www\./, ""));
   const list = (title, rows, label) => {
     const max = Math.max(1, ...rows.map((x) => x.n));
-    return `<section><h2>${title}</h2>${rows.map((x) => `<div class="row"><span>${esc(label(x.k))}</span><b>${x.n}</b><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect width="${Math.round((x.n / max) * 100)}" height="4" rx="1"/></svg></div>`).join("") || `<p class="none">Пока пусто</p>`}</section>`;
+    return `<section><h2>${title}</h2>${rows.map((x) => `<div class="row"><span>${esc(label(x.k, x))}</span><b>${x.n}</b><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect width="${Math.round((x.n / max) * 100)}" height="4" rx="1"/></svg></div>`).join("") || `<p class="none">Пока пусто</p>`}</section>`;
   };
   const byDay = Object.fromEntries(r.series.map((d) => [d.day, d]));
   const series = Array.from({ length: days }, (_, i) => { const d = day(Date.now() - (days - 1 - i) * DAY); return { day: d, views: 0, cases: 0, ...byDay[d] }; });
@@ -412,16 +480,18 @@ function adminHtml(r, notes, online, days) {
   const step = 1000 / days;
   const nice = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("ru-RU", { day: "numeric", month: "short" });
   const chart = `<figure class="chart"><svg viewBox="0 0 1000 180" preserveAspectRatio="none" role="img" aria-label="Заходы по дням">${series.map((d, i) => `<g><title>${nice(d.day)}: ${d.views} заходов, ${d.cases} кейсов</title><rect class="hit" x="${i * step}" y="0" width="${step}" height="180"/><rect x="${i * step + step * 0.14}" y="${180 - (d.views / max) * 172}" width="${step * 0.72}" height="${(d.views / max) * 172}" rx="3"/></g>`).join("")}</svg><figcaption><span>${nice(series[0].day)}</span><span>максимум ${Math.max(...series.map((d) => d.views))} за день</span><span>${nice(series.at(-1).day)}</span></figcaption></figure>`;
+  const took = (v, key) => { const x = v.reads.find((y) => y.key === key); return x ? ` · ${long(x.seconds)} · ${x.depth}%` : ""; };
   const visits = r.visits.map((v) => `<article><header><b>${flag(v.country)} ${esc(v.city || land(v.country) || "Неизвестно")}</b><time>${when(v.start)}</time></header>
     <p>${esc([from(v.ref), v.org, v.device === "mobile" ? "Телефон" : "Компьютер", v.os, v.browser, v.lang.toUpperCase()].filter(Boolean).join(" · "))}</p>
-    <p class="path">${v.events.map((e) => `<span>${esc(did(e))}</span>`).join("") || "<em>Только главная</em>"}${v.seconds ? `<i>${long(v.seconds)}</i>` : ""}</p></article>`).join("");
+    <p class="path">${[...new Set([...v.events.map((e) => did(e) + (e.event === "project_open" ? took(v, e.key) : "")), ...v.reads.filter((x) => !v.events.some((e) => e.event === "project_open" && e.key === x.key)).map((x) => (CASES[x.key] || x.key) + took(v, x.key))])].map((s) => `<span>${esc(s)}</span>`).join("") || "<em>Только главная</em>"}${v.seconds ? `<i>${long(v.seconds)}</i>` : ""}</p></article>`).join("");
   return `<main><header class="top"><h1>Гости портфолио</h1><nav>${[7, 30, 90].map((d) => `<a href="/admin?days=${d}"${d === days ? ' aria-current="page"' : ""}>${d} дней</a>`).join("")}</nav><form method="post" action="/admin/logout"><button>Выйти</button></form></header>
   <dl class="nums"><div><dt>Сейчас на сайте</dt><dd>${Number(online) || 0}</dd></div><div><dt>Заходы</dt><dd>${r.total.visits}</dd></div><div><dt>Гости</dt><dd>${r.total.people}</dd></div><div><dt>Смотрят в среднем</dt><dd>${r.total.seconds ? long(r.total.seconds) : "0 с"}</dd></div><div><dt>Скачали резюме</dt><dd>${r.cv}</dd></div></dl>
   ${chart}
   <section class="links"><h2>Ссылки для откликов</h2><p>Отправь каждой компании свою ссылку, и здесь будет видно, открыли ли её.</p>
     <form method="post" action="/admin/link"><input name="name" maxlength="40" placeholder="Название компании" aria-label="Название компании" required><button>Создать ссылку</button></form>
     ${r.links.map((l) => `<div class="link"><b>${esc(l.name)}</b><code>https://oleksieienko.com/?ref=${esc(l.code)}</code><span>${l.n ? `Открыли: ${l.n}, последний раз ${when(l.last)}` : "Ещё не открывали"}</span><form method="post" action="/admin/unlink"><input type="hidden" name="code" value="${esc(l.code)}"><button class="quiet">Убрать</button></form></div>`).join("")}</section>
-  <div class="lists">${list("Откуда пришли", r.refs, from)}${list("Какие кейсы открывали", r.cases, (k) => CASES[k] || k)}${list("Что ещё открывали", r.windows, (k) => WINDOWS[k] || k)}${list("Страны", r.countries, (k) => `${flag(k)} ${land(k)}`)}${list("Сеть или компания", r.orgs, (k) => k)}${list("Устройства", r.devices, (k) => (k === "mobile" ? "Телефон" : "Компьютер"))}</div>
+  <div class="lists">${list("Откуда пришли", r.refs, from)}${list("Какие кейсы смотрели", r.cases, (k, x) => (CASES[k] || k) + (x.seconds ? `, ${long(x.seconds)}, до ${Math.round(x.depth)}%` : ""))}${list("Куда перешли", r.out, (k) => OUT[k] || k)}${list("Что ещё открывали", r.windows, (k) => WINDOWS[k] || k)}${list("Страны", r.countries, (k) => `${flag(k)} ${land(k)}`)}${list("Сеть или компания", r.orgs, (k) => k)}${list("Устройства", r.devices, (k) => (k === "mobile" ? "Телефон" : "Компьютер"))}</div>
+  <section class="links"><h2>Telegram-бот</h2>${bot === "none" ? `<p>Токен ещё не задан на сервере.</p>` : bot === "on" ? `<p>Подключён: сводка утром, сигнал о ссылках компаний и новые заметки.</p><form method="post" action="/admin/telegram-off"><button class="quiet">Отключить</button></form>` : `<p>Бот готов, осталось связать его с твоим чатом.</p><form method="post" action="/admin/telegram"><button>Подключить</button></form>`}</section>
   <section class="visits"><h2>Последние заходы</h2>${visits || `<p class="none">Пока никого</p>`}</section>
   <section class="notes"><h2>Гостевая книга${waiting ? ` <mark>ждут тебя: ${waiting}</mark>` : ""}</h2><div class="wall">${[...notes].reverse().sort((a, b) => (a.ok === false ? 0 : 1) - (b.ok === false ? 0 : 1)).slice(0, 80).map(noteHtml).join("") || `<p class="none">Записей нет</p>`}</div></section>
   <footer>Без куки и без IP-адресов. Подробности заходов хранятся ${KEEP_DAYS} дней, потом остаются только числа по дням.</footer></main>`;
@@ -452,8 +522,38 @@ function page(title, body, status = 200) {
   });
 }
 
+// ── Text of the bot's summaries ──
+function midnight(d) {
+  for (const h of [1, 2]) {
+    const t = Date.parse(d + "T00:00:00Z") - h * 3600e3;
+    if (day(t) === d && day(t - 1) !== d) return t;
+  }
+  return Date.parse(d + "T00:00:00Z");
+}
+async function summary(env, period) {
+  const today = midnight(day(Date.now()));
+  const [title, from, to] = period === "today" ? ["Сегодня", today, Date.now() + 1] : period === "week" ? ["Последние 7 дней", midnight(day(today - 6 * DAY + 6 * 3600e3)), Date.now() + 1] : ["Вчера", midnight(day(today - 6 * 3600e3)), today];
+  const [r, entries] = await Promise.all([stats(env, "summary", { from, to }), entriesOf(env)]);
+  const names = Object.fromEntries(r.links.map((l) => [l.code, l.name]));
+  const from_ = (ref) => (!ref ? "напрямую" : ref.startsWith("tag:") ? names[ref.slice(4)] || ref.slice(4) : ref.replace(/^www\./, ""));
+  const waiting = entries.filter((e) => e.ok === false).length;
+  const part = (head, rows) => (rows.length ? `\n\n${head}\n${rows.join("\n")}` : "");
+  const text = r.total.visits
+    ? `${title}: гостей ${r.total.people}, заходов ${r.total.visits}` + (r.total.seconds ? `\nСмотрят в среднем ${long(r.total.seconds)}` : "") + (r.cv ? `\nСкачали резюме: ${r.cv}` : "")
+      + part("Кейсы", r.cases.map((c) => `${CASES[c.k] || c.k}: ${c.n}${c.seconds ? `, ${long(c.seconds)}, до ${Math.round(c.depth)}%` : ""}`))
+      + part("Откуда", r.refs.map((x) => `${from_(x.k)}: ${x.n}`)) + part("Страны", r.countries.filter((x) => x.k).map((x) => `${land(x.k)}: ${x.n}`))
+    : `${title}: никто не заходил`;
+  return { visits: r.total.visits, waiting, text: text + (waiting ? `\n\nЗаметок ждут ответа: ${waiting}` : "") };
+}
+
 export default {
-  async fetch(request, env) {
+  // every morning: yesterday, if somebody came or a note is waiting
+  async scheduled(event, env) {
+    if (!botReady(env)) return;
+    const s = await summary(env, "yesterday");
+    if (s.visits || s.waiting) await say(env, stats, s.text);
+  },
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const origin = request.headers.get("Origin") || "";
     if (request.method === "OPTIONS") return new Response(null, { headers: corsHeaders(origin) });
@@ -463,8 +563,9 @@ export default {
       inner.headers.set("X-Who", (await sha("room|" + ipOf(request))).slice(0, 16));
       return env.CURSOR_ROOM.get(env.CURSOR_ROOM.idFromName("global")).fetch(inner);
     }
-    if (url.pathname === "/guestbook") return handleGuestbook(request, env, origin);
-    if (url.pathname === "/track") return handleTrack(request, env, origin);
+    if (url.pathname === "/guestbook") return handleGuestbook(request, env, origin, ctx);
+    if (url.pathname === "/track") return handleTrack(request, env, origin, ctx);
+    if (url.pathname === "/telegram") return handleTelegram(request, env, stats, { notes: notes(env), report: async (p) => (await summary(env, p)).text, link: (name) => makeLink(env, name) });
     if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) return handleAdmin(request, env, url);
     if (url.pathname === "/stats") return new Response(null, { status: 302, headers: { Location: "/admin" } });
     return new Response("not found", { status: 404, headers: corsHeaders(origin) });
