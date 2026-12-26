@@ -3193,9 +3193,9 @@ const CV_I18N={
    ]
   ],
   "education": {
-   "inst": "Mariupol State University",
-   "date": "Sep 2021 — 2026 (expected)",
-   "major": "Faculty of Humanities and Technology, major in Design"
+   "inst": "Odessa National Maritime University",
+   "date": "Sep 2020 — Mar 2024",
+   "major": "Bachelor’s degree"
   },
   "languages": [
    "Ukrainian — Native",
@@ -3310,9 +3310,9 @@ const CV_I18N={
    ]
   ],
   "education": {
-   "inst": "Mariupol State University",
-   "date": "Sep 2021 — 2026 (verwacht)",
-   "major": "Faculteit Humaniora en Technologie, major Design"
+   "inst": "Odessa National Maritime University",
+   "date": "Sep 2020 — Mrt 2024",
+   "major": "Bachelordiploma"
   },
   "languages": [
    "Oekraïens — Moedertaal",
@@ -3427,9 +3427,9 @@ const CV_I18N={
    ]
   ],
   "education": {
-   "inst": "Мариупольский государственный университет",
-   "date": "Сен 2021 — 2026 (ожидается)",
-   "major": "Факультет гуманитарных наук и технологий, специальность «Дизайн»"
+   "inst": "Одесский национальный морской университет",
+   "date": "Сен 2020 — Март 2024",
+   "major": "Бакалавр"
   },
   "languages": [
    "Украинский — родной",
@@ -3444,7 +3444,7 @@ const CV_I18N={
 
 function cvHeadHTML(lang){
   const d=CV_I18N[lang];
-  return `<header class="cv-head"><img class="cv-photo" src="images/roman-portrait.jpg" alt="Roman Oleksieienko">
+  return `<header class="cv-head"><img class="cv-photo" src="images/roman-cv.jpg" alt="Roman Oleksieienko">
     <div class="cv-id"><div class="cv-name">${d.name}</div><div class="cv-role">${d.title}</div></div>
     <a class="cv-download" href="${d.downloadFile}?v=4" download="${d.downloadName}" onclick="trackEvent('cv_download',{key:'${lang}'})">${d.downloadLabel} PDF</a></header>
     <ul class="cv-contact"><li>${d.location}</li><li>${d.badge}</li><li><a href="mailto:contact@oleksieienko.com">contact@oleksieienko.com</a></li><li><a href="https://www.linkedin.com/in/roman-oleksieienko-b03606228/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://t.me/olexmar" target="_blank" rel="noopener">Telegram</a></li></ul>

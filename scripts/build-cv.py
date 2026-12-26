@@ -40,7 +40,7 @@ CV = {
    ['Tools', 'Figma, Webflow, Framer, Photoshop, Illustrator, After Effects (basic), Blender (basic), Notion, Miro'],
    ['AI and automation', 'Claude Code, ChatGPT, Cursor, Midjourney, Make, Zapier, API workflows'],
    ['Development with AI tools', 'HTML, CSS, JavaScript, Next.js, Node.js, Vercel, Git']],
-  education=dict(inst='Mariupol State University', date='Sep 2021 — 2026 (expected)', major='Faculty of Humanities and Technology, major in Design'),
+  education=dict(inst='Odessa National Maritime University', date='Sep 2020 — Mar 2024', major='Bachelor’s degree'),
   languages=['Ukrainian — Native', 'Russian — Native', 'English — B2, Upper-Intermediate', 'Norwegian — B1, Intermediate', 'Dutch — A1, learning']),
  'nl': dict(
   name='Roman Oleksieienko', title='Product &amp; UI Designer', download='Downloaden', hint='PDF · op tekst gebaseerd, ATS-veilig.',
@@ -70,7 +70,7 @@ CV = {
    ['Tools', 'Figma, Webflow, Framer, Photoshop, Illustrator, After Effects (basis), Blender (basis), Notion, Miro'],
    ['AI en automatisering', 'Claude Code, ChatGPT, Cursor, Midjourney, Make, Zapier, API-workflows'],
    ['Development met AI-tools', 'HTML, CSS, JavaScript, Next.js, Node.js, Vercel, Git']],
-  education=dict(inst='Mariupol State University', date='Sep 2021 — 2026 (verwacht)', major='Faculteit Humaniora en Technologie, major Design'),
+  education=dict(inst='Odessa National Maritime University', date='Sep 2020 — Mrt 2024', major='Bachelordiploma'),
   languages=['Oekraïens — Moedertaal', 'Russisch — Moedertaal', 'Engels — B2', 'Noors — B1', 'Nederlands — A1, ik leer het nu']),
  'ru': dict(
   name='Роман Олексиенко', title='Продуктовый и UI-дизайнер', download='Скачать', hint='PDF · текстовый, совместим с ATS.',
@@ -100,7 +100,7 @@ CV = {
    ['Инструменты', 'Figma, Webflow, Framer, Photoshop, Illustrator, After Effects (базово), Blender (базово), Notion, Miro'],
    ['AI и автоматизация', 'Claude Code, ChatGPT, Cursor, Midjourney, Make, Zapier, API-интеграции'],
    ['Разработка с AI-инструментами', 'HTML, CSS, JavaScript, Next.js, Node.js, Vercel, Git']],
-  education=dict(inst='Мариупольский государственный университет', date='Сен 2021 — 2026 (ожидается)', major='Факультет гуманитарных наук и технологий, специальность «Дизайн»'),
+  education=dict(inst='Одесский национальный морской университет', date='Сен 2020 — Март 2024', major='Бакалавр'),
   languages=['Украинский — родной', 'Русский — родной', 'Английский — B2', 'Норвежский — B1', 'Нидерландский — A1, учу']),
 }
 
