@@ -1109,6 +1109,80 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
   .hl-mocks .hl-m-tote{order:0}
   .hl-numbers{grid-template-columns:1fr 1fr;gap:32px 20px;margin-bottom:56px}
 }
+
+/* ── CASE GRID: one left edge, one middle line, one bottom step ── */
+.fc.cs{container:case/inline-size;--g:24px;--v:72px}
+.fc.cs .cs-page,.fc.cs .cs-page:has(.hl){max-width:1000px;padding:44px 40px 64px}
+.cs-head{max-width:none;display:grid;grid-template-columns:1fr 1fr;column-gap:var(--g);margin:0 0 48px}
+.cs-mark{margin-bottom:18px}.cs-title{font-size:clamp(28px,4.4cqi,38px);line-height:1.08;letter-spacing:-.035em;margin:0 0 10px}
+.cs-title span{display:block;margin-top:8px;font-size:16px;line-height:1.4;letter-spacing:-.01em;font-weight:500;color:var(--cs-ink2)}
+.cs-meta{font-size:13.5px;margin:0 0 18px}.cs-actions{margin:0}.cs-lead{font-size:16px;line-height:1.6;font-weight:450;margin:0 0 18px}
+.cs-intro{align-self:end}
+.fc.cs .yh-story,.fc.cs .hl-text{max-width:none;margin:0 0 var(--v);padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:var(--g);align-items:start}
+.fc.cs .yh-story>*,.fc.cs .hl-text>*{grid-column:2}
+.fc.cs .yh-story>h3,.fc.cs .hl-text>h3{grid-column:1;grid-row:1/span 9;font-size:22px;line-height:1.2;letter-spacing:-.025em;font-weight:600;margin:0;padding-right:24px;text-wrap:balance}
+.fc.cs .yh-story p,.fc.cs .hl p{font-size:15px;line-height:1.65}.fc.cs .hl-text p+p{margin-top:12px}
+.fc.cs .yh-story-intro{border:0;border-radius:0}.fc.cs .yh-story-kicker{display:none}
+.fc.cs .yh-story:has(+.yh-capture),.fc.cs .yh-story:has(+.yh-motion),.fc.cs .yh-story:has(+.screens-phone),.fc.cs .yh-story:has(+.screens-wide),.fc.cs .hl-text:has(+figure),.fc.cs .hl-text:has(+.hl-phones),.fc.cs .hl-text:has(+.hl-form),.fc.cs .hl-text:has(+.ar-pair),.fc.cs .hl-text:has(+.ar-out),.fc.cs .hl-text:has(+.cf2-play){margin-bottom:28px}
+.fc.cs .yh-capture,.fc.cs .yh-motion,.fc.cs .screens-phone,.fc.cs .screens-wide,.fc.cs .sf,.fc.cs .hl .sf{margin:0 0 var(--v)!important;max-width:none;width:100%}
+.fc.cs .yh-capture>img,.fc.cs .yh-capture>video{width:100%;height:auto;max-height:none}
+.fc.cs .yh-capture figcaption,.fc.cs .hl>figure figcaption,.fc.cs .ar figcaption,.fc.cs .sf figcaption{text-align:left;font-size:13px;line-height:1.5;padding:0;margin-top:12px;color:var(--cs-ink2)}
+.fc.cs .yh-capture figcaption strong,.fc.cs .yh-capture figcaption span{font-size:13px}.fc.cs .yh-capture figcaption strong::after{content:". "}
+.fc.cs .hl .hl-phones figcaption,.fc.cs .ar .hl-phones figcaption{text-align:center;color:#15111F;font-weight:500}
+.fc.cs .scr-label{display:none}
+.fc.cs .yh-case-note,.fc.cs .hl .hl-note{max-width:none;margin:0;padding:20px 0 0 calc(50% + var(--g)/2);font-size:12.5px;line-height:1.6;color:var(--cs-ink2)}.fc.cs .hl .hl-note p{font-size:12.5px;max-width:none}
+.fc.cs .hl{--hl-gap:var(--g)}
+.hl-intro{max-width:none}.fc.cs .hl-intro,.fc.cs .hl-phones,.fc.cs .hl-half,.fc.cs .hl-laptop,.fc.cs .hl-address,.fc.cs .hl-logo,.fc.cs .hl-mocks,.fc.cs .cf2-shot,.fc.cs .cf2-brand{margin-bottom:var(--v)!important}
+.fc.cs .hl-lilac{margin-bottom:var(--g)!important}.fc.cs .hl-half{margin-top:0}.fc.cs .cf2-brand .cf2-shot{margin-bottom:var(--g)!important}
+.fc.cs .hl-form{margin:0 0 var(--v)}.hl-two,.hl-address,.hl-logo{gap:var(--hl-gap)}.hl-intro h2{margin-bottom:28px;font-size:clamp(30px,5cqi,44px)}
+.fc.cs .hl-address .hl-text,.fc.cs .hl-logo .hl-text{display:block;margin:0}.fc.cs .hl-address .hl-text>h3,.fc.cs .hl-logo .hl-text>h3{margin-bottom:12px}
+.fc.cs .cf2-play{max-width:none;margin:0 0 var(--v);padding-left:calc(50% + var(--g)/2)}.fc.cs .cf2-play a{margin-top:0}
+/* Homeletter opens with the film and the idea side by side */
+.hl-open{display:grid;grid-template-columns:1fr 1fr;gap:var(--hl-gap);align-items:center;margin-bottom:96px}.fc.cs .hl-open{margin-bottom:var(--v)}
+.hl-open .hl-film-main{height:auto;min-height:0;width:100%;aspect-ratio:4/5;border-radius:24px;overflow:hidden}
+.hl-open .hl-intro{margin:0!important;padding-left:8px}.hl-open .hl-intro h2{font-size:clamp(26px,4cqi,36px);line-height:1.1;margin-bottom:26px}.hl-open .hl-intro h3{margin:0 0 6px}.hl-open .hl-intro p+h3{margin-top:18px}
+.fc.cs .m3d{display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--g)}.fc.cs .m3d>*{grid-column:1/-1}.fc.cs .m3d>.yh-capture~.yh-capture{grid-column:auto;margin-bottom:28px!important}.fc.cs .m3d>.yh-capture~.yh-capture>video{aspect-ratio:4/5;object-fit:cover}
+/* Argentina */
+.fc.cs .yh-case .ar{margin:0}.fc.cs .ar>*{margin:0 0 var(--v)!important}.fc.cs .ar>.hl-text{margin-bottom:28px!important}.fc.cs .ar .ar-head{max-width:none;display:grid;grid-template-columns:1fr 1fr;column-gap:var(--g);margin-bottom:28px!important}.fc.cs .ar-head h3{font-size:clamp(28px,4.4cqi,38px)!important;margin:0!important}
+.ar-pair{gap:var(--hl-gap)}.ar-out{max-width:none;gap:var(--hl-gap)}.ar-out>div{aspect-ratio:1/1.12;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#9cd0f7,#dff0fd);padding:12% 0 0;display:flex;justify-content:center}.ar-out>div img{width:62%;height:max-content;border-radius:26px;box-shadow:0 24px 60px rgba(20,60,110,.28)}
+@container case (max-width:640px){
+  .fc.cs .cs-page,.fc.cs .cs-page:has(.hl){padding:32px 24px 48px}.cs-head,.fc.cs .yh-story,.fc.cs .hl-text,.fc.cs .ar .ar-head{grid-template-columns:1fr;row-gap:12px}
+  .fc.cs .yh-story>*,.fc.cs .hl-text>*,.fc.cs .yh-story>h3,.fc.cs .hl-text>h3{grid-column:1;grid-row:auto}.fc.cs .yh-case-note,.fc.cs .hl .hl-note,.fc.cs .cf2-play{padding-left:0}
+}
+@container hl (max-width:620px){.hl-open{grid-template-columns:1fr;gap:28px;margin-bottom:52px}.hl-open .hl-intro{padding:0}}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.lang-strip em{font-style:normal}
+/* ── GAME on the desktop ── */
+.game-card{appearance:none;position:relative;display:block;width:100%;height:168px;padding:0;border:0;border-radius:24px;overflow:hidden;cursor:pointer;color:#fff;text-align:left;font-family:inherit;background:#2a1a12;box-shadow:0 16px 44px rgba(0,0,0,.16)}
+.game-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.game-card:hover>img,.game-card:focus-visible>img{transform:scale(1.05)}
+.game-card::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,9,4,0) 42%,rgba(20,9,4,.82))}
+.game-card-row{position:absolute;z-index:1;left:15px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.game-card b{display:block;font-size:15px;font-weight:650;letter-spacing:-.02em}.game-card small{display:block;margin-top:2px;font-size:11.5px;opacity:.86}
+.game-card i{font:600 12.5px/1 inherit;font-family:inherit;font-style:normal;padding:10px 15px;border-radius:99px;background:#fff;color:#1c0f08}
+.game-card:focus-visible{outline:2.5px solid #0a84ff;outline-offset:2px}
+.lang-strip{list-style:none;margin:0;display:grid;grid-template-columns:repeat(5,1fr);border-radius:20px;padding:11px 8px 10px}.lang-strip li{text-align:center;font-size:11px;font-weight:550;line-height:1.2}.lang-strip span{display:block;font-size:17px;margin-bottom:4px}
+@media (max-height:760px) and (min-width:901px){.game-card{height:128px}.game-card>img{object-position:50% 100%}}
+@media (max-height:690px) and (min-width:901px){.lang-strip{display:none}}
+
+/* ── RESUME as a sheet of paper ── */
+#win-cv>.wb{background:#8a8f98}:root:has(#desktop[data-theme="light"]) #win-cv>.wb{background:#dfe2e7}
+.cv-doc{container:cv/inline-size;max-width:800px;margin:0 auto;padding:0;color:#1d1d1f;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.18),0 18px 50px rgba(0,0,0,.22);border-radius:4px}
+.cv-in{padding:clamp(24px,6.4cqi,52px)}
+.cv-head{display:flex;flex-wrap:wrap;align-items:center;gap:18px 20px;border:0;margin:0;padding:0}
+.cv-photo{width:84px;height:84px;border-radius:50%;object-fit:cover}.cv-id{flex:1 1 230px;min-width:0}
+.cv-name{font-size:clamp(28px,5cqi,38px);line-height:1.06;font-weight:650;letter-spacing:-.035em;color:#1d1d1f}.cv-role{font-size:16px;margin-top:6px;color:#55555a}
+.cv-download{border:0;border-radius:99px;background:#1d1d1f;color:#fff;font-size:14px;padding:13px 20px}.cv-download:hover{background:#3a3a3f}.cv-download:focus-visible,.cv-doc a:focus-visible{outline:2px solid #0a6ae0;outline-offset:3px}
+.cv-contact{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:20px 0 0;padding:0;font-size:13.5px;line-height:1.6;color:#55555a}.cv-doc a:not(.cv-download){color:#0a5cc2;text-decoration:none}.cv-doc a:not(.cv-download):hover{text-decoration:underline}
+.cv-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:30px 0 4px;padding:0}.cv-stats dt{font-size:clamp(26px,4.4cqi,34px);line-height:1;font-weight:600;letter-spacing:-.04em;white-space:nowrap}.cv-stats dd{margin:8px 0 0;font-size:12.5px;line-height:1.4;color:#55555a}
+.cv-sec{display:grid;grid-template-columns:132px 1fr;gap:12px 24px;margin-top:28px;padding-top:24px;border-top:1px solid #e4e4e8}.cv-sec>h3{margin:0;font-size:15px;line-height:1.45;font-weight:650;letter-spacing:-.01em}
+.cv-sec p,.cv-sec li,.cv-sec dd{font-size:14px;line-height:1.6;color:#3a3a3e;margin:0}.cv-lead{font-size:16px!important;color:#1d1d1f!important}
+.cv-job{border:0;margin:0 0 26px;padding:0}.cv-job:last-child{margin:0}.cv-job-co{font-size:16px;color:#1d1d1f;font-weight:650}.cv-job-role{font-size:14px;color:#1d1d1f;margin-top:2px}.cv-job-date{font-size:13px;color:#6b6b70;white-space:normal}
+.cv-job ul{margin:10px 0 0;padding-left:17px}.cv-job li{font-size:14px;color:#3a3a3e;margin-bottom:4px}.cv-job li::marker{color:#a1a1a6}
+.cv-rows{margin:0;display:grid;gap:14px}.cv-rows dt{font-size:14px;font-weight:600;color:#1d1d1f}.cv-langs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:4px 20px}.cv-langs li{margin:0}
+@container cv (max-width:560px){.cv-stats{grid-template-columns:1fr 1fr}.cv-sec{grid-template-columns:1fr}.cv-id{flex-basis:150px}.cv-photo{width:68px;height:68px}}
+@media (max-height:760px) and (min-width:901px){.desk-work{top:308px}.desk-cases{padding-bottom:18px}.desk-case-sub{margin-bottom:10px}}
+.sf .sf-stage{border-radius:24px;overflow:hidden}
+.yh-mobile-case .sf{margin:0 0 44px}.yh-mobile-case .hl-text+.sf{margin-top:-20px}
 </style>
 <link rel="stylesheet" href="wallpaper/wallpaper.css?v=9">
 </head>
@@ -1201,6 +1275,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
       </div>
     </section>
   </div>
+  <button type="button" class="game-card" onclick="openWin('win-game')"><img src="images/game-card.webp" alt=""><span class="game-card-row"><span><b data-i18n="game.title">Ghent night drive</b><small data-i18n="game.meta">Small arcade game</small></span><i data-i18n="game.play">Play</i></span></button>
   <section class="np" id="np" aria-label="Now playing">
     <div class="np-bg" aria-hidden="true"></div>
     <div class="np-top">
@@ -1219,15 +1294,13 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
       <a class="np-open" href="https://music.apple.com/us/album/astroworld/1421658111" target="_blank" rel="noopener" data-i18n="widgets.music.open">Apple Music ↗</a>
     </div>
   </section>
-  <section class="languages-widget desk-glass" aria-labelledby="languages-widget-title">
-    <div class="widget-kicker" id="languages-widget-title" data-i18n="widgets.languages.title">Languages</div>
-    <div class="language-row"><div class="language-line"><span class="language-flag" aria-hidden="true">🇷🇺</span><span class="language-name" data-i18n="widgets.languages.russian">Russian</span><span class="language-level" data-i18n="widgets.languages.native">native</span></div><div class="language-meter"><span style="width:100%"></span></div></div>
-    <div class="language-row"><div class="language-line"><span class="language-flag" aria-hidden="true">🇬🇧</span><span class="language-name" data-i18n="widgets.languages.english">English</span><span class="language-level" data-i18n="widgets.languages.fluent">B2</span></div><div class="language-meter"><span style="width:88%"></span></div></div>
-    <div class="language-row"><div class="language-line"><span class="language-flag" aria-hidden="true">🇺🇦</span><span class="language-name" data-i18n="widgets.languages.ukrainian">Ukrainian</span><span class="language-level" data-i18n="widgets.languages.native">native</span></div><div class="language-meter"><span style="width:100%"></span></div></div>
-    <div class="language-row"><div class="language-line"><span class="language-flag" aria-hidden="true">🇳🇴</span><span class="language-name" data-i18n="widgets.languages.norwegian">Norwegian</span><span class="language-level">B1</span></div><div class="language-meter"><span style="width:58%"></span></div></div>
-    <div class="language-row"><div class="language-line"><span class="language-flag" aria-hidden="true">🇳🇱</span><span class="language-name" data-i18n="widgets.languages.dutch">Dutch</span><span class="language-level" data-i18n="widgets.languages.learning">A1 · learning</span></div><div class="language-meter"><span style="width:25%"></span></div></div>
-    <div class="language-footer"><span data-i18n="widgets.languages.count">5 languages</span><span data-i18n="widgets.languages.stats">5+ years · 12+ products</span></div>
-  </section>
+  <ul class="lang-strip desk-glass" aria-label="Languages">
+    <li><span aria-hidden="true">🇬🇧</span><b class="sr-only" data-i18n="widgets.languages.english">English</b>B2</li>
+    <li><span aria-hidden="true">🇳🇱</span><b class="sr-only" data-i18n="widgets.languages.dutch">Dutch</b>A1</li>
+    <li><span aria-hidden="true">🇳🇴</span><b class="sr-only" data-i18n="widgets.languages.norwegian">Norwegian</b>B1</li>
+    <li><span aria-hidden="true">🇺🇦</span><b class="sr-only" data-i18n="widgets.languages.ukrainian">Ukrainian</b><em data-i18n="widgets.languages.native">native</em></li>
+    <li><span aria-hidden="true">🇷🇺</span><b class="sr-only" data-i18n="widgets.languages.russian">Russian</b><em data-i18n="widgets.languages.native">native</em></li>
+  </ul>
 </aside>
 
 <!-- Kept for the lightweight clock/date runtime used by both layouts. -->
@@ -1246,7 +1319,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 </section>
 
 <!-- ══ FINDER WINDOW ══ -->
-<div class="win" id="win-finder" style="left:calc(50% - 470px);top:76px;width:940px;height:650px;display:none">
+<div class="win" id="win-finder" style="left:max(20px,calc(50vw - 580px));top:54px;width:min(1160px,calc(100vw - 40px));height:min(800px,calc(100vh - 150px));display:none">
   <div class="wh">
     <div class="tl tl-r" onclick="closeWin('win-finder')"></div>
     <div class="tl tl-y"></div><div class="tl tl-g"></div>
@@ -1427,7 +1500,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 </div>
 
 <!-- ══ CV / RESUME WINDOW ══ -->
-<div class="win" id="win-cv" style="left:100px;top:44px;width:640px;height:600px;display:none">
+<div class="win" id="win-cv" style="left:max(20px,calc(50vw - 460px));top:54px;width:min(920px,calc(100vw - 40px));height:min(860px,calc(100vh - 150px));display:none">
   <div class="wh">
     <div class="tl tl-r" onclick="closeWin('win-cv')"></div>
     <div class="tl tl-y"></div><div class="tl tl-g"></div>
@@ -1758,7 +1831,7 @@ const I18N={
     'lock.unlock':'Click to enter','lock.footer':'Portfolio OS · press any key','lock.aria':"Enter Roman's portfolio",
     'languages.nativeCap':'Native','languages.fluentCap':'B2','languages.learningCap':'A1 · Learning',
     'mobile.home.title':"Hi, I'm Roman",
-    'game.title':'Ghent night drive','game.meta':'Small arcade game','dock.gameTip':'Ghent night drive · play','game.close':'Close',
+    'game.title':'Ghent night drive','game.play':'Play','game.meta':'Small arcade game','dock.gameTip':'Ghent night drive · play','game.close':'Close',
     'guestbook.title':'Guestbook','guestbook.namePlaceholder':'Your name','guestbook.messagePlaceholder':'Leave a note…',
     'guestbook.send':'Send','guestbook.sending':'Sending…','guestbook.loading':'Loading…','guestbook.empty':'Be the first to leave a note.',
     'guestbook.error':"Couldn't load the guestbook.",'guestbook.sendError':"Couldn't send — try again.",'guestbook.spotlightMeta':'Leave a public note'
@@ -1828,7 +1901,7 @@ const I18N={
     'lock.unlock':'Нажмите, чтобы войти','lock.footer':'Portfolio OS · нажмите любую клавишу','lock.aria':'Войти в портфолио Романа',
     'languages.nativeCap':'Родной','languages.fluentCap':'B2','languages.learningCap':'A1 · Учу',
     'mobile.home.title':'Привет, я Роман',
-    'game.title':'Ночной Гент','game.meta':'Маленькая аркада','dock.gameTip':'Ночной Гент · поиграть','game.close':'Закрыть',
+    'game.title':'Ночной Гент','game.play':'Играть','game.meta':'Маленькая аркада','dock.gameTip':'Ночной Гент · поиграть','game.close':'Закрыть',
     'guestbook.title':'Гостевая книга','guestbook.namePlaceholder':'Твоё имя','guestbook.messagePlaceholder':'Оставь заметку…',
     'guestbook.send':'Отправить','guestbook.sending':'Отправка…','guestbook.loading':'Загрузка…','guestbook.empty':'Будь первым, кто оставит заметку.',
     'guestbook.error':'Не удалось загрузить гостевую книгу.','guestbook.sendError':'Не получилось отправить — попробуй ещё раз.','guestbook.spotlightMeta':'Оставить публичную заметку'
@@ -1898,7 +1971,7 @@ const I18N={
     'lock.unlock':'Klik om te starten','lock.footer':'Portfolio OS · druk op een toets','lock.aria':"Start Romans portfolio",
     'languages.nativeCap':'Moedertaal','languages.fluentCap':'B2','languages.learningCap':'A1 · Leren',
     'mobile.home.title':'Hoi, ik ben Roman',
-    'game.title':'Nachtrit door Gent','game.meta':'Klein arcadespel','dock.gameTip':'Nachtrit door Gent · spelen','game.close':'Sluiten',
+    'game.title':'Nachtrit door Gent','game.play':'Spelen','game.meta':'Klein arcadespel','dock.gameTip':'Nachtrit door Gent · spelen','game.close':'Sluiten',
     'guestbook.title':'Gastenboek','guestbook.namePlaceholder':'Je naam','guestbook.messagePlaceholder':'Laat een berichtje achter…',
     'guestbook.send':'Versturen','guestbook.sending':'Versturen…','guestbook.loading':'Laden…','guestbook.empty':'Wees de eerste die een berichtje achterlaat.',
     'guestbook.error':'Kon het gastenboek niet laden.','guestbook.sendError':'Versturen mislukt — probeer opnieuw.','guestbook.spotlightMeta':'Laat een openbaar berichtje achter'
@@ -2303,14 +2376,13 @@ function renderYouhodlerCase(mobile=false){
     <div class="hl cf2 ar">
       <section class="ar-head"><h3>YouHodler Argentina</h3><p>In Argentina people hold pesos and think in dollars. So the local site talks about pesos first, crypto second. I designed the page for the CVU, the local account number, and the page for exchange. The words are plain and the screens come from the real app.</p></section>
       ${siteFilm(mobile,'ar-cvu','youhodler.ar/cvu','linear-gradient(160deg,#1b3cff,#0a1a7a)','The CVU page from top to bottom')}
-      <figure><div class="hl-screen"><img src="screens/youhodler/ar/cvu.webp" width="2200" height="1375" alt="The CVU page of youhodler.ar on a computer" loading="lazy" decoding="async"></div><figcaption>The CVU page</figcaption></figure>
       <img class="ar-wide" src="screens/youhodler/ar/cvu-account.webp" alt="One account for pesos and USDT, a section of the CVU page" loading="lazy" decoding="async">
       <div class="hl-phones cf2-stage ar-stage">${[['The first screen'],['One account'],['What you can do next']].map(([c],i)=>`<figure class="hl-phone"><img src="screens/youhodler/ar/m-${i}.webp" width="780" height="1688" alt="The CVU page on a phone: ${c}" loading="lazy" decoding="async"><figcaption>${c}</figcaption></figure>`).join('')}</div>
       <section class="hl-text"><h3>The exchange page</h3><p>Dark, quiet panels with small scenes made from the app’s own interface. This page became the style for the pages that came after it.</p></section>
       ${siteFilm(mobile,'ar-exchange','youhodler.ar/exchange','linear-gradient(160deg,#12a67c,#063d33)','The exchange page from top to bottom')}
       <div class="ar-pair"><img src="screens/youhodler/ar/exchange-globe.webp" alt="A panel of the exchange page with a green horizon" loading="lazy" decoding="async"><img src="screens/youhodler/ar/exchange-easy.webp" alt="The converter scene on the exchange page" loading="lazy" decoding="async"></div>
       <section class="hl-text"><h3>The same story outside the site</h3><p>App store screens in Spanish, and a Christmas campaign for paying with QR. In Argentina Christmas is in summer, so the 3D scene is a warm evening on a patio.</p></section>
-      <div class="ar-out"><img src="screens/youhodler/ar/store-cvu.webp" alt="App store screen: load pesos to your CVU and buy USDT" loading="lazy" decoding="async"><img src="screens/youhodler/ar/store-qr.webp" alt="App store screen: pay with QR and get 10% back in USDT" loading="lazy" decoding="async"></div>
+      <div class="ar-out"><div><img src="screens/youhodler/ar/store-cvu.webp" alt="App store screen: load pesos to your CVU and buy USDT" loading="lazy" decoding="async"></div><div><img src="screens/youhodler/ar/store-qr.webp" alt="App store screen: pay with QR and get 10% back in USDT" loading="lazy" decoding="async"></div></div>
       <figure><img class="ar-wide" src="screens/youhodler/ar/patio.webp" alt="Phone with the app, a QR card and a Christmas tree on a patio table" loading="lazy" decoding="async"><figcaption>Campaign image, 3D</figcaption></figure>
     </div>
     <section class="yh-story">
@@ -2371,21 +2443,13 @@ function renderHomeletterCase(mobile=false){
   const mock=(src,alt)=>`<img class="hl-m-${src}" src="${D}${src}.webp" width="1080" height="1920" alt="${alt}, 3D render" loading="lazy" decoding="async">`;
   const text=(title,...p)=>`<section class="hl-text"><h3>${title}</h3>${p.map(x=>`<p>${x}</p>`).join('')}</section>`;
   return `<div class="yh-case hl${mobile?' yh-mobile-case':''}">
-    <div class="hl-film">
-      ${mobile?'':`<img class="hl-film-side" src="${D}silk.webp" alt="" loading="lazy">`}
+    <div class="hl-open">
       <div class="hl-film-main">
         <video data-hl-film data-src="${D}${mobile?'film-mobile':'film'}.mp4" poster="${D}poster-name.jpg" width="1080" height="1920" muted loop playsinline preload="none" aria-label="Homeletter brand film, no sound"></video>
         <button type="button" class="hl-toggle" aria-label="Play or pause the film"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3.5h2.4v9H4.5zM9.1 3.5h2.4v9H9.1z"/></svg></button>
       </div>
-      ${mobile?'':`<img class="hl-film-side" src="${D}key.webp" alt="" loading="lazy">`}
+      <section class="hl-intro"><h2>Find a home in Belgium. Your letter is already written.</h2><h3>Problem</h3><p>Renting in Belgium starts with a message to a stranger. A good home gets many messages on its first day. Dutch works in Flanders, French in Wallonia, both in Brussels. You write the same facts again for every home, then try to remember who answered.</p><h3>Solution</h3><p>Homeletter asks once who moves in. It finds the homes that fit, writes each letter from those facts, helps to send it, and turns the answer into the next step.</p></section>
     </div>
-    <section class="hl-intro">
-      <h2>Find a home in Belgium. Your letter is already written.</h2>
-      <div class="hl-two">
-        <div><h3>Problem</h3><p>Renting in Belgium starts with a message to a stranger. A good home gets many messages on its first day. Dutch works in Flanders, French in Wallonia, both in Brussels. You write the same facts again for every home, then try to remember who answered.</p></div>
-        <div><h3>Solution</h3><p>Homeletter asks once who moves in. It finds the homes that fit, writes each letter from those facts, helps to send it, and turns the answer into the next step.</p></div>
-      </div>
-    </section>
     ${text('Why I made it','I was looking for a home myself, and it was awful. Many services, viewings, applications, and answers to track. You keep all of it in your head and watch your mailbox all day. So I started to build the tool I needed.')}
     <div class="hl-phones hl-lilac">${phone('m-feed','Homes that fit')}${phone('m-home','One of them')}${phone('m-letter','Its letter')}</div>
     <div class="hl-half">
@@ -2581,7 +2645,7 @@ function renderMotion3DCase(mobile=false){
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const auto=reducedMotion?'':'autoplay ';
   const clip=(src,title,meta)=>`<figure class="yh-capture"><video ${auto}loop muted playsinline preload="metadata"><source src="${src}" type="video/mp4"></video><figcaption><strong>${title}</strong><span>${meta}</span></figcaption></figure>`;
-  return `<div class="yh-case${mobile?' yh-mobile-case':''}">
+  return `<div class="m3d yh-case${mobile?' yh-mobile-case':''}">
     <section class="yh-story yh-story-intro">
       <div class="yh-story-kicker">3D &amp; Motion Design · 2026</div><h3>Modeling and animating crypto brand motion in Blender</h3>
       <p>Outside product UI, I model and animate coin, logo, and neon-brand motion loops in Blender — the kind of asset that ends up as an app icon, a marketing loop, or a hero background rather than a screen of its own.</p>
@@ -2705,12 +2769,12 @@ function showProj(key, el){
   finderContent.innerHTML=`
     <article class="cs-page">
       <header class="cs-head">
-        <div class="cs-mark${p.logo?' has-logo':''}" style="background:${p.bg}">${projectMark}</div>
-        <h1 class="cs-title">${p.name} <span>— ${projSub(key)}</span></h1>
+        <div><div class="cs-mark${p.logo?' has-logo':''}" style="background:${p.bg}">${projectMark}</div>
+        <h1 class="cs-title">${p.name} <span>${projSub(key)}</span></h1>
         <p class="cs-meta">${p.role} · ${p.period}</p>
-        <p class="cs-lead">${p.desc}</p>
-        <div class="cs-actions"></div>
-        <div class="cs-tags">${chips}</div>
+        <div class="cs-actions"></div></div>
+        <div class="cs-intro"><p class="cs-lead">${p.desc}</p>
+        <div class="cs-tags">${chips}</div></div>
       </header>
       ${caseHtml}
     </article>
@@ -2757,7 +2821,7 @@ function renderDeskCases(){
       ?`<video muted loop playsinline preload="none" poster="${c.poster}">${c.mp4Only?'':`<source src="${c.video}.webm" type="video/webm">`}<source src="${c.video}.mp4" type="video/mp4"></video>`
       :`<img src="${c.img}" alt="" loading="lazy" decoding="async">`;
     return `<button type="button" class="desk-case" data-case="${c.key}" onclick="openProjectDesktop('${c.key}')" aria-label="${p.name} — ${projSub(c.key)}">
-      <div class="desk-case-win"><div class="desk-case-bar"><i></i><i></i><i></i><span>${(p.period.match(/\d{4}/g)||['']).pop()}</span></div>
+      <div class="desk-case-win"><div class="desk-case-bar"><i></i><i></i><i></i><span>${/Present/.test(p.period)?new Date().getFullYear():(p.period.match(/\d{4}/g)||['']).pop()}</span></div>
       <div class="desk-case-media${c.phone?' is-phone':''}${c.center?' is-center':''}">${media}<span class="desk-case-click"></span></div>
       <div class="desk-case-name">${p.name}</div><div class="desk-case-sub">${projSub(c.key)}</div></div></button>`;
   }).join('');
@@ -2974,6 +3038,7 @@ function closeWin(id){
   setTimeout(()=>{el.style.display='none';el.style.transform='';el.style.opacity='';el.style.transition=''},140);
 }
 function openWin(id){
+  window.__stopGuide?.();
   const el=document.getElementById(id);
   if(el.style.display==='none'||getComputedStyle(el).display==='none'){
     UISound.open();
@@ -3080,13 +3145,13 @@ const CV_I18N={
   "downloadFile": "cv/roman-oleksieienko-cv-en.pdf",
   "downloadName": "Roman-Oleksieienko-CV-EN.pdf",
   "downloadLabel": "Download",
+  "name": "Roman Oleksieienko",
   "title": "Product &amp; UI Designer, Design Lead",
   "hint": "PDF · text-based, ATS-safe.",
   "location": "Ghent, Belgium",
   "badge": "EU Work Permit",
   "labels": {
    "summary": "Summary",
-   "achievements": "Results",
    "experience": "Experience",
    "projects": "Own projects",
    "skills": "Skills and tools",
@@ -3095,11 +3160,23 @@ const CV_I18N={
    "languages": "Languages"
   },
   "summary": "Product and UI designer with 5+ years in fintech, SaaS and Web3. I came to Nexa Agency as a junior and became Lead Designer there. Now I lead website design at YouHodler, from the first idea to the page in production. In my own projects I also build what I design, with AI tools. I live in Ghent and look for a role in Belgium. I am also open to remote work.",
-  "achievements": [
-   "Design production 2–3× faster with AI tools and reusable templates",
-   "Webflow landing pages in 4 hours instead of 1 day",
-   "About 60% less manual work for the acquisition team, thanks to automations",
-   "Contributed to a Telegram Mini App that reached 20M+ users"
+  "stats": [
+   [
+    "2–3×",
+    "faster design production with AI tools and templates"
+   ],
+   [
+    "4 hours",
+    "for a Webflow landing page. It used to take 1 day"
+   ],
+   [
+    "~60%",
+    "less manual work for the acquisition team"
+   ],
+   [
+    "20M+",
+    "users of a Telegram Mini App I worked on"
+   ]
   ],
   "experience": [
    {
@@ -3186,13 +3263,13 @@ const CV_I18N={
   "downloadFile": "cv/roman-oleksieienko-cv-nl.pdf",
   "downloadName": "Roman-Oleksieienko-CV-NL.pdf",
   "downloadLabel": "Downloaden",
+  "name": "Roman Oleksieienko",
   "title": "Product &amp; UI Designer, Design Lead",
   "hint": "PDF · op tekst gebaseerd, ATS-veilig.",
   "location": "Gent, België",
   "badge": "EU-werkvergunning",
   "labels": {
    "summary": "Profiel",
-   "achievements": "Resultaten",
    "experience": "Werkervaring",
    "projects": "Eigen projecten",
    "skills": "Vaardigheden en tools",
@@ -3201,11 +3278,23 @@ const CV_I18N={
    "languages": "Talen"
   },
   "summary": "Product- en UI-designer met 5+ jaar ervaring in fintech, SaaS en Web3. Ik begon bij Nexa Agency als junior en werd er Lead Designer. Nu leid ik het websitedesign bij YouHodler, van het eerste idee tot de pagina in productie. In mijn eigen projecten bouw ik ook wat ik ontwerp, met AI-tools. Ik woon in Gent en zoek een functie in België. Ik sta ook open voor remote werk.",
-  "achievements": [
-   "Designproductie 2–3× sneller met AI-tools en herbruikbare templates",
-   "Webflow-landingspagina's in 4 uur in plaats van 1 dag",
-   "Ongeveer 60% minder handmatig werk voor het acquisitieteam dankzij automatisering",
-   "Bijgedragen aan een Telegram Mini App met 20M+ gebruikers"
+  "stats": [
+   [
+    "2–3×",
+    "snellere designproductie met AI-tools en templates"
+   ],
+   [
+    "4 uur",
+    "voor een landingspagina in Webflow. Vroeger 1 dag"
+   ],
+   [
+    "~60%",
+    "minder handmatig werk voor het acquisitieteam"
+   ],
+   [
+    "20M+",
+    "gebruikers van een Telegram Mini App waaraan ik werkte"
+   ]
   ],
   "experience": [
    {
@@ -3292,13 +3381,13 @@ const CV_I18N={
   "downloadFile": "cv/roman-oleksieienko-cv-ru.pdf",
   "downloadName": "Roman-Oleksieienko-CV-RU.pdf",
   "downloadLabel": "Скачать",
+  "name": "Роман Олексиенко",
   "title": "Продуктовый и UI-дизайнер, Design Lead",
   "hint": "PDF · текстовый, совместим с ATS.",
   "location": "Гент, Бельгия",
   "badge": "Разрешение на работу в ЕС",
   "labels": {
    "summary": "Профиль",
-   "achievements": "Результаты",
    "experience": "Опыт работы",
    "projects": "Свои проекты",
    "skills": "Навыки и инструменты",
@@ -3307,11 +3396,23 @@ const CV_I18N={
    "languages": "Языки"
   },
   "summary": "Продуктовый и UI-дизайнер, 5+ лет в финтехе, SaaS и Web3. В Nexa Agency пришёл джуном и стал лид-дизайнером. Сейчас веду дизайн сайта YouHodler, от первой идеи до страницы в продакшене. В своих проектах не только рисую, но и собираю продукт с помощью AI-инструментов. Живу в Генте, ищу работу в Бельгии, рассматриваю и удалёнку.",
-  "achievements": [
-   "Дизайн-производство в 2–3 раза быстрее благодаря AI-инструментам и шаблонам",
-   "Лендинги на Webflow за 4 часа вместо 1 дня",
-   "Примерно на 60% меньше ручной работы у команды acquisition благодаря автоматизациям",
-   "Участвовал в работе над Telegram Mini App с аудиторией 20M+ пользователей"
+  "stats": [
+   [
+    "2–3×",
+    "быстрее дизайн-производство с AI-инструментами и шаблонами"
+   ],
+   [
+    "4 часа",
+    "на лендинг в Webflow. Раньше уходил 1 день"
+   ],
+   [
+    "~60%",
+    "минус ручной работы у команды acquisition"
+   ],
+   [
+    "20M+",
+    "пользователей у Telegram Mini App, над которым я работал"
+   ]
   ],
   "experience": [
    {
@@ -3399,54 +3500,25 @@ const CV_I18N={
 
 function cvHeadHTML(lang){
   const d=CV_I18N[lang];
-  return `<div class="cv-head">
-    <div class="cv-head-top">
-      <div>
-        <div class="cv-name">Roman Oleksieienko</div>
-        <div class="cv-role">${d.title}</div>
-      </div>
-      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
-        <a class="cv-download" href="${d.downloadFile}?v=3" download="${d.downloadName}" onclick="trackEvent('cv_download',{key:'${lang}'})">⬇ ${d.downloadLabel}</a>
-        <div class="cv-hint">${d.hint}</div>
-      </div>
-    </div>
-    <div class="cv-tags">
-      <span class="cv-tag">${d.location}</span>
-      <span class="cv-tag"><a href="mailto:contact@oleksieienko.com">contact@oleksieienko.com</a></span>
-      <span class="cv-tag"><a href="https://www.linkedin.com/in/roman-oleksieienko-b03606228/" target="_blank" rel="noopener">LinkedIn</a></span>
-      <span class="cv-tag"><a href="https://t.me/olexmar" target="_blank" rel="noopener">Telegram</a></span>
-      <span class="cv-tag badge">${d.badge}</span>
-    </div>
-  </div>`;
+  return `<header class="cv-head"><img class="cv-photo" src="images/roman-portrait.jpg" alt="Roman Oleksieienko">
+    <div class="cv-id"><div class="cv-name">${d.name}</div><div class="cv-role">${d.title}</div></div>
+    <a class="cv-download" href="${d.downloadFile}?v=4" download="${d.downloadName}" onclick="trackEvent('cv_download',{key:'${lang}'})">${d.downloadLabel} PDF</a></header>
+    <ul class="cv-contact"><li>${d.location}</li><li>${d.badge}</li><li><a href="mailto:contact@oleksieienko.com">contact@oleksieienko.com</a></li><li><a href="https://www.linkedin.com/in/roman-oleksieienko-b03606228/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://t.me/olexmar" target="_blank" rel="noopener">Telegram</a></li></ul>
+    <dl class="cv-stats">${d.stats.map(([n,t])=>`<div><dt>${n}</dt><dd>${t}</dd></div>`).join('')}</dl>`;
 }
-
 function cvBodyHTML(lang){
-  const d=CV_I18N[lang],L=d.labels;
-  const ach=d.achievements.map(a=>`<li>${a}</li>`).join('');
-  const jobs=d.experience.map(j=>`
-    <div class="cv-job">
-      <div class="cv-job-head">
-        <div><div class="cv-job-co">${j.company}</div><div class="cv-job-role">${j.role}</div></div>
-        <div class="cv-job-date">${j.date}</div>
-      </div>
-      <ul>${j.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
-    </div>`).join('');
-  const skills=d.skills.map(([g,t])=>`<div class="cv-skill-group">${g}</div><div class="cv-skill-text">${t}</div>`).join('');
-  const projects=d.projects.map(([n,t,u])=>`<div class="cv-skill-group">${n}</div><div class="cv-skill-text">${t}${u?` <a href="${u}" target="_blank" rel="noopener">${u.split("//")[1]}</a>`:""}</div>`).join("");
-  return `<div class="cv-sl">${L.summary}</div><p class="cv-summary">${d.summary}</p>
-    <div class="cv-sl">${L.achievements}</div><ul class="cv-ach">${ach}</ul>
-    <div class="cv-sl">${L.experience}</div>${jobs}
-    <div class="cv-sl">${L.projects}</div>${projects}
-    <div class="cv-sl">${L.skills}</div>${skills}
-    <div class="cv-sl">${L.education}</div>
-    <div class="cv-edu-inst">${d.education.inst}</div><div class="cv-edu-date">${d.education.date}</div><div class="cv-edu-major">${d.education.major}</div>
-    <div class="cv-sl">${L.languages}</div><ul class="cv-langs">${d.languages.map(l=>`<li>${l}</li>`).join('')}</ul>`;
+  const d=CV_I18N[lang],L=d.labels,sec=(k,x)=>`<section class="cv-sec"><h3>${L[k]}</h3><div>${x}</div></section>`;
+  const rows=x=>`<dl class="cv-rows">${x.map(([n,t,u])=>`<div><dt>${n}</dt><dd>${t}${u?` <a href="${u}" target="_blank" rel="noopener">${u.split('//')[1]}</a>`:''}</dd></div>`).join('')}</dl>`;
+  const jobs=d.experience.map(j=>`<article class="cv-job"><div class="cv-job-head"><div class="cv-job-co">${j.company}</div><div class="cv-job-date">${j.date}</div></div><div class="cv-job-role">${j.role}</div><ul>${j.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></article>`).join('');
+  const e=d.education;
+  return sec('summary',`<p class="cv-lead">${d.summary}</p>`)+sec('experience',jobs)+sec('projects',rows(d.projects))+sec('skills',rows(d.skills))
+    +sec('education',`<div class="cv-job-head"><div class="cv-job-co">${e.inst}</div><div class="cv-job-date">${e.date}</div></div><p>${e.major}</p>`)
+    +sec('languages',`<ul class="cv-langs">${d.languages.map(l=>`<li>${l}</li>`).join('')}</ul>`);
 }
-
 
 function renderCvDesktop(lang){
   const el=document.getElementById('cv-doc');
-  if(el) el.innerHTML=cvHeadHTML(lang)+cvBodyHTML(lang);
+  if(el) el.innerHTML=`<div class="cv-in">${cvHeadHTML(lang)}${cvBodyHTML(lang)}</div>`;
 }
 
 function renderCvMobileHTML(lang){
@@ -3455,7 +3527,7 @@ function renderCvMobileHTML(lang){
       <button type="button" class="cv-lang-btn${lang==='nl'?' active':''}" data-lang="nl" onclick="setCvLang('nl')">NL</button>
       <button type="button" class="cv-lang-btn${lang==='ru'?' active':''}" data-lang="ru" onclick="setCvLang('ru')">RU</button>
     </div>
-    <div class="cv-doc" style="padding:0 2px">${cvHeadHTML(lang)}${cvBodyHTML(lang)}</div>`;
+    <div class="cv-doc" style="border-radius:20px;overflow:hidden"><div class="cv-in">${cvHeadHTML(lang)}${cvBodyHTML(lang)}</div></div>`;
 }
 
 function syncCvLangButtons(lang){
@@ -3586,7 +3658,7 @@ function openMobileDetail(type,key,isRefresh){
     title.textContent=p.name;
     detailBody.innerHTML=`
       <div class="ios-detail-cover" style="background:${p.bg}">
-        <img src="${p.mobileCover||p.screens[0]||p.logo}" alt="${p.name} cover" onerror="this.style.display='none'">
+        ${(p.mobileCover||p.screens?.[0]||p.logo)?`<img src="${p.mobileCover||p.screens[0]||p.logo}" alt="${p.name} cover" onerror="this.style.display='none'">`:''}
         ${p.logo?`<img class="ios-detail-brand" src="${p.logo}" alt="${p.name} logo">`:''}
         <div class="ios-detail-cover-copy">
           <div class="ios-detail-overline">${MOBILE_MARKS[key]||tr('mobile.detail.selectedWork')} · ${tr('mobile.detail.selectedWork')}</div>
