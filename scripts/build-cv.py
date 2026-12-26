@@ -18,9 +18,9 @@ RECS = [
 CV = {
  'en': dict(
   name='Roman Oleksieienko', title='Product &amp; UI Designer', download='Download', hint='PDF · text-based, ATS-safe.',
-  location='Ghent, Belgium', badge='EU Work Permit',
+  location='Ghent, Belgium', badge='Work permit for Belgium and the EU',
   labels=dict(summary='Summary', experience='Work experience', projects='Own projects', skills='Skills', education='Education', courses='Courses', recs='Recommendations', languages='Languages'),
-  summary='Product and UI designer with 5+ years in fintech, SaaS and Web3. I came to Nexa Agency as a junior and became Lead Designer there. Now I design the Argentine site of YouHodler together with a second designer, from the first idea to the page in production. In my own projects I also build what I design, with AI tools. I live in Ghent and look for a role in Belgium. I am also open to remote work.',
+  summary='Product and UI designer with 5+ years in fintech, SaaS and Web3. I came to Nexa Agency as a junior and became Lead Designer there. Now I design the Argentine site of YouHodler together with a second designer, from the first idea to the page in production. In my own projects I also build what I design, with AI tools. I live in Ghent, have a work permit for Belgium and the EU, and look for a role in Belgium. I am also open to remote work.',
   stats=[['2–3×', 'faster design production with AI tools and templates'], ['4 hours', 'for a Webflow landing page. It used to take 1 day'], ['~60%', 'less manual work for the acquisition team'], ['20M+', 'users of a Telegram Mini App I worked on']],
   experience=[
    dict(company='YouHodler', role='Web &amp; Graphic Designer', date='May 2024 – Present · Montenegro · Remote', about='Fintech platform for crypto loans and yield products.', bullets=[
@@ -48,9 +48,9 @@ CV = {
   languages=['Ukrainian — Native', 'Russian — Native', 'English — B2, Upper-Intermediate', 'Norwegian — B1, Intermediate', 'Dutch — A1, learning']),
  'nl': dict(
   name='Roman Oleksieienko', title='Product &amp; UI Designer', download='Downloaden', hint='PDF · op tekst gebaseerd, ATS-veilig.',
-  location='Gent, België', badge='EU-werkvergunning',
+  location='Gent, België', badge='Werkvergunning voor België en de EU',
   labels=dict(summary='Profiel', experience='Werkervaring', projects='Eigen projecten', skills='Vaardigheden en tools', education='Opleiding', courses='Cursussen', recs='Aanbevelingen', languages='Talen'),
-  summary='Product- en UI-designer met 5+ jaar ervaring in fintech, SaaS en Web3. Ik begon bij Nexa Agency als junior en werd er Lead Designer. Nu ontwerp ik samen met een tweede designer de Argentijnse site van YouHodler, van het eerste idee tot de pagina in productie. In mijn eigen projecten bouw ik ook wat ik ontwerp, met AI-tools. Ik woon in Gent en zoek een functie in België. Ik sta ook open voor remote werk.',
+  summary='Product- en UI-designer met 5+ jaar ervaring in fintech, SaaS en Web3. Ik begon bij Nexa Agency als junior en werd er Lead Designer. Nu ontwerp ik samen met een tweede designer de Argentijnse site van YouHodler, van het eerste idee tot de pagina in productie. In mijn eigen projecten bouw ik ook wat ik ontwerp, met AI-tools. Ik woon in Gent, heb een werkvergunning voor België en de EU en zoek een functie in België. Ik sta ook open voor remote werk.',
   stats=[['2–3×', 'snellere designproductie met AI-tools en templates'], ['4 uur', 'voor een landingspagina in Webflow. Vroeger 1 dag'], ['~60%', 'minder handmatig werk voor het acquisitieteam'], ['20M+', 'gebruikers van een Telegram Mini App waaraan ik werkte']],
   experience=[
    dict(company='YouHodler', role='Web &amp; Graphic Designer', date='Mei 2024 – Heden · Montenegro · Remote', about='Fintechplatform voor cryptoleningen en yield-producten.', bullets=[
@@ -78,9 +78,9 @@ CV = {
   languages=['Oekraïens — Moedertaal', 'Russisch — Moedertaal', 'Engels — B2', 'Noors — B1', 'Nederlands — A1, ik leer het nu']),
  'ru': dict(
   name='Роман Олексиенко', title='Продуктовый и UI-дизайнер', download='Скачать', hint='PDF · текстовый, совместим с ATS.',
-  location='Гент, Бельгия', badge='Разрешение на работу в ЕС',
+  location='Гент, Бельгия', badge='Разрешение на работу в Бельгии и ЕС',
   labels=dict(summary='Профиль', experience='Опыт работы', projects='Свои проекты', skills='Навыки и инструменты', education='Образование', courses='Курсы', recs='Рекомендации', languages='Языки'),
-  summary='Продуктовый и UI-дизайнер, 5+ лет в финтехе, SaaS и Web3. В Nexa Agency пришёл джуном и стал лид-дизайнером. Сейчас вместе со вторым дизайнером делаю аргентинский сайт YouHodler, от первой идеи до страницы в продакшене. В своих проектах не только рисую, но и собираю продукт с помощью AI-инструментов. Живу в Генте, ищу работу в Бельгии, рассматриваю и удалёнку.',
+  summary='Продуктовый и UI-дизайнер, 5+ лет в финтехе, SaaS и Web3. В Nexa Agency пришёл джуном и стал лид-дизайнером. Сейчас вместе со вторым дизайнером делаю аргентинский сайт YouHodler, от первой идеи до страницы в продакшене. В своих проектах не только рисую, но и собираю продукт с помощью AI-инструментов. Живу в Генте, есть разрешение на работу в Бельгии и ЕС, ищу работу в Бельгии, рассматриваю и удалёнку.',
   stats=[['2–3×', 'быстрее дизайн-производство с AI-инструментами и шаблонами'], ['4 часа', 'на лендинг в Webflow. Раньше уходил 1 день'], ['~60%', 'минус ручной работы у команды acquisition'], ['20M+', 'пользователей у Telegram Mini App, над которым я работал']],
   experience=[
    dict(company='YouHodler', role='Веб- и графический дизайнер', date='Май 2024 – по настоящее время · Черногория · Удалённо', about='Финтех-платформа: криптокредиты и доходные продукты.', bullets=[
