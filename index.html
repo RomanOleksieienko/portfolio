@@ -403,7 +403,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display'
 .cv-role{font-size:13.5px;color:rgba(255,255,255,.5);margin-top:2px}
 .cv-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .cv-tag{font-size:10.5px;padding:4px 9px;border-radius:7px;background:rgba(255,255,255,.06);border:.5px solid rgba(255,255,255,.1);color:rgba(255,255,255,.55);white-space:nowrap}
-.cv-tag.badge{background:rgba(59,130,246,.16);border-color:rgba(59,130,246,.3);color:#8ab4ff}
+.cv-tag.badge{position:static;inset:auto;background:rgba(59,130,246,.16);border-color:rgba(59,130,246,.3);color:#8ab4ff}
 .cv-tag a{color:inherit;text-decoration:none}
 .cv-tag a:hover{color:#fff}
 .cv-download{appearance:none;border:.5px solid rgba(59,130,246,.4);background:rgba(59,130,246,.18);color:#fff;font:600 13px/1 -apple-system,BlinkMacSystemFont,sans-serif;padding:10px 18px;border-radius:9px;cursor:pointer;text-decoration:none;white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;gap:6px;transition:background .12s}
@@ -618,7 +618,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .widget-kicker{font-size:8px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--surface-faint)}
 .weather-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.weather-card{position:relative;min-width:0;height:130px;border-radius:14px;padding:10px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:rgba(255,255,255,.55);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(0,0,0,.08);box-shadow:0 10px 30px rgba(30,50,80,.14)}#desktop[data-theme="dark"] .weather-card{background:rgba(0,0,0,.55);border-color:rgba(255,255,255,.14);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.2)}.weather-city{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--surface-muted);white-space:nowrap}.weather-city::after{content:'↗';font-size:8px;margin-left:4px;opacity:.7}.weather-temp{font-size:34px;line-height:1;font-weight:700;letter-spacing:-.7px;margin-top:4px;font-variant-numeric:tabular-nums}.weather-meta{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--surface-muted);white-space:nowrap}.weather-symbol{font-size:14px;line-height:1}
 .music-widget{padding:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}.languages-widget{border-radius:22px;padding:13px}.languages-widget .widget-kicker{margin:0 1px 8px}.music-embed{position:relative;height:220px;border-radius:12px;overflow:hidden;background:transparent}.music-embed iframe{width:100%;height:220px;border:0;display:block;background:transparent}.music-stopped{height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;border:.5px solid var(--glass-border);border-radius:12px;background:linear-gradient(145deg,var(--glass-a),var(--glass-b));color:var(--surface-ink);box-shadow:inset 0 1px 0 var(--glass-highlight)}.music-stopped[hidden]{display:none}.music-stopped-mark{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;margin-bottom:4px;background:var(--action-bg);border:.5px solid var(--action-border);font-size:9px}.music-stopped strong{font-size:11px}.music-stopped span:last-child{font-size:8.5px;color:var(--surface-faint)}.music-controls{height:23px;margin-top:4px;display:flex;align-items:center;justify-content:flex-end;padding:0 2px}.music-stop-button{appearance:none;border:.5px solid var(--action-border);border-radius:11px;height:22px;padding:0 8px;background:var(--action-bg);color:var(--desk-ink);font:600 8.5px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',sans-serif;display:inline-flex;align-items:center;gap:5px;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 var(--glass-highlight);transition:background .18s ease,transform .12s ease}.music-stop-button:hover{background:var(--bar-hover)}.music-stop-button:active{transform:scale(.96)}.music-stop-button:focus-visible{outline:2px solid rgba(10,132,255,.7);outline-offset:2px}.music-control-symbol{font-size:7px;line-height:1}.music-stop-button[data-stopped="true"] .music-control-symbol{font-size:11px}
-.language-row{padding:6px 1px 5px;border-bottom:.5px solid var(--glass-border-low)}.language-row:last-of-type{border-bottom:0}.language-line{display:grid;grid-template-columns:18px 1fr auto;align-items:center;gap:5px}.language-flag{font-size:12px}.language-name{font-size:10px;font-weight:650}.language-level{font-size:8px;color:var(--surface-faint);text-transform:lowercase}.language-meter{height:2px;border-radius:2px;background:var(--glass-border-low);margin:5px 0 0 23px;overflow:hidden}.language-meter span{display:block;height:100%;border-radius:inherit;background:var(--surface-muted)}.language-footer{display:flex;justify-content:space-between;margin-top:7px;padding:0 1px;font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--surface-faint)}
+.language-row{padding:6px 1px 5px;border-bottom:.5px solid var(--glass-border-low)}.language-row:last-of-type{border-bottom:0}.language-line{display:grid;grid-template-columns:18px 1fr auto;align-items:center;gap:5px}.language-flag{font-size:12px}.language-name{font-size:10px;font-weight:650}.language-level{font-size:8px;color:var(--surface-faint);}.language-meter{height:2px;border-radius:2px;background:var(--glass-border-low);margin:5px 0 0 23px;overflow:hidden}.language-meter span{display:block;height:100%;border-radius:inherit;background:var(--surface-muted)}.language-footer{display:flex;justify-content:space-between;margin-top:7px;padding:0 1px;font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--surface-faint)}
 
 .desktop-icons{z-index:2;right:auto;left:clamp(92px,11vw,170px);top:clamp(350px,48vh,430px);display:grid;grid-template-columns:repeat(6,82px);gap:12px 21px}
 .desktop-icons-label{position:absolute;left:clamp(92px,11vw,170px);top:calc(clamp(350px,48vh,430px) - 19px);font-size:9px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--desk-muted)}
@@ -1046,6 +1046,9 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .cf2-shot{width:100%;height:auto;border-radius:24px;margin-bottom:96px;background:#0d0705}
 .fc.cs .cf2-brand,.cf2-brand{margin-bottom:72px}.cf2-brand .cf2-shot{margin-bottom:var(--hl-gap)}.cf2-brand>div{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--hl-gap)}.cf2-brand>div img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:20px}
 .hl a.cf2-go{display:inline-flex;align-items:center;height:48px;margin-top:36px;padding:0 24px;border-radius:99px;background:#ff6a14;color:#1f0a00;font-size:15px;font-weight:600;text-decoration:none;transition:filter .2s}.hl a.cf2-go:hover{filter:brightness(1.08)}.hl a.cf2-go:focus-visible{outline:2px solid #ff6a14;outline-offset:3px}
+.yh-case .ar{margin-top:40px}.ar>*{margin:0 auto 72px!important}.ar .ar-head{max-width:680px}.ar-head h3{font-size:clamp(30px,5cqi,48px)!important;letter-spacing:-.035em!important;line-height:1.08!important;margin-bottom:16px!important}
+.ar img{display:block}.ar-wide,.ar-pair img,.ar-out img{width:100%;height:auto;border-radius:22px}.ar-stage{background:linear-gradient(180deg,#9cd0f7,#dff0fd)!important}.ar-pair{display:grid;gap:16px}
+.ar-out{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:620px}
 .cf2-play{max-width:560px;width:100%;margin:-96px auto 72px}
 .hl-address,.hl-logo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5cqi,56px);align-items:center;margin-bottom:96px}
 .hl-address .hl-text,.hl-logo .hl-text{margin:0}
@@ -1135,7 +1138,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 <section class="desktop-profile" aria-labelledby="desktop-profile-title">
   <div class="desktop-profile-photo-wrap"><img class="desktop-profile-photo" src="images/roman-portrait.jpg" alt="Roman working at a café with his MacBook"></div>
   <div>
-    <div class="desktop-eyebrow" data-i18n="hero.eyebrow">Product / UI Designer · Europe</div>
+    <div class="desktop-eyebrow" data-i18n="hero.eyebrow">Product / UI Designer · Belgium and remote</div>
     <h1 id="desktop-profile-title" data-i18n="hero.title">Hi, I’m Roman.</h1>
     <p data-i18n="hero.paragraph">I turn complex fintech, crypto, and mobile products into clear interfaces that feel fast, intentional, and human.</p>
     <div class="profile-actions">
@@ -1198,7 +1201,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
   <section class="languages-widget desk-glass" aria-labelledby="languages-widget-title">
     <div class="widget-kicker" id="languages-widget-title" data-i18n="widgets.languages.title">Languages</div>
     <div class="language-row"><div class="language-line"><span class="language-flag" aria-hidden="true">🇷🇺</span><span class="language-name" data-i18n="widgets.languages.russian">Russian</span><span class="language-level" data-i18n="widgets.languages.native">native</span></div><div class="language-meter"><span style="width:100%"></span></div></div>
-    <div class="language-row"><div class="language-line"><span class="language-flag" aria-hidden="true">🇬🇧</span><span class="language-name" data-i18n="widgets.languages.english">English</span><span class="language-level" data-i18n="widgets.languages.fluent">fluent</span></div><div class="language-meter"><span style="width:88%"></span></div></div>
+    <div class="language-row"><div class="language-line"><span class="language-flag" aria-hidden="true">🇬🇧</span><span class="language-name" data-i18n="widgets.languages.english">English</span><span class="language-level" data-i18n="widgets.languages.fluent">B2</span></div><div class="language-meter"><span style="width:88%"></span></div></div>
     <div class="language-row"><div class="language-line"><span class="language-flag" aria-hidden="true">🇺🇦</span><span class="language-name" data-i18n="widgets.languages.ukrainian">Ukrainian</span><span class="language-level" data-i18n="widgets.languages.native">native</span></div><div class="language-meter"><span style="width:100%"></span></div></div>
     <div class="language-row"><div class="language-line"><span class="language-flag" aria-hidden="true">🇳🇴</span><span class="language-name" data-i18n="widgets.languages.norwegian">Norwegian</span><span class="language-level">B1</span></div><div class="language-meter"><span style="width:58%"></span></div></div>
     <div class="language-row"><div class="language-line"><span class="language-flag" aria-hidden="true">🇳🇱</span><span class="language-name" data-i18n="widgets.languages.dutch">Dutch</span><span class="language-level" data-i18n="widgets.languages.learning">A1 · learning</span></div><div class="language-meter"><span style="width:25%"></span></div></div>
@@ -1343,11 +1346,11 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
         <div class="nc-h2" data-i18n="notes.whatIDo">🎯 What I do</div>
         <p class="nc-p" data-i18n="notes.whatIDoBody">Full product design lifecycle — discovery, research, wireframes, hi-fi interfaces, design systems, and shipped products. I care about the details that make it into production.</p>
         <div class="nc-h2" data-i18n="notes.background">📍 Background</div>
-        <p class="nc-p" data-i18n="notes.backgroundBody">Started at Nexa Agency designing for 20M+ users across 12+ products. Then YouHodler (fintech), Wagmio (crypto education), and Telegram mini-apps.</p>
+        <p class="nc-p" data-i18n="notes.backgroundBody">Started at Nexa Agency as a junior and became Lead Designer, across 12+ products. Then YouHodler (fintech), Wagmio (crypto education), and Telegram mini-apps.</p>
         <div class="nc-h2" data-i18n="notes.languages">🌍 Languages</div>
         <div style="margin-top:6px">
           <span class="nc-tag">🇷🇺 <span data-i18n="widgets.languages.russian">Russian</span> — <span data-i18n="languages.nativeCap">Native</span></span>
-          <span class="nc-tag">🇬🇧 <span data-i18n="widgets.languages.english">English</span> — <span data-i18n="languages.fluentCap">Fluent</span></span>
+          <span class="nc-tag">🇬🇧 <span data-i18n="widgets.languages.english">English</span> — <span data-i18n="languages.fluentCap">B2</span></span>
           <span class="nc-tag">🇺🇦 <span data-i18n="widgets.languages.ukrainian">Ukrainian</span> — <span data-i18n="languages.nativeCap">Native</span></span>
           <span class="nc-tag">🇳🇴 <span data-i18n="widgets.languages.norwegian">Norwegian</span> — B1</span>
           <span class="nc-tag">🇳🇱 <span data-i18n="widgets.languages.dutch">Dutch</span> — <span data-i18n="languages.learningCap">A1 · Learning</span></span>
@@ -1517,7 +1520,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
           <div class="ios-photo-card">
             <img src="images/roman-portrait.jpg" alt="Roman working at a café with his MacBook" fetchpriority="high">
             <div class="ios-photo-availability ios-liquid"><span class="ios-dot"></span><span data-i18n="mobile.home.available">Available</span></div>
-            <div class="ios-photo-role" data-i18n="hero.eyebrow">Product / UI Designer · Europe</div>
+            <div class="ios-photo-role" data-i18n="hero.eyebrow">Product / UI Designer · Belgium and remote</div>
           </div>
 
           <h1 class="ios-intro-title" id="ios-intro-title" data-i18n="mobile.home.title">Hi, I’m Roman</h1>
@@ -1657,7 +1660,7 @@ const I18N={
     'menubar.lockAria':"Lock portfolio",'menubar.search':"Search Roman's portfolio",
     'menubar.wifiTitle':'Wi-Fi','menubar.spotlightTitle':'Spotlight Search','menubar.controlCenterTitle':'Control Center',
     'menubar.langTitle':'Language',
-    'hero.eyebrow':'Product / UI Designer · Europe','hero.title':"Hi, I'm Roman.",
+    'hero.eyebrow':'Product / UI Designer · Belgium and remote','hero.title':"Hi, I'm Roman.",
     'hero.paragraph':'I design fintech and crypto products that feel obvious the moment you open them — fast, considered, and free of the clutter this industry usually ships.',
     'hero.viewWork':'View selected work',
     'widgets.appearance.title':'Appearance','widgets.appearance.hint':'Click to switch',
@@ -1666,7 +1669,7 @@ const I18N={
     'widgets.music.stopped':'Music stopped','widgets.music.reloadHint':'Reload the player to listen again',
     'widgets.music.stop':'Stop music','widgets.music.reload':'Reload player',
     'widgets.music.ariaStop':'Stop Apple Music playback','widgets.music.ariaReload':'Reload Apple Music player',
-    'widgets.languages.title':'Languages','widgets.languages.native':'native','widgets.languages.fluent':'fluent',
+    'widgets.languages.title':'Languages','widgets.languages.native':'native','widgets.languages.fluent':'B2',
     'widgets.languages.learning':'A1 · learning','widgets.languages.count':'5 languages','widgets.languages.stats':'5+ years · 12+ products',
     'widgets.languages.russian':'Russian','widgets.languages.english':'English','widgets.languages.ukrainian':'Ukrainian',
     'widgets.languages.norwegian':'Norwegian','widgets.languages.dutch':'Dutch',
@@ -1714,7 +1717,7 @@ const I18N={
     'mobile.home.reduceMotion':'Reduce Motion','mobile.home.footer':'Portfolio OS · Roman, 2026',
     'mobile.prefs.language':'Language','mobile.detail.selectedWork':'Selected work',
     'lock.unlock':'Click to enter','lock.footer':'Portfolio OS · press any key','lock.aria':"Enter Roman's portfolio",
-    'languages.nativeCap':'Native','languages.fluentCap':'Fluent','languages.learningCap':'A1 · Learning',
+    'languages.nativeCap':'Native','languages.fluentCap':'B2','languages.learningCap':'A1 · Learning',
     'mobile.home.title':"Hi, I'm Roman",
     'guestbook.title':'Guestbook','guestbook.namePlaceholder':'Your name','guestbook.messagePlaceholder':'Leave a note…',
     'guestbook.send':'Send','guestbook.sending':'Sending…','guestbook.loading':'Loading…','guestbook.empty':'Be the first to leave a note.',
@@ -1726,7 +1729,7 @@ const I18N={
     'menubar.lockAria':'Заблокировать портфолио','menubar.search':'Поиск по портфолио Романа',
     'menubar.wifiTitle':'Wi-Fi','menubar.spotlightTitle':'Поиск Spotlight','menubar.controlCenterTitle':'Пункт управления',
     'menubar.langTitle':'Язык',
-    'hero.eyebrow':'Продуктовый / UI-дизайнер · Европа','hero.title':'Привет, я Роман.',
+    'hero.eyebrow':'Продуктовый / UI-дизайнер · Бельгия и удалённо','hero.title':'Привет, я Роман.',
     'hero.paragraph':'Я делаю финтех- и крипто-продукты, которые ощущаются понятными с первого взгляда — быстрые, продуманные и без лишнего шума, к которому привыкла эта индустрия.',
     'hero.viewWork':'Смотреть работы',
     'widgets.appearance.title':'Оформление','widgets.appearance.hint':'Нажмите, чтобы переключить',
@@ -1735,7 +1738,7 @@ const I18N={
     'widgets.music.stopped':'Музыка остановлена','widgets.music.reloadHint':'Перезагрузите плеер, чтобы слушать снова',
     'widgets.music.stop':'Остановить музыку','widgets.music.reload':'Перезагрузить плеер',
     'widgets.music.ariaStop':'Остановить воспроизведение Apple Music','widgets.music.ariaReload':'Перезагрузить плеер Apple Music',
-    'widgets.languages.title':'Языки','widgets.languages.native':'родной','widgets.languages.fluent':'свободно',
+    'widgets.languages.title':'Языки','widgets.languages.native':'родной','widgets.languages.fluent':'B2',
     'widgets.languages.learning':'A1 · учу','widgets.languages.count':'5 языков','widgets.languages.stats':'5+ лет · 12+ проектов',
     'widgets.languages.russian':'Русский','widgets.languages.english':'Английский','widgets.languages.ukrainian':'Украинский',
     'widgets.languages.norwegian':'Норвежский','widgets.languages.dutch':'Нидерландский',
@@ -1783,7 +1786,7 @@ const I18N={
     'mobile.home.reduceMotion':'Меньше анимации','mobile.home.footer':'Portfolio OS · Роман, 2026',
     'mobile.prefs.language':'Язык','mobile.detail.selectedWork':'Избранная работа',
     'lock.unlock':'Нажмите, чтобы войти','lock.footer':'Portfolio OS · нажмите любую клавишу','lock.aria':'Войти в портфолио Романа',
-    'languages.nativeCap':'Родной','languages.fluentCap':'Свободно','languages.learningCap':'A1 · Учу',
+    'languages.nativeCap':'Родной','languages.fluentCap':'B2','languages.learningCap':'A1 · Учу',
     'mobile.home.title':'Привет, я Роман',
     'guestbook.title':'Гостевая книга','guestbook.namePlaceholder':'Твоё имя','guestbook.messagePlaceholder':'Оставь заметку…',
     'guestbook.send':'Отправить','guestbook.sending':'Отправка…','guestbook.loading':'Загрузка…','guestbook.empty':'Будь первым, кто оставит заметку.',
@@ -1795,7 +1798,7 @@ const I18N={
     'menubar.lockAria':'Portfolio vergrendelen','menubar.search':"Zoek in Romans portfolio",
     'menubar.wifiTitle':'Wifi','menubar.spotlightTitle':'Spotlight-zoekfunctie','menubar.controlCenterTitle':'Bedieningspaneel',
     'menubar.langTitle':'Taal',
-    'hero.eyebrow':'Product/UI-designer · Europa','hero.title':'Hoi, ik ben Roman.',
+    'hero.eyebrow':'Product/UI-designer · België en remote','hero.title':'Hoi, ik ben Roman.',
     'hero.paragraph':'Ik ontwerp fintech- en cryptoproducten die vanaf het eerste moment vanzelfsprekend aanvoelen — snel, doordacht en zonder de ruis die deze branche gewend is te leveren.',
     'hero.viewWork':'Bekijk mijn werk',
     'widgets.appearance.title':'Weergave','widgets.appearance.hint':'Klik om te wisselen',
@@ -1804,7 +1807,7 @@ const I18N={
     'widgets.music.stopped':'Muziek gestopt','widgets.music.reloadHint':'Herlaad de speler om opnieuw te luisteren',
     'widgets.music.stop':'Muziek stoppen','widgets.music.reload':'Speler herladen',
     'widgets.music.ariaStop':'Apple Music-weergave stoppen','widgets.music.ariaReload':'Apple Music-speler herladen',
-    'widgets.languages.title':'Talen','widgets.languages.native':'moedertaal','widgets.languages.fluent':'vloeiend',
+    'widgets.languages.title':'Talen','widgets.languages.native':'moedertaal','widgets.languages.fluent':'B2',
     'widgets.languages.learning':'A1 · leren','widgets.languages.count':'5 talen','widgets.languages.stats':'5+ jaar · 12+ producten',
     'widgets.languages.russian':'Russisch','widgets.languages.english':'Engels','widgets.languages.ukrainian':'Oekraïens',
     'widgets.languages.norwegian':'Noors','widgets.languages.dutch':'Nederlands',
@@ -1852,7 +1855,7 @@ const I18N={
     'mobile.home.reduceMotion':'Beweging beperken','mobile.home.footer':'Portfolio OS · Roman, 2026',
     'mobile.prefs.language':'Taal','mobile.detail.selectedWork':'Uitgelicht werk',
     'lock.unlock':'Klik om te starten','lock.footer':'Portfolio OS · druk op een toets','lock.aria':"Start Romans portfolio",
-    'languages.nativeCap':'Moedertaal','languages.fluentCap':'Vloeiend','languages.learningCap':'A1 · Leren',
+    'languages.nativeCap':'Moedertaal','languages.fluentCap':'B2','languages.learningCap':'A1 · Leren',
     'mobile.home.title':'Hoi, ik ben Roman',
     'guestbook.title':'Gastenboek','guestbook.namePlaceholder':'Je naam','guestbook.messagePlaceholder':'Laat een berichtje achter…',
     'guestbook.send':'Versturen','guestbook.sending':'Versturen…','guestbook.loading':'Laden…','guestbook.empty':'Wees de eerste die een berichtje achterlaat.',
@@ -1862,7 +1865,7 @@ const I18N={
 const PROJ_I18N={
   ru:{
     youhodler:{sub:'Швейцарский Web3-финтех · Сайт, Growth и CRM',tags:['Веб-дизайн','Моушн','Growth-креатив','CRM']},
-    nexa:{sub:'Агентство · 12+ продуктов · 20M+ пользователей',tags:['Продуктовый дизайн','20M+ пользователей','Web и Mobile','Бренд']},
+    nexa:{sub:'Агентство · 12+ продуктов · от джуна до лида',tags:['Продуктовый дизайн','20M+ пользователей','Web и Mobile','Бренд']},
     wagmio:{sub:'Крипто-образование · Web и App',tags:['Крипто','Айдентика','Web-приложение','Образование']},
     coinflip:{sub:'Концепт крипто-кошелька · Сайт, приложение и игра',tags:['Продуктовый дизайн','Веб-приложение','3D','Next.js']},
     warriors:{sub:'Telegram Mini App · Play-to-Earn игра',tags:['Telegram Mini App','UI игры','Play-to-Earn','Web3']},
@@ -1875,7 +1878,7 @@ const PROJ_I18N={
   },
   nl:{
     youhodler:{sub:'Zwitserse Web3-fintech · Website, Growth & CRM',tags:['Webdesign','Motion','Growth creative','CRM']},
-    nexa:{sub:'Bureau · 12+ producten · 20M+ gebruikers',tags:['Productdesign','20M+ gebruikers','Web & Mobile','Merk']},
+    nexa:{sub:'Bureau · 12+ producten · van junior tot lead',tags:['Productdesign','20M+ gebruikers','Web & Mobile','Merk']},
     wagmio:{sub:'Crypto-educatie · Web & App',tags:['Crypto','Huisstijl','Webapp','Educatie']},
     coinflip:{sub:'Concept voor een cryptowallet · Site, app en game',tags:['Productdesign','Webapp','3D','Next.js']},
     warriors:{sub:'Telegram Mini App · Play-to-earn game',tags:['Telegram Mini App','Game-UI','Play-to-earn','Web3']},
@@ -2129,9 +2132,9 @@ const P = {
   nexa:{
     emoji:'🏢', bg:'linear-gradient(135deg,#1e1b4b,#312e81)',
     logo:'images/nexa-logo.png',
-    name:'Nexa Agency', period:'Jul 2021 – May 2024', role:'UX/UI Designer & Product Designer',
-    sub:'Agency · 12+ Products · 20M+ Users',
-    desc:'Led design across 12+ client products reaching 20M+ users. Managed full design lifecycle — discovery, UX research, wireframes, high-fidelity designs, design systems, and engineering handoff. Clients across e-commerce, SaaS, fitness, and media.',
+    name:'Nexa Agency', period:'Jul 2021 – May 2024', role:'Junior to Lead Designer',
+    sub:'Agency · 12+ Products · Junior to Lead',
+    desc:'I joined as a junior designer and left as Lead Designer, after three years and 12+ client products. Managed full design lifecycle — discovery, UX research, wireframes, high-fidelity designs, design systems, and engineering handoff. Clients across e-commerce, SaaS, fitness, and media.',
     tags:[['Product Design','tp'],['20M+ Users','to'],['Web & Mobile','tb'],['Brand','tg']],
     layout:'mixed', caseRenderer:'nexa',
     screens:[]
@@ -2245,6 +2248,17 @@ function renderYouhodlerCase(mobile=false){
       <p>We completely rethought YouHodler’s website and rebuilt its pages from the foundation, then led the migration of the marketing site from Webflow (no-code) to a custom-coded stack. I designed the information hierarchy, responsive layouts, reusable page sections, and interaction states, then worked with engineering on API-connected modules and implementation details.</p>
     </section>
     ${mobileCapture(1)}
+    <div class="hl cf2 ar">
+      <section class="ar-head"><h3>YouHodler Argentina</h3><p>In Argentina people hold pesos and think in dollars. So the local site talks about pesos first, crypto second. I designed the page for the CVU, the local account number, and the page for exchange. The words are plain and the screens come from the real app.</p></section>
+      <figure><div class="hl-screen"><img src="screens/youhodler/ar/cvu.webp" width="2200" height="1375" alt="The CVU page of youhodler.ar on a computer" loading="lazy" decoding="async"></div><figcaption>The CVU page</figcaption></figure>
+      <img class="ar-wide" src="screens/youhodler/ar/cvu-account.webp" alt="One account for pesos and USDT, a section of the CVU page" loading="lazy" decoding="async">
+      <div class="hl-phones cf2-stage ar-stage">${[['The first screen'],['One account'],['What you can do next']].map(([c],i)=>`<figure class="hl-phone"><img src="screens/youhodler/ar/m-${i}.webp" width="780" height="1688" alt="The CVU page on a phone: ${c}" loading="lazy" decoding="async"><figcaption>${c}</figcaption></figure>`).join('')}</div>
+      <section class="hl-text"><h3>The exchange page</h3><p>Dark, quiet panels with small scenes made from the app’s own interface. This page became the style for the pages that came after it.</p></section>
+      <div class="ar-pair"><img src="screens/youhodler/ar/exchange-globe.webp" alt="A panel of the exchange page with a green horizon" loading="lazy" decoding="async"><img src="screens/youhodler/ar/exchange-easy.webp" alt="The converter scene on the exchange page" loading="lazy" decoding="async"></div>
+      <section class="hl-text"><h3>The same story outside the site</h3><p>App store screens in Spanish, and a Christmas campaign for paying with QR. In Argentina Christmas is in summer, so the 3D scene is a warm evening on a patio.</p></section>
+      <div class="ar-out"><img src="screens/youhodler/ar/store-cvu.webp" alt="App store screen: load pesos to your CVU and buy USDT" loading="lazy" decoding="async"><img src="screens/youhodler/ar/store-qr.webp" alt="App store screen: pay with QR and get 10% back in USDT" loading="lazy" decoding="async"></div>
+      <figure><img class="ar-wide" src="screens/youhodler/ar/patio.webp" alt="Phone with the app, a QR card and a Christmas tree on a patio table" loading="lazy" decoding="async"><figcaption>Campaign image, 3D</figcaption></figure>
+    </div>
     <section class="yh-story">
       <h3>Creating for social and paid acquisition</h3>
       <p>I produced campaign banners and story formats for YouHodler’s Instagram pages, Meta Ads, and other acquisition channels, and translated launches into on-site promotional modules. The system could adapt to products, offers, markets, and multiple content formats without losing the brand.</p>
@@ -2255,7 +2269,7 @@ function renderYouhodlerCase(mobile=false){
       <h3>Connecting CRM and the wider product ecosystem</h3>
       <p>I also designed lifecycle and promotional email assets for the CRM team and supported creative needs across YouHodler’s three app products. This connected the website, app communication, social channels, paid campaigns, and retention messaging through one coherent visual direction.</p>
     </section>
-    <div class="yh-case-note">Captured directly from youhodler.com. Desktop uses one continuous site capture and mobile uses the original responsive views; the campaign carousel is rebuilt from real production assets and copy (UMA, Cloud Miner), not a screen capture.</div>
+    <div class="yh-case-note">Argentina pages captured from youhodler.ar in December 2026, without the temporary service notice. The rest is captured directly from youhodler.com. Desktop uses one continuous site capture and mobile uses the original responsive views; the campaign carousel is rebuilt from real production assets and copy (UMA, Cloud Miner), not a screen capture.</div>
   </div>`;
 }
 
@@ -2317,6 +2331,7 @@ function renderHomeletterCase(mobile=false){
         <div><h3>Solution</h3><p>Homeletter asks once who moves in. It finds the homes that fit, writes each letter from those facts, helps to send it, and turns the answer into the next step.</p></div>
       </div>
     </section>
+    ${text('Why I made it','I was looking for a home myself, and it was awful. Many services, viewings, applications, and answers to track. You keep all of it in your head and watch your mailbox all day. So I started to build the tool I needed.')}
     <div class="hl-phones hl-lilac">${phone('m-feed','Homes that fit')}${phone('m-home','One of them')}${phone('m-letter','Its letter')}</div>
     <div class="hl-half">
       <div class="hl-phones hl-mint">${phone('m-answer','What they say')}</div>
@@ -2431,8 +2446,8 @@ function renderMaisonVaelCase(mobile=false){
 function renderNexaCase(mobile=false){
   return `<div class="yh-case${mobile?' yh-mobile-case':''}">
     <section class="yh-story yh-story-intro">
-      <div class="yh-story-kicker">UX/UI Designer &amp; Product Designer · Jul 2021 — May 2024</div><h3>Running design across an agency's full client roster</h3>
-      <p>At Nexa Agency I worked as a core UX/UI designer in a cross-functional digital product team, across 12+ client products reaching a combined 20M+ users, spanning e-commerce, SaaS, fitness, and media. No two clients shared a brief, so the job was as much about running one repeatable process as it was about pixels.</p>
+      <div class="yh-story-kicker">Junior to Lead Designer · Jul 2021 — May 2024</div><h3>From junior designer to lead</h3>
+      <p>I came to Nexa Agency as a junior designer and grew into the lead. Over three years I worked on 12+ client products in e-commerce, SaaS, fitness and media, and on Telegram Mini Apps, one of which reached 20M+ users. No two clients shared a brief, so I had to learn a new business each time and still keep one clear way of working.</p>
     </section>
     <section class="yh-story">
       <h3>One process, a dozen different products</h3>
@@ -3001,134 +3016,328 @@ let cvLang=(function(){
   }catch(e){return 'en'}
 })();
 
+/* CV:START, written by scripts/build-cv.py */
 const CV_I18N={
-  en:{
-    downloadFile:'cv/roman-oleksieienko-cv-en.pdf',
-    downloadName:'Roman-Oleksieienko-CV-EN.pdf',
-    downloadLabel:'Download',
-    hint:'PDF · text-based, ATS-safe.',
-    location:'Ghent, Belgium',
-    badge:'EU Work Permit',
-    labels:{summary:'Summary',achievements:'Key Achievements',experience:'Experience',skills:'Skills & Tools',education:'Education',languages:'Languages'},
-    summary:'UX/UI &amp; Product Designer with 5+ years of experience across fintech, SaaS, and Web3. Skilled in end-to-end product design — from research, user flows, and wireframes to UI, design systems, and marketing assets. Strong expertise in Webflow, Framer, and AI-driven automation workflows, consistently improving efficiency and conversion rates. Available for remote, hybrid, or on-site roles.',
-    achievements:[
-      'Increased on-site conversion through structured A/B testing and analytics-driven iteration',
-      "Led the migration of YouHodler's marketing website from Webflow (no-code) to a custom-coded stack",
-      'Acted as Design Lead across multiple departments, scaling design ownership from EU-only to worldwide markets',
-      'Reduced design production time by 2–3× through AI tools and reusable template systems',
-      'Cut Webflow landing page delivery time from 1 day to 4 hours with a systematic design approach',
-      'Implemented automation workflows reducing manual team processes by ~60%',
-      'Contributed to Telegram Mini Apps reaching 20M+ users',
-      'Designed conversion-optimized pages and dashboards across EU, LATAM, IT, and worldwide markets'
-    ],
-    experience:[
-      {company:'YouHodler',role:'UX/UI Designer &amp; Design Lead',date:'May 2024 — Present · Montenegro · Remote',bullets:[
-        'Owned the website design roadmap — ran A/B tests and analyzed analytics to drive measurable conversion growth',
-        'Led migration of the marketing site from Webflow (no-code) to a custom-coded stack, improving performance and flexibility',
-        'Worked as Design Lead across multiple departments, expanding design ownership from EU-only to worldwide markets',
-        'Optimized creative production with reusable templates and AI tools, reducing design time by 2–3×',
-        "Built Make/Zapier automations and a custom CMS bot for the acquisition team, cutting manual work by ~60% and solving Webflow's import limitations",
-        'Delivered UX/UI for event pages, dashboards, and multi-market landing pages (EU, LATAM, IT, and beyond)'
-      ]},
-      {company:'Nexa Agency',role:'UX/UI Designer &amp; Product Designer',date:'Jul 2021 — May 2024 · Germany · Remote',bullets:[
-        'Worked as a core UX/UI designer in a cross-functional digital product team, delivering full-cycle design from research to developer handoff',
-        'Designed Telegram Mini Apps and contributed to an application reaching 20M+ users',
-        'Created UX/UI for referral systems, SaaS dashboards, and marketing websites focused on the EU market'
-      ]}
-    ],
-    skills:[
-      ['Design &amp; UX','UX/UI Design, Wireframing, Prototyping, Design Systems, Responsive Design, User Flows, Usability Testing, Accessibility (WCAG)'],
-      ['Tools','Figma, Photoshop, Illustrator, Webflow, Framer, Notion, Miro, Trello, Slack'],
-      ['AI &amp; Automation','ChatGPT, Cursor, Midjourney, Webflow CMS, Make, Zapier, API Workflows']
-    ],
-    education:{inst:'Mariupol State University',date:'Sep 2021 — 2026 (expected)',major:'Faculty of Humanities and Technology — Major: Design'},
-    languages:['Ukrainian — Native','Russian — Native','English — Upper-Intermediate','Dutch — Beginner (learning)','Norwegian — Intermediate']
+ "en": {
+  "downloadFile": "cv/roman-oleksieienko-cv-en.pdf",
+  "downloadName": "Roman-Oleksieienko-CV-EN.pdf",
+  "downloadLabel": "Download",
+  "title": "Product &amp; UI Designer, Design Lead",
+  "hint": "PDF · text-based, ATS-safe.",
+  "location": "Ghent, Belgium",
+  "badge": "EU Work Permit",
+  "labels": {
+   "summary": "Summary",
+   "achievements": "Results",
+   "experience": "Experience",
+   "projects": "Own projects",
+   "skills": "Skills and tools",
+   "education": "Education",
+   "courses": "Courses",
+   "languages": "Languages"
   },
-  nl:{
-    downloadFile:'cv/roman-oleksieienko-cv-nl.pdf',
-    downloadName:'Roman-Oleksieienko-CV-NL.pdf',
-    downloadLabel:'Downloaden',
-    hint:'PDF · op tekst gebaseerd, ATS-veilig.',
-    location:'Gent, België',
-    badge:'EU-werkvergunning',
-    labels:{summary:'Profiel',achievements:'Belangrijkste resultaten',experience:'Werkervaring',skills:'Vaardigheden &amp; tools',education:'Opleiding',languages:'Talen'},
-    summary:'UX/UI &amp; Product Designer met 5+ jaar ervaring in fintech, SaaS en Web3. Sterk in end-to-end productontwerp — van onderzoek, user flows en wireframes tot UI, design systems en marketingmateriaal. Ruime expertise in Webflow, Framer en AI-gedreven automatisering, met aantoonbare verbeteringen in efficiëntie en conversie. Beschikbaar voor remote, hybride of on-site functies.',
-    achievements:[
-      'Verhoogde de on-site conversie door gestructureerde A/B-tests en data-gedreven iteratie',
-      'Leidde de migratie van de YouHodler-website van Webflow (no-code) naar een custom-gecodeerde stack',
-      'Trad op als Design Lead over meerdere afdelingen, en breidde het designbereik uit van alleen de EU naar wereldwijde markten',
-      "Verminderde de productietijd van designs met 2–3× door AI-tools en herbruikbare templatesystemen",
-      "Verkortte de levertijd van Webflow-landingspagina's van 1 dag naar 4 uur door een systematische ontwerpaanpak",
-      'Implementeerde automatiseringsworkflows die handmatige teamprocessen met ~60% verminderden',
-      'Droeg bij aan Telegram Mini Apps met 20M+ gebruikers',
-      "Ontwierp conversiegerichte pagina's en dashboards voor de EU-, LATAM-, IT- en wereldwijde markten"
-    ],
-    experience:[
-      {company:'YouHodler',role:'UX/UI Designer &amp; Design Lead',date:'Mei 2024 — Heden · Montenegro · Remote',bullets:[
-        'Verantwoordelijk voor de website-designroadmap — voerde A/B-tests uit en analyseerde data om conversie meetbaar te verhogen',
-        'Leidde de migratie van de website van Webflow (no-code) naar een custom-gecodeerde stack, wat performance en flexibiliteit verbeterde',
-        'Werkte als Design Lead over meerdere afdelingen, en breidde het designbereik uit van alleen de EU naar wereldwijde markten',
-        'Optimaliseerde creatieve productie met herbruikbare templates en AI-tools, wat de ontwerptijd met 2–3× verminderde',
-        'Bouwde Make/Zapier-automatiseringen en een custom CMS-bot voor het acquisitieteam, wat handmatig werk met ~60% verminderde en Webflow’s import-beperkingen oploste',
-        'Leverde UX/UI voor eventpagina’s, dashboards en multi-market landingspagina’s (EU, LATAM, IT en daarbuiten)'
-      ]},
-      {company:'Nexa Agency',role:'UX/UI Designer &amp; Product Designer',date:'Jul 2021 — Mei 2024 · Duitsland · Remote',bullets:[
-        'Werkte als kern-UX/UI-designer in een cross-functioneel digitaal productteam en leverde full-cycle design van onderzoek tot developer handoff',
-        'Ontwierp Telegram Mini Apps en droeg bij aan een applicatie met 20M+ gebruikers',
-        'Creëerde UX/UI voor referral-systemen, SaaS-dashboards en marketingwebsites gericht op de EU-markt'
-      ]}
-    ],
-    skills:[
-      ['Design &amp; UX','UX/UI Design, Wireframing, Prototyping, Design Systems, Responsive Design, User Flows, Usability Testing, Toegankelijkheid (WCAG)'],
-      ['Tools','Figma, Photoshop, Illustrator, Webflow, Framer, Notion, Miro, Trello, Slack'],
-      ['AI &amp; Automatisering','ChatGPT, Cursor, Midjourney, Webflow CMS, Make, Zapier, API-workflows']
-    ],
-    education:{inst:'Mariupol State University',date:'Sep 2021 — 2026 (verwacht)',major:'Faculteit Humaniora en Technologie — Major: Design'},
-    languages:['Oekraïens — Moedertaal','Russisch — Moedertaal','Engels — Bovengemiddeld (Upper-Intermediate)','Nederlands — Beginner (lerende)','Noors — Gemiddeld (Intermediate)']
+  "summary": "Product and UI designer with 5+ years in fintech, SaaS and Web3. I came to Nexa Agency as a junior and became Lead Designer there. Now I lead website design at YouHodler, from the first idea to the page in production. In my own projects I also build what I design, with AI tools. I live in Ghent and look for a role in Belgium. I am also open to remote work.",
+  "achievements": [
+   "Design production 2–3× faster with AI tools and reusable templates",
+   "Webflow landing pages in 4 hours instead of 1 day",
+   "About 60% less manual work for the acquisition team, thanks to automations",
+   "Contributed to a Telegram Mini App that reached 20M+ users"
+  ],
+  "experience": [
+   {
+    "company": "YouHodler",
+    "role": "UX/UI Designer &amp; Design Lead",
+    "date": "May 2024 — Present · Montenegro · Remote",
+    "about": "Fintech platform for crypto loans and yield products.",
+    "bullets": [
+     "Own the website design roadmap, with A/B tests and analytics behind the decisions",
+     "Led the move of the marketing site from Webflow to a custom-coded stack",
+     "Grew from EU-only work to design for worldwide markets, as Design Lead for several departments",
+     "Designed the CVU and exchange pages for YouHodler Argentina, app store screens in Spanish and 3D campaign art",
+     "Built Make and Zapier automations and a CMS bot that solved Webflow's import limits",
+     "Designed event pages, dashboards and landing pages for the EU, LATAM, Italy and other markets"
+    ]
+   },
+   {
+    "company": "Nexa Agency",
+    "role": "Lead Designer, joined as Junior",
+    "date": "Jul 2021 — May 2024 · Germany · Remote",
+    "about": "Software agency for Web3 and Telegram Mini Apps, a team of 10.",
+    "bullets": [
+     "Grew from junior designer to Lead Designer in three years",
+     "Worked on 12+ client products, from research and wireframes to UI and developer handoff",
+     "Designed Telegram Mini Apps, one of which reached 20M+ users",
+     "Designed referral systems, SaaS dashboards, landing pages and marketing sites for the EU market"
+    ]
+   }
+  ],
+  "projects": [
+   [
+    "Homeletter, 2026",
+    "A tool for finding a rental home in Belgium: it writes the letter for each home and tracks the answers. Product, design direction, brand and website. Code written with Claude. Working build, before the public launch.",
+    ""
+   ],
+   [
+    "CoinFlip, 2024 and 2026",
+    "A crypto wallet concept, rebuilt as a live web app with a 3D coin game, a note board and an admin page.",
+    "https://coinflip-wallet.vercel.app"
+   ],
+   [
+    "Design Scout, 2026",
+    "A private library of 4,878 websites, collected automatically and sorted by subject, colour and style.",
+    ""
+   ],
+   [
+    "Maison Vael, 2026",
+    "A concept fashion store: brand, art direction with AI photography, and a full Next.js storefront.",
+    ""
+   ]
+  ],
+  "skills": [
+   [
+    "Design",
+    "Product design, UX/UI, user flows, wireframes, prototypes, design systems, responsive design, usability testing, accessibility (WCAG), branding, app store and ad creatives"
+   ],
+   [
+    "Tools",
+    "Figma, Webflow, Framer, Photoshop, Illustrator, After Effects (basic), Blender (basic), Notion, Miro"
+   ],
+   [
+    "AI and automation",
+    "Claude Code, ChatGPT, Cursor, Midjourney, Make, Zapier, API workflows"
+   ],
+   [
+    "Development with AI tools",
+    "HTML, CSS, JavaScript, Next.js, Node.js, Vercel, Git"
+   ]
+  ],
+  "education": {
+   "inst": "Mariupol State University",
+   "date": "Sep 2021 — 2026 (expected)",
+   "major": "Faculty of Humanities and Technology, major in Design"
   },
-  ru:{
-    downloadFile:'cv/roman-oleksieienko-cv-ru.pdf',
-    downloadName:'Roman-Oleksieienko-CV-RU.pdf',
-    downloadLabel:'Скачать',
-    hint:'PDF · текстовый, совместим с ATS.',
-    location:'Гент, Бельгия',
-    badge:'Разрешение на работу в ЕС',
-    labels:{summary:'Профиль',achievements:'Ключевые достижения',experience:'Опыт работы',skills:'Навыки и инструменты',education:'Образование',languages:'Языки'},
-    summary:'UX/UI и продуктовый дизайнер с 5+ годами опыта в финтехе, SaaS и Web3. Владею полным циклом продуктового дизайна — от исследований, пользовательских сценариев и вайрфреймов до UI, дизайн-систем и маркетинговых материалов. Глубокая экспертиза в Webflow, Framer и AI-автоматизации, стабильно повышаю эффективность и конверсию. Открыт к удалённой, гибридной или офисной работе.',
-    achievements:[
-      'Повысил конверсию на сайте благодаря структурированным A/B-тестам и анализу аналитики',
-      'Руководил переносом сайта YouHodler с no-code Webflow на кастомный код',
-      'Работал как Design Lead на несколько отделов, расширив зону ответственности с рынка ЕС до глобальных рынков',
-      'Сократил время производства дизайна в 2–3 раза благодаря AI-инструментам и переиспользуемым шаблонам',
-      'Сократил срок выпуска Webflow-лендингов с 1 дня до 4 часов за счёт системного подхода к дизайну',
-      'Внедрил автоматизацию, сократившую ручные процессы команды примерно на 60%',
-      'Участвовал в разработке Telegram Mini Apps с охватом 20M+ пользователей',
-      'Проектировал конверсионные страницы и дашборды для рынков ЕС, LATAM, Италии и по всему миру'
-    ],
-    experience:[
-      {company:'YouHodler',role:'UX/UI дизайнер и Design Lead',date:'Май 2024 — по настоящее время · Черногория · Удалённо',bullets:[
-        'Отвечал за roadmap дизайна сайта — проводил A/B-тесты и анализировал аналитику для измеримого роста конверсии',
-        'Руководил переносом маркетингового сайта с no-code Webflow на кастомный код, что улучшило производительность и гибкость',
-        'Работал как Design Lead на несколько отделов, расширив зону ответственности с рынка ЕС до глобальных рынков',
-        'Оптимизировал производство креативов с помощью переиспользуемых шаблонов и AI-инструментов, сократив время дизайна в 2–3 раза',
-        'Создал автоматизации Make/Zapier и кастомного CMS-бота для команды acquisition, сократив ручную работу на ~60% и решив ограничения импорта Webflow',
-        'Делал UX/UI для страниц ивентов, дашбордов и мультирыночных лендингов (ЕС, LATAM, Италия и другие регионы)'
-      ]},
-      {company:'Nexa Agency',role:'UX/UI и продуктовый дизайнер',date:'Июль 2021 — Май 2024 · Германия · Удалённо',bullets:[
-        'Работал как основной UX/UI дизайнер в кросс-функциональной продуктовой команде, вёл полный цикл дизайна от исследования до передачи разработчикам',
-        'Проектировал Telegram Mini Apps, участвовал в приложении с охватом 20M+ пользователей',
-        'Делал UX/UI для реферальных систем, SaaS-дашбордов и маркетинговых сайтов для рынка ЕС'
-      ]}
-    ],
-    skills:[
-      ['Дизайн и UX','UX/UI-дизайн, вайрфреймы, прототипирование, дизайн-системы, адаптивный дизайн, пользовательские сценарии, юзабилити-тестирование, доступность (WCAG)'],
-      ['Инструменты','Figma, Photoshop, Illustrator, Webflow, Framer, Notion, Miro, Trello, Slack'],
-      ['AI и автоматизация','ChatGPT, Cursor, Midjourney, Webflow CMS, Make, Zapier, API-интеграции']
-    ],
-    education:{inst:'Мариупольский государственный университет',date:'Сен 2021 — 2026 (ожидается)',major:'Факультет гуманитарных наук и технологий — специальность: дизайн'},
-    languages:['Украинский — родной','Русский — родной','Английский — выше среднего (Upper-Intermediate)','Нидерландский — начальный (учу)','Норвежский — средний (Intermediate)']
-  }
+  "languages": [
+   "Ukrainian — Native",
+   "Russian — Native",
+   "English — B2, Upper-Intermediate",
+   "Norwegian — B1, Intermediate",
+   "Dutch — A1, learning"
+  ]
+ },
+ "nl": {
+  "downloadFile": "cv/roman-oleksieienko-cv-nl.pdf",
+  "downloadName": "Roman-Oleksieienko-CV-NL.pdf",
+  "downloadLabel": "Downloaden",
+  "title": "Product &amp; UI Designer, Design Lead",
+  "hint": "PDF · op tekst gebaseerd, ATS-veilig.",
+  "location": "Gent, België",
+  "badge": "EU-werkvergunning",
+  "labels": {
+   "summary": "Profiel",
+   "achievements": "Resultaten",
+   "experience": "Werkervaring",
+   "projects": "Eigen projecten",
+   "skills": "Vaardigheden en tools",
+   "education": "Opleiding",
+   "courses": "Cursussen",
+   "languages": "Talen"
+  },
+  "summary": "Product- en UI-designer met 5+ jaar ervaring in fintech, SaaS en Web3. Ik begon bij Nexa Agency als junior en werd er Lead Designer. Nu leid ik het websitedesign bij YouHodler, van het eerste idee tot de pagina in productie. In mijn eigen projecten bouw ik ook wat ik ontwerp, met AI-tools. Ik woon in Gent en zoek een functie in België. Ik sta ook open voor remote werk.",
+  "achievements": [
+   "Designproductie 2–3× sneller met AI-tools en herbruikbare templates",
+   "Webflow-landingspagina's in 4 uur in plaats van 1 dag",
+   "Ongeveer 60% minder handmatig werk voor het acquisitieteam dankzij automatisering",
+   "Bijgedragen aan een Telegram Mini App met 20M+ gebruikers"
+  ],
+  "experience": [
+   {
+    "company": "YouHodler",
+    "role": "UX/UI Designer &amp; Design Lead",
+    "date": "Mei 2024 — Heden · Montenegro · Remote",
+    "about": "Fintechplatform voor cryptoleningen en yield-producten.",
+    "bullets": [
+     "Verantwoordelijk voor de designroadmap van de website, met A/B-tests en analytics als basis",
+     "Leidde de overstap van de marketingsite van Webflow naar een eigen codebase",
+     "Groeide van werk voor alleen de EU naar design voor markten wereldwijd, als Design Lead voor meerdere afdelingen",
+     "Ontwierp de CVU- en wisselpagina's voor YouHodler Argentina, app-storebeelden in het Spaans en 3D-campagnebeelden",
+     "Bouwde automatiseringen in Make en Zapier en een CMS-bot die de importlimieten van Webflow oploste",
+     "Ontwierp eventpagina's, dashboards en landingspagina's voor de EU, LATAM, Italië en andere markten"
+    ]
+   },
+   {
+    "company": "Nexa Agency",
+    "role": "Lead Designer, begonnen als Junior",
+    "date": "Jul 2021 — Mei 2024 · Duitsland · Remote",
+    "about": "Softwarebureau voor Web3 en Telegram Mini Apps, een team van 10.",
+    "bullets": [
+     "Groeide in drie jaar van junior designer naar Lead Designer",
+     "Werkte aan 12+ producten van klanten, van onderzoek en wireframes tot UI en overdracht aan developers",
+     "Ontwierp Telegram Mini Apps, waarvan één 20M+ gebruikers bereikte",
+     "Ontwierp referralsystemen, SaaS-dashboards, landingspagina's en marketingsites voor de EU-markt"
+    ]
+   }
+  ],
+  "projects": [
+   [
+    "Homeletter, 2026",
+    "Een tool om een huurwoning in België te vinden: hij schrijft de brief voor elke woning en volgt de antwoorden op. Product, designrichting, merk en website. Code geschreven met Claude. Werkende versie, vóór de publieke lancering.",
+    ""
+   ],
+   [
+    "CoinFlip, 2024 en 2026",
+    "Een concept voor een cryptowallet, opnieuw gebouwd als live webapp met een 3D-muntspel, een notitiebord en een adminpagina.",
+    "https://coinflip-wallet.vercel.app"
+   ],
+   [
+    "Design Scout, 2026",
+    "Een privébibliotheek van 4.878 websites, automatisch verzameld en gesorteerd op onderwerp, kleur en stijl.",
+    ""
+   ],
+   [
+    "Maison Vael, 2026",
+    "Een conceptwinkel voor mode: merk, art direction met AI-fotografie en een volledige webshop in Next.js.",
+    ""
+   ]
+  ],
+  "skills": [
+   [
+    "Design",
+    "Productdesign, UX/UI, user flows, wireframes, prototypes, design systems, responsive design, usability testing, toegankelijkheid (WCAG), branding, beelden voor app stores en advertenties"
+   ],
+   [
+    "Tools",
+    "Figma, Webflow, Framer, Photoshop, Illustrator, After Effects (basis), Blender (basis), Notion, Miro"
+   ],
+   [
+    "AI en automatisering",
+    "Claude Code, ChatGPT, Cursor, Midjourney, Make, Zapier, API-workflows"
+   ],
+   [
+    "Development met AI-tools",
+    "HTML, CSS, JavaScript, Next.js, Node.js, Vercel, Git"
+   ]
+  ],
+  "education": {
+   "inst": "Mariupol State University",
+   "date": "Sep 2021 — 2026 (verwacht)",
+   "major": "Faculteit Humaniora en Technologie, major Design"
+  },
+  "languages": [
+   "Oekraïens — Moedertaal",
+   "Russisch — Moedertaal",
+   "Engels — B2",
+   "Noors — B1",
+   "Nederlands — A1, ik leer het nu"
+  ]
+ },
+ "ru": {
+  "downloadFile": "cv/roman-oleksieienko-cv-ru.pdf",
+  "downloadName": "Roman-Oleksieienko-CV-RU.pdf",
+  "downloadLabel": "Скачать",
+  "title": "Продуктовый и UI-дизайнер, Design Lead",
+  "hint": "PDF · текстовый, совместим с ATS.",
+  "location": "Гент, Бельгия",
+  "badge": "Разрешение на работу в ЕС",
+  "labels": {
+   "summary": "Профиль",
+   "achievements": "Результаты",
+   "experience": "Опыт работы",
+   "projects": "Свои проекты",
+   "skills": "Навыки и инструменты",
+   "education": "Образование",
+   "courses": "Курсы",
+   "languages": "Языки"
+  },
+  "summary": "Продуктовый и UI-дизайнер, 5+ лет в финтехе, SaaS и Web3. В Nexa Agency пришёл джуном и стал лид-дизайнером. Сейчас веду дизайн сайта YouHodler, от первой идеи до страницы в продакшене. В своих проектах не только рисую, но и собираю продукт с помощью AI-инструментов. Живу в Генте, ищу работу в Бельгии, рассматриваю и удалёнку.",
+  "achievements": [
+   "Дизайн-производство в 2–3 раза быстрее благодаря AI-инструментам и шаблонам",
+   "Лендинги на Webflow за 4 часа вместо 1 дня",
+   "Примерно на 60% меньше ручной работы у команды acquisition благодаря автоматизациям",
+   "Участвовал в работе над Telegram Mini App с аудиторией 20M+ пользователей"
+  ],
+  "experience": [
+   {
+    "company": "YouHodler",
+    "role": "UX/UI дизайнер и Design Lead",
+    "date": "Май 2024 — по настоящее время · Черногория · Удалённо",
+    "about": "Финтех-платформа: криптокредиты и доходные продукты.",
+    "bullets": [
+     "Веду план дизайна сайта, решения проверяю A/B-тестами и аналитикой",
+     "Руководил переносом маркетингового сайта с Webflow на собственный код",
+     "Вырос от работы только на ЕС до дизайна для рынков по всему миру, как Design Lead нескольких отделов",
+     "Сделал страницы CVU и обмена для YouHodler Argentina, экраны для магазинов приложений на испанском и 3D-графику для кампаний",
+     "Собрал автоматизации в Make и Zapier и CMS-бота, который обошёл ограничения импорта Webflow",
+     "Делал страницы событий, дашборды и лендинги для ЕС, Латинской Америки, Италии и других рынков"
+    ]
+   },
+   {
+    "company": "Nexa Agency",
+    "role": "Лид-дизайнер, начинал джуном",
+    "date": "Июль 2021 — Май 2024 · Германия · Удалённо",
+    "about": "Агентство разработки: Web3 и Telegram Mini Apps, команда из 10 человек.",
+    "bullets": [
+     "За три года вырос из джуна в лид-дизайнера",
+     "Работал над 12+ продуктами клиентов, от исследований и вайрфреймов до UI и передачи разработчикам",
+     "Проектировал Telegram Mini Apps, аудитория одного из них 20M+ пользователей",
+     "Делал реферальные системы, SaaS-дашборды, лендинги и маркетинговые сайты для рынка ЕС"
+    ]
+   }
+  ],
+  "projects": [
+   [
+    "Homeletter, 2026",
+    "Сервис для поиска аренды в Бельгии: пишет письмо для каждого жилья и следит за ответами. Продукт, направление дизайна, бренд и сайт. Код написан вместе с Claude. Рабочая версия, до публичного запуска.",
+    ""
+   ],
+   [
+    "CoinFlip, 2024 и 2026",
+    "Концепт криптокошелька, пересобранный в живое веб-приложение: 3D-игра с монетой, доска заметок и админка.",
+    "https://coinflip-wallet.vercel.app"
+   ],
+   [
+    "Design Scout, 2026",
+    "Закрытая библиотека из 4 878 сайтов, которая собирается автоматически и сортируется по теме, цвету и стилю.",
+    ""
+   ],
+   [
+    "Maison Vael, 2026",
+    "Концепт магазина одежды: бренд, арт-дирекшн с AI-фотографией и полноценная витрина на Next.js.",
+    ""
+   ]
+  ],
+  "skills": [
+   [
+    "Дизайн",
+    "Продуктовый дизайн, UX/UI, пользовательские сценарии, вайрфреймы, прототипы, дизайн-системы, адаптивный дизайн, юзабилити-тесты, доступность (WCAG), брендинг, графика для магазинов приложений и рекламы"
+   ],
+   [
+    "Инструменты",
+    "Figma, Webflow, Framer, Photoshop, Illustrator, After Effects (базово), Blender (базово), Notion, Miro"
+   ],
+   [
+    "AI и автоматизация",
+    "Claude Code, ChatGPT, Cursor, Midjourney, Make, Zapier, API-интеграции"
+   ],
+   [
+    "Разработка с AI-инструментами",
+    "HTML, CSS, JavaScript, Next.js, Node.js, Vercel, Git"
+   ]
+  ],
+  "education": {
+   "inst": "Мариупольский государственный университет",
+   "date": "Сен 2021 — 2026 (ожидается)",
+   "major": "Факультет гуманитарных наук и технологий, специальность «Дизайн»"
+  },
+  "languages": [
+   "Украинский — родной",
+   "Русский — родной",
+   "Английский — B2",
+   "Норвежский — B1",
+   "Нидерландский — A1, учу"
+  ]
+ }
 };
+/* CV:END */
 
 function cvHeadHTML(lang){
   const d=CV_I18N[lang];
@@ -3136,10 +3345,10 @@ function cvHeadHTML(lang){
     <div class="cv-head-top">
       <div>
         <div class="cv-name">Roman Oleksieienko</div>
-        <div class="cv-role">UX/UI &amp; Product Designer</div>
+        <div class="cv-role">${d.title}</div>
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
-        <a class="cv-download" href="${d.downloadFile}?v=2" download="${d.downloadName}" onclick="trackEvent('cv_download',{key:'${lang}'})">⬇ ${d.downloadLabel}</a>
+        <a class="cv-download" href="${d.downloadFile}?v=3" download="${d.downloadName}" onclick="trackEvent('cv_download',{key:'${lang}'})">⬇ ${d.downloadLabel}</a>
         <div class="cv-hint">${d.hint}</div>
       </div>
     </div>
@@ -3165,9 +3374,11 @@ function cvBodyHTML(lang){
       <ul>${j.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
     </div>`).join('');
   const skills=d.skills.map(([g,t])=>`<div class="cv-skill-group">${g}</div><div class="cv-skill-text">${t}</div>`).join('');
+  const projects=d.projects.map(([n,t,u])=>`<div class="cv-skill-group">${n}</div><div class="cv-skill-text">${t}${u?` <a href="${u}" target="_blank" rel="noopener">${u.split("//")[1]}</a>`:""}</div>`).join("");
   return `<div class="cv-sl">${L.summary}</div><p class="cv-summary">${d.summary}</p>
     <div class="cv-sl">${L.achievements}</div><ul class="cv-ach">${ach}</ul>
     <div class="cv-sl">${L.experience}</div>${jobs}
+    <div class="cv-sl">${L.projects}</div>${projects}
     <div class="cv-sl">${L.skills}</div>${skills}
     <div class="cv-sl">${L.education}</div>
     <div class="cv-edu-inst">${d.education.inst}</div><div class="cv-edu-date">${d.education.date}</div><div class="cv-edu-major">${d.education.major}</div>
@@ -3317,7 +3528,7 @@ function openMobileDetail(type,key,isRefresh){
     title.textContent=p.name;
     detailBody.innerHTML=`
       <div class="ios-detail-cover" style="background:${p.bg}">
-        <img src="${p.mobileCover||p.screens[0]}" alt="${p.name} cover" onerror="this.style.display='none'">
+        <img src="${p.mobileCover||p.screens[0]||p.logo}" alt="${p.name} cover" onerror="this.style.display='none'">
         ${p.logo?`<img class="ios-detail-brand" src="${p.logo}" alt="${p.name} logo">`:''}
         <div class="ios-detail-cover-copy">
           <div class="ios-detail-overline">${MOBILE_MARKS[key]||tr('mobile.detail.selectedWork')} · ${tr('mobile.detail.selectedWork')}</div>

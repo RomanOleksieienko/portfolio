@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""One source for the resume. Writes cv/*.html, cv/*.pdf and the CV_I18N block in index.html.
+Run from the site folder: python3 scripts/build-cv.py"""
+import json, re, subprocess, tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+COURSES = [('Google UX Design Certificate', 'Coursera, 2023'), ("User Experience: The Beginner's Guide", 'Interaction Design Foundation, 2023'),
+           ('UX Research &amp; Usability Testing', 'Interaction Design Foundation, 2023'), ('Foundations of Project Management', 'Google, 2023'),
+           ('Webflow Masterclass', 'Flux Academy, 2022'), ('Responsive Web Design', 'freeCodeCamp, 2022')]
+SITE, FLIP = 'https://oleksieienko.com', 'https://coinflip-wallet.vercel.app'
+
+CV = {
+ 'en': dict(
+  name='Roman Oleksieienko', title='Product &amp; UI Designer, Design Lead', download='Download', hint='PDF · text-based, ATS-safe.',
+  location='Ghent, Belgium', badge='EU Work Permit',
+  labels=dict(summary='Summary', achievements='Results', experience='Experience', projects='Own projects', skills='Skills and tools', education='Education', courses='Courses', languages='Languages'),
+  summary='Product and UI designer with 5+ years in fintech, SaaS and Web3. I came to Nexa Agency as a junior and became Lead Designer there. Now I lead website design at YouHodler, from the first idea to the page in production. In my own projects I also build what I design, with AI tools. I live in Ghent and look for a role in Belgium. I am also open to remote work.',
+  achievements=['Design production 2–3× faster with AI tools and reusable templates', 'Webflow landing pages in 4 hours instead of 1 day', 'About 60% less manual work for the acquisition team, thanks to automations', 'Contributed to a Telegram Mini App that reached 20M+ users'],
+  experience=[
+   dict(company='YouHodler', role='UX/UI Designer &amp; Design Lead', date='May 2024 — Present · Montenegro · Remote', about='Fintech platform for crypto loans and yield products.', bullets=[
+    'Own the website design roadmap, with A/B tests and analytics behind the decisions',
+    'Led the move of the marketing site from Webflow to a custom-coded stack',
+    'Grew from EU-only work to design for worldwide markets, as Design Lead for several departments',
+    'Designed the CVU and exchange pages for YouHodler Argentina, app store screens in Spanish and 3D campaign art',
+    "Built Make and Zapier automations and a CMS bot that solved Webflow's import limits",
+    'Designed event pages, dashboards and landing pages for the EU, LATAM, Italy and other markets']),
+   dict(company='Nexa Agency', role='Lead Designer, joined as Junior', date='Jul 2021 — May 2024 · Germany · Remote', about='Software agency for Web3 and Telegram Mini Apps, a team of 10.', bullets=[
+    'Grew from junior designer to Lead Designer in three years',
+    'Worked on 12+ client products, from research and wireframes to UI and developer handoff',
+    'Designed Telegram Mini Apps, one of which reached 20M+ users',
+    'Designed referral systems, SaaS dashboards, landing pages and marketing sites for the EU market'])],
+  projects=[
+   ['Homeletter, 2026', 'A tool for finding a rental home in Belgium: it writes the letter for each home and tracks the answers. Product, design direction, brand and website. Code written with Claude. Working build, before the public launch.', ''],
+   ['CoinFlip, 2024 and 2026', 'A crypto wallet concept, rebuilt as a live web app with a 3D coin game, a note board and an admin page.', FLIP],
+   ['Design Scout, 2026', 'A private library of 4,878 websites, collected automatically and sorted by subject, colour and style.', ''],
+   ['Maison Vael, 2026', 'A concept fashion store: brand, art direction with AI photography, and a full Next.js storefront.', '']],
+  skills=[
+   ['Design', 'Product design, UX/UI, user flows, wireframes, prototypes, design systems, responsive design, usability testing, accessibility (WCAG), branding, app store and ad creatives'],
+   ['Tools', 'Figma, Webflow, Framer, Photoshop, Illustrator, After Effects (basic), Blender (basic), Notion, Miro'],
+   ['AI and automation', 'Claude Code, ChatGPT, Cursor, Midjourney, Make, Zapier, API workflows'],
+   ['Development with AI tools', 'HTML, CSS, JavaScript, Next.js, Node.js, Vercel, Git']],
+  education=dict(inst='Mariupol State University', date='Sep 2021 — 2026 (expected)', major='Faculty of Humanities and Technology, major in Design'),
+  languages=['Ukrainian — Native', 'Russian — Native', 'English — B2, Upper-Intermediate', 'Norwegian — B1, Intermediate', 'Dutch — A1, learning']),
+ 'nl': dict(
+  name='Roman Oleksieienko', title='Product &amp; UI Designer, Design Lead', download='Downloaden', hint='PDF · op tekst gebaseerd, ATS-veilig.',
+  location='Gent, België', badge='EU-werkvergunning',
+  labels=dict(summary='Profiel', achievements='Resultaten', experience='Werkervaring', projects='Eigen projecten', skills='Vaardigheden en tools', education='Opleiding', courses='Cursussen', languages='Talen'),
+  summary='Product- en UI-designer met 5+ jaar ervaring in fintech, SaaS en Web3. Ik begon bij Nexa Agency als junior en werd er Lead Designer. Nu leid ik het websitedesign bij YouHodler, van het eerste idee tot de pagina in productie. In mijn eigen projecten bouw ik ook wat ik ontwerp, met AI-tools. Ik woon in Gent en zoek een functie in België. Ik sta ook open voor remote werk.',
+  achievements=['Designproductie 2–3× sneller met AI-tools en herbruikbare templates', "Webflow-landingspagina's in 4 uur in plaats van 1 dag", 'Ongeveer 60% minder handmatig werk voor het acquisitieteam dankzij automatisering', 'Bijgedragen aan een Telegram Mini App met 20M+ gebruikers'],
+  experience=[
+   dict(company='YouHodler', role='UX/UI Designer &amp; Design Lead', date='Mei 2024 — Heden · Montenegro · Remote', about='Fintechplatform voor cryptoleningen en yield-producten.', bullets=[
+    'Verantwoordelijk voor de designroadmap van de website, met A/B-tests en analytics als basis',
+    'Leidde de overstap van de marketingsite van Webflow naar een eigen codebase',
+    'Groeide van werk voor alleen de EU naar design voor markten wereldwijd, als Design Lead voor meerdere afdelingen',
+    "Ontwierp de CVU- en wisselpagina's voor YouHodler Argentina, app-storebeelden in het Spaans en 3D-campagnebeelden",
+    'Bouwde automatiseringen in Make en Zapier en een CMS-bot die de importlimieten van Webflow oploste',
+    "Ontwierp eventpagina's, dashboards en landingspagina's voor de EU, LATAM, Italië en andere markten"]),
+   dict(company='Nexa Agency', role='Lead Designer, begonnen als Junior', date='Jul 2021 — Mei 2024 · Duitsland · Remote', about='Softwarebureau voor Web3 en Telegram Mini Apps, een team van 10.', bullets=[
+    'Groeide in drie jaar van junior designer naar Lead Designer',
+    'Werkte aan 12+ producten van klanten, van onderzoek en wireframes tot UI en overdracht aan developers',
+    'Ontwierp Telegram Mini Apps, waarvan één 20M+ gebruikers bereikte',
+    "Ontwierp referralsystemen, SaaS-dashboards, landingspagina's en marketingsites voor de EU-markt"])],
+  projects=[
+   ['Homeletter, 2026', 'Een tool om een huurwoning in België te vinden: hij schrijft de brief voor elke woning en volgt de antwoorden op. Product, designrichting, merk en website. Code geschreven met Claude. Werkende versie, vóór de publieke lancering.', ''],
+   ['CoinFlip, 2024 en 2026', 'Een concept voor een cryptowallet, opnieuw gebouwd als live webapp met een 3D-muntspel, een notitiebord en een adminpagina.', FLIP],
+   ['Design Scout, 2026', 'Een privébibliotheek van 4.878 websites, automatisch verzameld en gesorteerd op onderwerp, kleur en stijl.', ''],
+   ['Maison Vael, 2026', 'Een conceptwinkel voor mode: merk, art direction met AI-fotografie en een volledige webshop in Next.js.', '']],
+  skills=[
+   ['Design', 'Productdesign, UX/UI, user flows, wireframes, prototypes, design systems, responsive design, usability testing, toegankelijkheid (WCAG), branding, beelden voor app stores en advertenties'],
+   ['Tools', 'Figma, Webflow, Framer, Photoshop, Illustrator, After Effects (basis), Blender (basis), Notion, Miro'],
+   ['AI en automatisering', 'Claude Code, ChatGPT, Cursor, Midjourney, Make, Zapier, API-workflows'],
+   ['Development met AI-tools', 'HTML, CSS, JavaScript, Next.js, Node.js, Vercel, Git']],
+  education=dict(inst='Mariupol State University', date='Sep 2021 — 2026 (verwacht)', major='Faculteit Humaniora en Technologie, major Design'),
+  languages=['Oekraïens — Moedertaal', 'Russisch — Moedertaal', 'Engels — B2', 'Noors — B1', 'Nederlands — A1, ik leer het nu']),
+ 'ru': dict(
+  name='Роман Олексиенко', title='Продуктовый и UI-дизайнер, Design Lead', download='Скачать', hint='PDF · текстовый, совместим с ATS.',
+  location='Гент, Бельгия', badge='Разрешение на работу в ЕС',
+  labels=dict(summary='Профиль', achievements='Результаты', experience='Опыт работы', projects='Свои проекты', skills='Навыки и инструменты', education='Образование', courses='Курсы', languages='Языки'),
+  summary='Продуктовый и UI-дизайнер, 5+ лет в финтехе, SaaS и Web3. В Nexa Agency пришёл джуном и стал лид-дизайнером. Сейчас веду дизайн сайта YouHodler, от первой идеи до страницы в продакшене. В своих проектах не только рисую, но и собираю продукт с помощью AI-инструментов. Живу в Генте, ищу работу в Бельгии, рассматриваю и удалёнку.',
+  achievements=['Дизайн-производство в 2–3 раза быстрее благодаря AI-инструментам и шаблонам', 'Лендинги на Webflow за 4 часа вместо 1 дня', 'Примерно на 60% меньше ручной работы у команды acquisition благодаря автоматизациям', 'Участвовал в работе над Telegram Mini App с аудиторией 20M+ пользователей'],
+  experience=[
+   dict(company='YouHodler', role='UX/UI дизайнер и Design Lead', date='Май 2024 — по настоящее время · Черногория · Удалённо', about='Финтех-платформа: криптокредиты и доходные продукты.', bullets=[
+    'Веду план дизайна сайта, решения проверяю A/B-тестами и аналитикой',
+    'Руководил переносом маркетингового сайта с Webflow на собственный код',
+    'Вырос от работы только на ЕС до дизайна для рынков по всему миру, как Design Lead нескольких отделов',
+    'Сделал страницы CVU и обмена для YouHodler Argentina, экраны для магазинов приложений на испанском и 3D-графику для кампаний',
+    'Собрал автоматизации в Make и Zapier и CMS-бота, который обошёл ограничения импорта Webflow',
+    'Делал страницы событий, дашборды и лендинги для ЕС, Латинской Америки, Италии и других рынков']),
+   dict(company='Nexa Agency', role='Лид-дизайнер, начинал джуном', date='Июль 2021 — Май 2024 · Германия · Удалённо', about='Агентство разработки: Web3 и Telegram Mini Apps, команда из 10 человек.', bullets=[
+    'За три года вырос из джуна в лид-дизайнера',
+    'Работал над 12+ продуктами клиентов, от исследований и вайрфреймов до UI и передачи разработчикам',
+    'Проектировал Telegram Mini Apps, аудитория одного из них 20M+ пользователей',
+    'Делал реферальные системы, SaaS-дашборды, лендинги и маркетинговые сайты для рынка ЕС'])],
+  projects=[
+   ['Homeletter, 2026', 'Сервис для поиска аренды в Бельгии: пишет письмо для каждого жилья и следит за ответами. Продукт, направление дизайна, бренд и сайт. Код написан вместе с Claude. Рабочая версия, до публичного запуска.', ''],
+   ['CoinFlip, 2024 и 2026', 'Концепт криптокошелька, пересобранный в живое веб-приложение: 3D-игра с монетой, доска заметок и админка.', FLIP],
+   ['Design Scout, 2026', 'Закрытая библиотека из 4 878 сайтов, которая собирается автоматически и сортируется по теме, цвету и стилю.', ''],
+   ['Maison Vael, 2026', 'Концепт магазина одежды: бренд, арт-дирекшн с AI-фотографией и полноценная витрина на Next.js.', '']],
+  skills=[
+   ['Дизайн', 'Продуктовый дизайн, UX/UI, пользовательские сценарии, вайрфреймы, прототипы, дизайн-системы, адаптивный дизайн, юзабилити-тесты, доступность (WCAG), брендинг, графика для магазинов приложений и рекламы'],
+   ['Инструменты', 'Figma, Webflow, Framer, Photoshop, Illustrator, After Effects (базово), Blender (базово), Notion, Miro'],
+   ['AI и автоматизация', 'Claude Code, ChatGPT, Cursor, Midjourney, Make, Zapier, API-интеграции'],
+   ['Разработка с AI-инструментами', 'HTML, CSS, JavaScript, Next.js, Node.js, Vercel, Git']],
+  education=dict(inst='Мариупольский государственный университет', date='Сен 2021 — 2026 (ожидается)', major='Факультет гуманитарных наук и технологий, специальность «Дизайн»'),
+  languages=['Украинский — родной', 'Русский — родной', 'Английский — B2', 'Норвежский — B1', 'Нидерландский — A1, учу']),
+}
+
+CSS = '''
+@page{size:A4;margin:13mm 15mm}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font:15px/1.5 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif;color:#1d1d1f;background:#fff;padding:48px 24px}
+.resume{max-width:800px;margin:0 auto}
+h1{font-size:38px;line-height:1.1;letter-spacing:-.03em;font-weight:650}
+.title{font-size:18px;color:#515154;margin:6px 0 14px}
+.contact{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;font-size:14px}
+a{color:#0058b8;text-decoration:none}a:hover{text-decoration:underline}
+section{margin-top:26px}h2{font-size:20px;letter-spacing:-.02em;font-weight:650;margin-bottom:8px;break-after:avoid}
+ul.list{list-style:none}ul.list li{position:relative;padding-left:16px;margin:3px 0}ul.list li::before{content:'';position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:#a1a1a6}
+.job{margin-top:14px;break-inside:avoid}.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px}
+h3{font-size:16px;font-weight:650}h3 span{font-weight:450;color:#515154}.date{font-size:13.5px;color:#6e6e73}.about{color:#6e6e73;margin-bottom:4px}
+.rows{display:grid;grid-template-columns:170px 1fr;gap:7px 18px}.rows dt{font-weight:600}.rows>*{break-inside:avoid}
+@media(max-width:560px){body{padding:28px 18px}.rows{grid-template-columns:1fr;gap:2px}.rows dd{margin-bottom:9px}}
+@media print{body{padding:0;font-size:9.6pt;line-height:1.42}h1{font-size:24pt}.title{font-size:12pt;margin:3px 0 8px}.contact{font-size:9pt}section{margin-top:13pt}h2{font-size:13pt;margin-bottom:4pt}h3{font-size:10.6pt}.date{font-size:8.8pt}.job{margin-top:8pt}ul.list li{margin:1.5pt 0}.rows{grid-template-columns:118px 1fr;gap:4pt 14pt}a{color:inherit}}
+'''
+
+def page(lang, d):
+    L = d['labels']; ul = lambda xs: '<ul class="list">' + ''.join(f'<li>{x}</li>' for x in xs) + '</ul>'
+    rows = lambda xs: '<dl class="rows">' + ''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a, b in xs) + '</dl>'
+    jobs = ''.join(f'<article class="job"><div class="head"><h3>{j["company"]} <span>· {j["role"]}</span></h3><div class="date">{j["date"]}</div></div><p class="about">{j["about"]}</p>{ul(j["bullets"])}</article>' for j in d['experience'])
+    link = lambda u: f' <a href="{u}">{u.split("//")[1]}</a>' if u else ''
+    sec = lambda k, body: f'<section><h2>{L[k]}</h2>{body}</section>\n'
+    e = d['education']
+    return f'''<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{d['name']} — {d['title']}</title>
+<style>{CSS}</style>
+</head>
+<body><div class="resume">
+<header><h1>{d['name']}</h1><p class="title">{d['title']}</p>
+<ul class="contact"><li>{d['location']}</li><li>{d['badge']}</li><li><a href="{SITE}">oleksieienko.com</a></li><li><a href="mailto:contact@oleksieienko.com">contact@oleksieienko.com</a></li><li><a href="tel:+32471782348">+32 471 78 23 48</a></li><li><a href="https://www.linkedin.com/in/roman-oleksieienko-b03606228/">LinkedIn</a></li><li><a href="https://t.me/olexmar">Telegram</a></li></ul></header>
+<main>
+{sec('summary', f"<p>{d['summary']}</p>")}{sec('achievements', ul(d['achievements']))}{sec('experience', jobs)}{sec('projects', rows([(n, t + link(u)) for n, t, u in d['projects']]))}{sec('skills', rows(d['skills']))}{sec('education', f'<div class="head"><h3>{e["inst"]}</h3><div class="date">{e["date"]}</div></div><p>{e["major"]}</p>')}{sec('courses', ul(f'{a} — {b}' for a, b in COURSES))}{sec('languages', ul(d['languages']))}</main>
+</div></body></html>
+'''
+
+for lang, d in CV.items():
+    out = ROOT / f'cv/roman-oleksieienko-cv-{lang}.html'
+    out.write_text(page(lang, d))
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run([CHROME, '--headless=new', '--disable-gpu', f'--user-data-dir={tmp}', '--no-pdf-header-footer', f'--print-to-pdf={out.with_suffix(".pdf")}', out.as_uri()], check=True, capture_output=True, timeout=40)
+
+data = {}
+for lang, d in CV.items():
+    data[lang] = dict(downloadFile=f'cv/roman-oleksieienko-cv-{lang}.pdf', downloadName=f'Roman-Oleksieienko-CV-{lang.upper()}.pdf', downloadLabel=d['download'],
+                      **{k: d[k] for k in ('title', 'hint', 'location', 'badge', 'labels', 'summary', 'achievements', 'experience', 'projects', 'skills', 'education', 'languages')})
+index = ROOT / 'index.html'
+block = '/* CV:START, written by scripts/build-cv.py */\nconst CV_I18N=' + json.dumps(data, ensure_ascii=False, indent=1).replace('</', '<\\/') + ';\n/* CV:END */'
+html, n = re.subn(r'/\* CV:START.*?CV:END \*/', lambda m: block, index.read_text(), count=1, flags=re.S)
+assert n == 1, 'CV block not found in index.html'
+index.write_text(html)
