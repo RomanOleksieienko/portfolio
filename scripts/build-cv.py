@@ -114,7 +114,7 @@ CV = {
 CSS = '''
 @page{size:A4;margin:13mm 15mm}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font:15px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#1d1d1f;background:#fff;padding:48px 24px;font-variant-ligatures:none}
+body{font:15px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif;color:#1d1d1f;background:#fff;padding:48px 24px;font-variant-ligatures:none;font-kerning:none}
 .resume{max-width:800px;margin:0 auto}
 h1{font-size:38px;line-height:1.1;letter-spacing:-.03em;font-weight:650}
 .title{font-size:18px;color:#515154;margin:6px 0 14px}
@@ -124,22 +124,22 @@ section{margin-top:26px}h2{font-size:20px;letter-spacing:-.02em;font-weight:650;
 ul.list{list-style:none}ul.list li{padding-left:16px;margin:3px 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='5'%3E%3Ccircle cx='2.5' cy='2.5' r='2.5' fill='%23a1a1a6'/%3E%3C/svg%3E") 2px .58em/5px 5px no-repeat}
 .job{margin-top:14px;break-inside:avoid}.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px}
 h3{font-size:16px;font-weight:650}h3 span{font-weight:450;color:#515154}.date{font-size:13.5px;color:#6e6e73}.firm{color:#1d1d1f}.firm b{font-weight:600}.about{color:#6e6e73;margin-bottom:4px}
-.rows{display:grid;grid-template-columns:170px 1fr;gap:7px 18px}.rows dt{font-weight:600}.rows>*{break-inside:avoid}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}.stats dt{font-size:28px;line-height:1.1;font-weight:600;letter-spacing:-.035em}.stats dd{margin-top:4px;font-size:13px;line-height:1.35;color:#515154}
-@media(max-width:560px){.stats{grid-template-columns:1fr 1fr}body{padding:28px 18px}.rows{grid-template-columns:1fr;gap:2px}.rows dd{margin-bottom:9px}}
-@media print{.stats{margin-top:12pt;gap:12pt}.stats dt{font-size:18pt}.stats dd{font-size:8.6pt}body{padding:0;font-size:9.6pt;line-height:1.42}h1{font-size:24pt}.title{font-size:12pt;margin:3px 0 8px}.contact{font-size:9pt}.contact a{white-space:nowrap}section{margin-top:13pt}h2{font-size:13pt;margin-bottom:4pt}h3{font-size:10.6pt}.date{font-size:8.8pt}.job{margin-top:8pt}ul.list li{margin:1.5pt 0}.rec{margin:0 0 7px;break-inside:avoid}.rec span{color:#666}section:has(.rows){break-inside:avoid}.rows{grid-template-columns:142px 1fr;gap:4pt 14pt}a{color:inherit}h1,h2,.stats dt{letter-spacing:0}h1,h2,h3,.rows dt,.stats dt{font-weight:700}h3 span{font-weight:400}}
+.row{margin:0 0 8px;break-inside:avoid}.row b,.stats b{font-weight:600}.stats{margin-top:12px}
+@media(max-width:560px){body{padding:28px 18px}}
+@media print{.stats{margin-top:6pt}.row{margin:0 0 4pt}.row b,.stats b,.firm b{font-weight:700}body{padding:0;font-size:9.6pt;line-height:1.42}h1{font-size:24pt}.title{font-size:12pt;margin:3px 0 8px}.contact{font-size:9pt}.contact a{white-space:nowrap}section{margin-top:13pt}h2{font-size:13pt;margin-bottom:4pt}h3{font-size:10.6pt}.date{font-size:8.8pt}.job{margin-top:8pt}ul.list li{margin:1.5pt 0}.rec{margin:0 0 7px;break-inside:avoid}.rec span{color:#666}a{color:inherit}h1,h2,h3{letter-spacing:0;font-weight:700}h3 span{font-weight:400}}
 '''
 
 def page(lang, d):
     L = d['labels']; ul = lambda xs: '<ul class="list">' + ''.join(f'<li>{x}</li>' for x in xs) + '</ul>'
-    rows = lambda xs: '<dl class="rows">' + ''.join(f'<dt>{a}&nbsp;</dt><dd>{b}&nbsp;</dd>' for a, b in xs) + '</dl>'
+    # one column and no tables: hiring software mixes the text of columns
+    rows = lambda xs: ''.join(f'<p class="row"><b>{a}:</b> {b}</p>' for a, b in xs)
     # title, dates, then company and place: the order hiring software expects
     when = lambda j: j['date'].split(' · ', 1)
-    jobs = ''.join(f'<article class="job"><div class="head"><h3>{j["role"]}</h3><div class="date">{when(j)[0]}</div></div><p class="firm"><b>{j["company"]}</b>, {when(j)[1].replace(" · ", ", ")}</p><p class="about">{j["about"]}</p>{ul(j["bullets"])}</article>' for j in d['experience'])
+    jobs = ''.join(f'<article class="job"><h3>{j["role"]}</h3><p class="firm"><b>{j["company"]}</b>, {when(j)[1].replace(" · ", ", ")} | {when(j)[0]}</p><p class="about">{j["about"]}</p>{ul(j["bullets"])}</article>' for j in d['experience'])
     link = lambda u: f' <a href="{u}">{u.split("//")[1]}</a>' if u else ''
     sec = lambda k, body: f'<section><h2>{L[k]}</h2>{body}</section>\n'
     e = d['education']
-    stats = f'''<dl class="stats">{''.join(f'<div><dt>{n}&nbsp;</dt><dd>{t}&nbsp;</dd></div>' for n, t in d['stats'])}</dl>'''
+    stats = '<ul class="list stats">' + ''.join(f'<li><b>{n}</b> {t}</li>' for n, t in d['stats']) + '</ul>'
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -149,9 +149,9 @@ def page(lang, d):
 </head>
 <body><div class="resume">
 <header><h1>{d['name']}</h1><p class="title">{d['title']}</p>
-<p class="contact">{d['location']} &nbsp;|&nbsp; {d['badge']} &nbsp;|&nbsp; <a href="{SITE}">oleksieienko.com</a> &nbsp;|&nbsp; <a href="mailto:contact@oleksieienko.com">contact@oleksieienko.com</a> &nbsp;|&nbsp; <a href="tel:+32471782348">+32 471 78 23 48</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/roman-oleksieienko-b03606228/">linkedin.com/in/roman-oleksieienko-b03606228</a> &nbsp;|&nbsp; <a href="https://t.me/olexmar">t.me/olexmar</a></p></header>
+<p class="contact">{d['location']} &nbsp;|&nbsp; {d['badge']} &nbsp;|&nbsp; <a href="{SITE}">oleksieienko.com</a><br><a href="mailto:contact@oleksieienko.com">contact@oleksieienko.com</a> &nbsp;|&nbsp; <a href="tel:+32471782348">+32 471 78 23 48</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/roman-oleksieienko-b03606228/">linkedin.com/in/roman-oleksieienko-b03606228</a> &nbsp;|&nbsp; <a href="https://t.me/olexmar">t.me/olexmar</a></p></header>
 <main>
-{sec('summary', f"<p>{d['summary']}</p>" + stats)}{sec('experience', jobs)}{sec('projects', rows([(n, t + link(u)) for n, t, u in d['projects']]))}{sec('skills', rows(d['skills']))}{sec('languages', ul(d['languages']))}{sec('education', f'<div class="head"><h3>{e["inst"]}</h3><div class="date">{e["date"]}</div></div><p>{e["major"]}</p>')}{sec('courses', ul(f'{a} — {b}' for a, b in COURSES))}{sec('recs', ''.join(f'<p class="rec" lang="en">“{q}”<br><span>{n}</span></p>' for q, n in RECS))}</main>
+{sec('summary', f"<p>{d['summary']}</p>" + stats)}{sec('experience', jobs)}{sec('projects', rows([(n, t + link(u)) for n, t, u in d['projects']]))}{sec('skills', rows(d['skills']))}{sec('languages', ul(d['languages']))}{sec('education', f'<h3>{e["inst"]}</h3><p>{e["major"]} | {e["date"]}</p>')}{sec('courses', ul(f'{a} — {b}' for a, b in COURSES))}{sec('recs', ''.join(f'<p class="rec" lang="en">"{q}"<br><span>{n}</span></p>' for q, n in RECS))}</main>
 </div></body></html>
 '''
 
