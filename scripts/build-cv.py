@@ -25,15 +25,16 @@ CV = {
   experience=[
    dict(company='YouHodler', role='Web &amp; Graphic Designer', date='May 2024 – Present · Montenegro · Remote', about='Fintech platform for crypto loans and yield products.', bullets=[
     'Design youhodler.ar, the site for Argentina, together with a second designer: home, exchange, CVU and QR payment pages',
-    'Grew from EU-only work to design for worldwide markets',
-    'Made app store screens in Spanish, animations and 3D campaign art for YouHodler Argentina',
+    'Worked on the previous youhodler.com in Webflow (CMS, blog, many languages), then took part in the move to custom code',
+    'Design and A/B test ad banners for Meta and other channels, and follow the metrics with the acquisition team',
+    'Make brand books and guidelines, and explain to contractors how to work with the design system',
     "Built Make and Zapier automations and a CMS bot that solved Webflow's import limits",
-    'Designed event pages, dashboards and landing pages for the EU, LATAM, Italy and other markets']),
+    'Designed landing and event pages, dashboards, app store screens, animations and 3D campaign art for the EU, LATAM and other markets']),
    dict(company='Nexa Agency', role='Lead Designer, joined as Junior', date='Jul 2021 – May 2024 · Germany · Remote', about='Software agency for Web3 and Telegram Mini Apps, a team of 10.', bullets=[
-    'Joined as a junior, became Lead Designer and led junior designers on client projects',
+    'Joined as a junior and became Lead Designer. Led two junior designers: tasks, briefs, deadlines and training',
     'Worked on 12+ client products, from research and wireframes to UI and developer handoff',
     'Designed Telegram Mini Apps, one of which reached 20M+ users',
-    'Designed referral systems, SaaS dashboards, landing pages and marketing sites for the EU market'])],
+    'Designed a large onboarding flow, referral systems, SaaS dashboards, landing pages and marketing sites for the EU market'])],
   projects=[
    ['Homeletter, 2026', 'A tool for finding a rental home in Belgium: it writes the letter for each home and tracks the answers. Product, design direction, brand and website. Code written with Claude. Working build, before the public launch.', ''],
    ['CoinFlip, 2024 and 2026', 'A crypto wallet concept, rebuilt as a live web app with a 3D coin game, a note board and an admin page.', FLIP],
@@ -55,15 +56,16 @@ CV = {
   experience=[
    dict(company='YouHodler', role='Web &amp; Graphic Designer', date='Mei 2024 – Heden · Montenegro · Remote', about='Fintechplatform voor cryptoleningen en yield-producten.', bullets=[
     "Ontwerp samen met een tweede designer youhodler.ar, de site voor Argentinië: home, exchange, CVU en de pagina voor QR-betalingen",
-    'Groeide van werk voor alleen de EU naar design voor markten wereldwijd',
-    'Maakte app-storebeelden in het Spaans, animaties en 3D-campagnebeelden voor YouHodler Argentina',
+    'Werkte aan de vorige youhodler.com in Webflow (CMS, blog, veel talen) en daarna mee aan de overstap naar eigen code',
+    'Ontwerp en A/B-test advertentiebanners voor Meta en andere kanalen en volg de cijfers met het acquisitieteam',
+    'Maak brandbooks en richtlijnen en leg externe partners uit hoe ze met het design system werken',
     'Bouwde automatiseringen in Make en Zapier en een CMS-bot die de importlimieten van Webflow oploste',
-    "Ontwierp eventpagina's, dashboards en landingspagina's voor de EU, LATAM, Italië en andere markten"]),
+    "Ontwierp landings- en eventpagina's, dashboards, app-storebeelden, animaties en 3D-campagnebeelden voor de EU, LATAM en andere markten"]),
    dict(company='Nexa Agency', role='Lead Designer, begonnen als Junior', date='Jul 2021 – Mei 2024 · Duitsland · Remote', about='Softwarebureau voor Web3 en Telegram Mini Apps, een team van 10.', bullets=[
-    'Begon als junior, werd Lead Designer en begeleidde junior designers in klantprojecten',
+    'Begon als junior en werd Lead Designer. Begeleidde twee junior designers: taken, briefings, deadlines en training',
     'Werkte aan 12+ producten van klanten, van onderzoek en wireframes tot UI en overdracht aan developers',
     'Ontwierp Telegram Mini Apps, waarvan één 20M+ gebruikers bereikte',
-    "Ontwierp referralsystemen, SaaS-dashboards, landingspagina's en marketingsites voor de EU-markt"])],
+    "Ontwierp een grote onboardingflow, referralsystemen, SaaS-dashboards, landingspagina's en marketingsites voor de EU-markt"])],
   projects=[
    ['Homeletter, 2026', 'Een tool om een huurwoning in België te vinden: hij schrijft de brief voor elke woning en volgt de antwoorden op. Product, designrichting, merk en website. Code geschreven met Claude. Werkende versie, vóór de publieke lancering.', ''],
    ['CoinFlip, 2024 en 2026', 'Een concept voor een cryptowallet, opnieuw gebouwd als live webapp met een 3D-muntspel, een notitiebord en een adminpagina.', FLIP],
@@ -85,15 +87,16 @@ CV = {
   experience=[
    dict(company='YouHodler', role='Веб- и графический дизайнер', date='Май 2024 – по настоящее время · Черногория · Удалённо', about='Финтех-платформа: криптокредиты и доходные продукты.', bullets=[
     'Вместе со вторым дизайнером делаю youhodler.ar, сайт для Аргентины: главная, обмен, CVU и страница оплаты по QR',
-    'Вырос от работы только на ЕС до дизайна для рынков по всему миру',
-    'Сделал экраны для App Store на испанском, анимации и 3D-графику кампаний для YouHodler Argentina',
+    'Работал над прежним youhodler.com на Webflow (CMS, блог, много языков), потом участвовал в переезде на свой код',
+    'Делаю рекламные баннеры для Meta и других каналов, провожу A/B-тесты и слежу за метриками вместе с командой acquisition',
+    'Делаю брендбуки и гайдлайны, объясняю подрядчикам, как работать с дизайн-системой',
     'Собрал автоматизации в Make и Zapier и CMS-бота, который обошёл ограничения импорта Webflow',
-    'Делал страницы событий, дашборды и лендинги для ЕС, Латинской Америки, Италии и других рынков']),
+    'Делал лендинги, страницы событий, дашборды, экраны для App Store, анимации и 3D-графику кампаний для ЕС, Латинской Америки и других рынков']),
    dict(company='Nexa Agency', role='Лид-дизайнер, начинал джуном', date='Июль 2021 – Май 2024 · Германия · Удалённо', about='Агентство разработки: Web3 и Telegram Mini Apps, команда из 10 человек.', bullets=[
-    'Пришёл джуном, стал лид-дизайнером и вёл джунов-дизайнеров на проектах клиентов',
+    'Пришёл джуном и стал лид-дизайнером. Вёл двух джунов: задачи, ТЗ, сроки и обучение',
     'Работал над 12+ продуктами клиентов, от исследований и вайрфреймов до UI и передачи разработчикам',
     'Проектировал Telegram Mini Apps, аудитория одного из них 20M+ пользователей',
-    'Делал реферальные системы, SaaS-дашборды, лендинги и маркетинговые сайты для рынка ЕС'])],
+    'Делал большой онбординг, реферальные системы, SaaS-дашборды, лендинги и маркетинговые сайты для рынка ЕС'])],
   projects=[
    ['Homeletter, 2026', 'Сервис для поиска аренды в Бельгии: пишет письмо для каждого жилья и следит за ответами. Продукт, направление дизайна, бренд и сайт. Код написан вместе с Claude. Рабочая версия, до публичного запуска.', ''],
    ['CoinFlip, 2024 и 2026', 'Концепт криптокошелька, пересобранный в живое веб-приложение: 3D-игра с монетой, доска заметок и админка.', FLIP],
