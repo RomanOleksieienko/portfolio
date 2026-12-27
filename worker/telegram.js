@@ -1,4 +1,4 @@
-// ── Telegram bot: a morning summary, a ping when a personal link is opened, new notes with buttons ──
+// ── Telegram bot: a morning summary, a ping when somebody comes, new notes with buttons ──
 // The token is a worker secret (TELEGRAM_BOT_TOKEN). The bot answers one chat only: the one that was
 // connected from the admin with a one-time code. Messages are plain text, so visitors cannot add markup.
 const enc = new TextEncoder();
@@ -18,11 +18,11 @@ async function call(env, method, body) {
   }
 }
 
-export async function say(env, stats, text, buttons) {
+export async function say(env, stats, text, buttons, silent) {
   if (!botReady(env)) return;
   const { chat } = await stats(env, "bot");
   if (!chat) return;
-  await call(env, "sendMessage", { chat_id: chat, text: text.slice(0, 4000), link_preview_options: { is_disabled: true }, ...(buttons ? { reply_markup: { inline_keyboard: buttons } } : {}) });
+  await call(env, "sendMessage", { chat_id: chat, text: text.slice(0, 4000), link_preview_options: { is_disabled: true }, ...(silent ? { disable_notification: true } : {}), ...(buttons ? { reply_markup: { inline_keyboard: buttons } } : {}) });
 }
 
 // The list of commands is shown only in Roman's chat. A stranger who finds the bot sees no commands and gets no answer.
@@ -61,7 +61,7 @@ export async function handleTelegram(request, env, stats, { readText, notes, rep
   const text = String(u.message?.text || "");
   const start = text.match(/^\/start ([0-9a-f]{32})$/);
   if (start) {
-    if (await stats(env, "bot_pair", { code: start[1], chat: String(chat.id) })) { await menu(env, chat.id); await reply("Готово, бот подключён.\n\nКаждое утро пришлю сводку за вчера, если кто-то заходил. Сразу напишу, когда откроют ссылку компании или оставят заметку.\n\n/today: сегодня\n/week: последние 7 дней\n/link Название: ссылка для компании\n/admin: открыть админку"); }
+    if (await stats(env, "bot_pair", { code: start[1], chat: String(chat.id) })) { await menu(env, chat.id); await reply("Готово, бот подключён.\n\nКаждое утро пришлю сводку за вчера, если кто-то заходил. Сразу напишу, когда кто-то зайдёт на сайт, откроет ссылку компании или оставит заметку.\n\n/today: сегодня\n/week: последние 7 дней\n/link Название: ссылка для компании\n/admin: открыть админку"); }
     else await reply("Код устарел. Открой админку и нажми «Подключить» ещё раз.");
     return done;
   }

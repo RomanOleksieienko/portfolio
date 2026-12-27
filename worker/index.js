@@ -196,9 +196,9 @@ export class Stats {
       this.sql.exec("INSERT OR REPLACE INTO more VALUES(?,?,?,?)", e.visit, e.region, e.kind, e.version);
       this.sql.exec("INSERT INTO days(day,views,people) VALUES(?,1,?) ON CONFLICT(day) DO UPDATE SET views=views+1, people=people+excluded.people", d, seen ? 0 : 1);
       if (!(await this.state.storage.getAlarm())) await this.state.storage.setAlarm(now + DAY);
-      // a personal link was opened: say so, at most once in half an hour for each link
-      const link = e.ref.startsWith("tag:") && this.all("SELECT code, name FROM links WHERE code=?", e.ref.slice(4))[0];
-      return link && this.allow(`ping:${link.code}`, 1, 30 * 60e3) ? { link: link.name } : true;
+      // tell Roman at once: one message for a guest in half an hour, and never more than 40 an hour
+      const link = e.ref.startsWith("tag:") && this.all("SELECT name FROM links WHERE code=?", e.ref.slice(4))[0];
+      return this.allow(`ping:${who}`, 1, 30 * 60e3) && this.allow("all:ping", 40, 3600e3) ? { ping: true, link: link?.name || "" } : true;
     }
     if (this.all("SELECT COUNT(*) n FROM events WHERE visit=?", e.visit)[0].n >= 200) return false;
     if (e.event === "time") {
@@ -375,7 +375,17 @@ async function handleTrack(request, env, origin, ctx) {
     event, visit, ip: ipOf(request), ua: ua.slice(0, 400), key: clean(body.meta?.key, 60), lang: clean(body.lang, 5), ref: clean(body.ref, 120),
     s: int(body.meta?.s, 6 * 3600), p: int(body.meta?.p, 100), ...place,
   });
-  if (ok?.link) ctx.waitUntil(say(env, stats, `Открыли ссылку «${ok.link}»\n${[place.city || land(place.country), place.org, place.device === "mobile" ? "телефон" : "компьютер"].filter(Boolean).join(", ")}`));
+  if (ok?.ping) {
+    const ref = clean(body.ref, 120), robot = SERVERS.test(place.org);
+    ctx.waitUntil(say(env, stats, [
+      ok.link ? `Открыли ссылку «${ok.link}»` : "Кто-то зашёл на сайт", "",
+      [place.city, land(place.country)].filter(Boolean).join(", "),
+      [place.kind, place.browser].filter(Boolean).join(", "),
+      place.org && `Сеть: ${place.org}`,
+      !ok.link && `Пришёл: ${!ref ? "напрямую" : ref.startsWith("tag:") ? `по метке ${ref.slice(4)}` : ref.replace(/^www\./, "")}`,
+      robot && "Сеть дата-центра: может быть робот или VPN",
+    ].filter((x) => x || x === "").join("\n"), [[{ text: "Открыть админку", url: new URL("/admin", request.url).href }]], robot));
+  }
   return json({ ok: !!ok }, ok ? 200 : 429, headers);
 }
 
@@ -611,7 +621,7 @@ function adminHtml(r, notes, online, days, bot, scores) {
     <form method="post" action="/admin/link"><input name="name" maxlength="40" placeholder="Название компании" aria-label="Название компании" required><button>Создать ссылку</button></form>
     ${r.links.map((l) => `<div class="link"><b>${esc(l.name)}</b><code>https://oleksieienko.com/?ref=${esc(l.code)}</code><span>${l.n ? `Открыли: ${l.n}, последний раз ${when(l.last)}` : "Ещё не открывали"}</span><form method="post" action="/admin/unlink"><input type="hidden" name="code" value="${esc(l.code)}"><button class="quiet">Убрать</button></form></div>`).join("")}</section>
   <div class="lists">${list("Откуда пришли", r.refs, from)}${list("Какие кейсы смотрели", r.cases, (k, x) => (CASES[k] || k) + (x.seconds ? `, ${long(x.seconds)}, до ${Math.round(x.depth)}%` : ""))}${list("Куда перешли", r.out, (k) => OUT[k] || k)}${list("Что ещё открывали", r.windows, (k) => WINDOWS[k] || k)}${list("Страны", r.countries, (k) => `${flag(k)} ${land(k)}`)}${list("Города", r.cities, (k) => `${flag(k.split("|")[1])} ${k.split("|")[0]}`)}${list("Сеть или компания", r.orgs, (k) => k)}${list("Устройства", r.devices, (k) => k === "mobile" ? "Телефон" : k === "desktop" ? "Компьютер" : k || "Неизвестно")}${list("Браузеры", r.browsers, (k) => k)}</div>
-  <section class="links"><h2>Telegram-бот</h2>${bot === "none" ? `<p>Токен ещё не задан на сервере.</p>` : bot === "on" ? `<p>Подключён: сводка утром, сигнал о ссылках компаний и новые заметки.</p><form method="post" action="/admin/telegram-off"><button class="quiet">Отключить</button></form>` : `<p>Бот готов, осталось связать его с твоим чатом.</p><form method="post" action="/admin/telegram"><button>Подключить</button></form>`}</section>
+  <section class="links"><h2>Telegram-бот</h2>${bot === "none" ? `<p>Токен ещё не задан на сервере.</p>` : bot === "on" ? `<p>Подключён: сводка утром, сразу сообщение о каждом госте и новые заметки.</p><form method="post" action="/admin/telegram-off"><button class="quiet">Отключить</button></form>` : `<p>Бот готов, осталось связать его с твоим чатом.</p><form method="post" action="/admin/telegram"><button>Подключить</button></form>`}</section>
   <section class="links"><h2>Рекорды в игре</h2>${scores.map((x) => `<div class="link"><b>${esc(x.name)}</b><span>${x.m} м · ${esc(CARS[x.car] || "")} · ${when(x.ts)}</span><form method="post" action="/admin/score-delete"><input type="hidden" name="id" value="${x.id}"><button class="quiet">Убрать</button></form></div>`).join("") || `<p class="none">Пока пусто</p>`}</section>
   <section class="links"><h2>Не считать меня</h2><p>Открой эту ссылку один раз в каждом своём браузере, на компьютере и на телефоне. Он больше не попадёт в счёт, в какой бы сети ты ни был.</p><p><a href="https://oleksieienko.com/?notrack=1" target="_blank" rel="noreferrer">Не считать этот браузер</a></p><code>https://oleksieienko.com/?notrack=1</code><form method="post" action="/admin/reset"><button class="quiet">Начать счёт заново</button></form></section>
   <section class="visits"><h2>Последние заходы</h2>${visits || `<p class="none">Пока никого</p>`}</section>
