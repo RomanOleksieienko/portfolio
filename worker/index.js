@@ -178,12 +178,12 @@ export class Stats {
 
   op_free({ kind }) { this.sql.exec("DELETE FROM limits WHERE k LIKE ?", `${kind}:%`); }
 
-  // networks where the admin was opened in the last 30 days are not counted
+  // networks where the admin was opened in the last 30 days: strangers cannot lock them out of signing in.
+  // Visits from them do count: friends and family share the address. Roman's browsers are marked with ?notrack=1
   mine() { return JSON.parse(this.meta("mine") || "[]").filter((x) => x.until > Date.now()); }
   op_mine({ code }) { this.setMeta("mine", JSON.stringify([{ code, until: Date.now() + 30 * DAY }, ...this.mine().filter((x) => x.code !== code)].slice(0, 6))); }
 
   async op_track(e) {
-    if (e.me && this.mine().some((x) => x.code === e.me)) return true;
     const who = await this.who(e.ip, e.ua);
     const net = await this.who(network(e.ip), "");
     if (!this.allow(`track:${who}`, 90, 60e3) || !this.allow(`tracknet:${net}`, 400, 60e3)) return false;
@@ -371,7 +371,6 @@ async function handleTrack(request, env, origin, ctx) {
   const int = (v, max) => Math.max(0, Math.min(max, Math.round(Number(v)) || 0));
   const place = { country: /^[A-Z]{2}$/.test(cf.country || "") ? cf.country : "", city: clean(cf.city, 60), region: clean(cf.region, 60), org: clean(cf.asOrganization, 80), ...agent(ua) };
   const ok = await stats(env, "track", {
-    me: await mine(request, env),
     event, visit, ip: ipOf(request), ua: ua.slice(0, 400), key: clean(body.meta?.key, 60), lang: clean(body.lang, 5), ref: clean(body.ref, 120),
     s: int(body.meta?.s, 6 * 3600), p: int(body.meta?.p, 100), ...place,
   });
@@ -626,7 +625,7 @@ function adminHtml(r, notes, online, days, bot, scores) {
   <section class="links"><h2>Не считать меня</h2><p>Открой эту ссылку один раз в каждом своём браузере, на компьютере и на телефоне. Он больше не попадёт в счёт, в какой бы сети ты ни был.</p><p><a href="https://oleksieienko.com/?notrack=1" target="_blank" rel="noreferrer">Не считать этот браузер</a></p><code>https://oleksieienko.com/?notrack=1</code><form method="post" action="/admin/reset"><button class="quiet">Начать счёт заново</button></form></section>
   <section class="visits"><h2>Последние заходы</h2>${visits || `<p class="none">Пока никого</p>`}</section>
   <section class="notes"><h2>Гостевая книга${waiting ? ` <mark>ждут тебя: ${waiting}</mark>` : ""}</h2><div class="wall">${[...notes].reverse().sort((a, b) => (a.ok === false ? 0 : 1) - (b.ok === false ? 0 : 1)).slice(0, 80).map(noteHtml).join("") || `<p class="none">Записей нет</p>`}</div></section>
-  <footer>Заходы из сети, где ты открываешь эту страницу, не считаются 30 дней. Место примерное, по сети. Без куки и без IP-адресов. Подробности заходов хранятся ${KEEP_DAYS} дней, потом остаются только числа по дням.</footer></main>`;
+  <footer>Не считаются только браузеры, где открыта ссылка «Не считать этот браузер». Место примерное, по сети. Без куки и без IP-адресов. Подробности заходов хранятся ${KEEP_DAYS} дней, потом остаются только числа по дням.</footer></main>`;
 }
 
 const loginPage = (error = "", status = 200) => page("Вход", `<main class="login"><h1>Гости портфолио</h1><form method="post" action="/admin/login"><label for="p">Пароль</label><input id="p" type="password" name="password" autocomplete="current-password" autofocus required>${error ? `<p role="alert">${error}</p>` : ""}<button>Войти</button></form></main>`, status);
