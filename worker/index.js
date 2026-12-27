@@ -121,6 +121,7 @@ export class Stats {
       CREATE INDEX IF NOT EXISTS events_visit ON events(visit);
       CREATE INDEX IF NOT EXISTS events_ts ON events(ts);
       CREATE TABLE IF NOT EXISTS reads(visit TEXT, key TEXT, seconds INTEGER, depth INTEGER, PRIMARY KEY(visit, key));
+      CREATE TABLE IF NOT EXISTS more(visit TEXT PRIMARY KEY, region TEXT, kind TEXT, version TEXT);
       CREATE TABLE IF NOT EXISTS days(day TEXT PRIMARY KEY, views INTEGER DEFAULT 0, people INTEGER DEFAULT 0, cases INTEGER DEFAULT 0);
       CREATE TABLE IF NOT EXISTS links(code TEXT PRIMARY KEY, name TEXT, created INTEGER);
       CREATE TABLE IF NOT EXISTS limits(k TEXT PRIMARY KEY, n INTEGER, until INTEGER);
@@ -192,6 +193,7 @@ export class Stats {
       if (e.event !== "view" || !this.allow(`visits:${net}`, 60, 3600e3) || !this.allow("all:visits", 3000, DAY)) return false;
       const seen = this.all("SELECT 1 FROM visits WHERE who=? AND start>? LIMIT 1", who, now - DAY)[0];
       this.sql.exec("INSERT INTO visits VALUES(?,?,?,0,?,?,?,?,?,?,?,?,?)", e.visit, now, now, who, e.country, e.city, e.org, e.device, e.browser, e.os, e.ref, e.lang);
+      this.sql.exec("INSERT OR REPLACE INTO more VALUES(?,?,?,?)", e.visit, e.region, e.kind, e.version);
       this.sql.exec("INSERT INTO days(day,views,people) VALUES(?,1,?) ON CONFLICT(day) DO UPDATE SET views=views+1, people=people+excluded.people", d, seen ? 0 : 1);
       if (!(await this.state.storage.getAlarm())) await this.state.storage.setAlarm(now + DAY);
       // a personal link was opened: say so, at most once in half an hour for each link
@@ -221,8 +223,29 @@ export class Stats {
     this.sql.exec("DELETE FROM events WHERE ts<?", old);
     this.sql.exec("DELETE FROM visits WHERE start<?", old);
     this.sql.exec("DELETE FROM reads WHERE visit NOT IN (SELECT id FROM visits)");
+    this.sql.exec("DELETE FROM more WHERE visit NOT IN (SELECT id FROM visits)");
     this.sql.exec("DELETE FROM limits WHERE until<?", Date.now());
     await this.state.storage.setAlarm(Date.now() + DAY);
+  }
+
+  // «Это я»: takes out this visitor's visits of that day, and their share of the daily totals
+  op_forget({ id }) {
+    const who = this.all("SELECT who FROM visits WHERE id=?", id)[0]?.who;
+    if (!who) return 0;
+    const gone = this.all("SELECT id, start FROM visits WHERE who=? ORDER BY start", who);
+    gone.forEach((v, i) => {
+      const opened = this.all("SELECT ts FROM events WHERE visit=? AND event='project_open'", v.id);
+      this.sql.exec("UPDATE days SET views=MAX(0,views-1), people=MAX(0,people-?) WHERE day=?", i ? 0 : 1, day(v.start));
+      for (const e of opened) this.sql.exec("UPDATE days SET cases=MAX(0,cases-1) WHERE day=?", day(e.ts));
+      for (const t of ["events", "reads", "more"]) this.sql.exec(`DELETE FROM ${t} WHERE visit=?`, v.id);
+      this.sql.exec("DELETE FROM visits WHERE id=?", v.id);
+    });
+    return gone.length;
+  }
+  // start counting from zero. Links, notes, game results and the bot stay
+  op_reset() {
+    for (const t of ["visits", "events", "reads", "more", "days"]) this.sql.exec(`DELETE FROM ${t}`);
+    this.setMeta("imported", "1");
   }
 
   async op_report({ days }) {
@@ -235,7 +258,7 @@ export class Stats {
     const from = Date.now() - days * DAY;
     const top = (col) => this.all(`SELECT ${col} k, COUNT(*) n FROM visits WHERE start>? AND ${col}<>'' GROUP BY k ORDER BY n DESC LIMIT 12`, from);
     const keys = (event) => this.all("SELECT key k, COUNT(DISTINCT visit) n FROM events WHERE event=? AND ts>? GROUP BY k ORDER BY n DESC LIMIT 14", event, from);
-    const visits = this.all("SELECT * FROM visits WHERE start>? ORDER BY start DESC LIMIT 60", from);
+    const visits = this.all("SELECT v.*, m.region, m.kind, m.version, (SELECT COUNT(*) FROM visits x WHERE x.who=v.who AND x.rowid<v.rowid) earlier FROM visits v LEFT JOIN more m ON m.visit=v.id WHERE v.start>? ORDER BY v.start DESC LIMIT 60", from);
     for (const v of visits) {
       v.events = this.all("SELECT ts, event, key FROM events WHERE visit=? ORDER BY ts LIMIT 40", v.id);
       v.reads = this.all("SELECT key, seconds, depth FROM reads WHERE visit=? ORDER BY seconds DESC", v.id);
@@ -245,7 +268,8 @@ export class Stats {
       cv: this.all("SELECT COUNT(DISTINCT visit) n FROM events WHERE event='cv_download' AND ts>?", from)[0].n,
       series: this.all("SELECT * FROM days WHERE day>? ORDER BY day", day(from)),
       refs: this.all("SELECT ref k, COUNT(*) n FROM visits WHERE start>? GROUP BY k ORDER BY n DESC LIMIT 12", from),
-      countries: top("country"), orgs: top("org"), devices: top("device"), cases: this.reading(from, Date.now()), out: keys("link"), windows: keys("window_open"), visits,
+      countries: top("country"), orgs: top("org"), devices: this.all("SELECT COALESCE(m.kind, v.device) k, COUNT(*) n FROM visits v LEFT JOIN more m ON m.visit=v.id WHERE v.start>? GROUP BY k ORDER BY n DESC LIMIT 12", from), browsers: top("browser"),
+      cities: this.all("SELECT city||'|'||country k, COUNT(*) n FROM visits WHERE start>? AND city<>'' GROUP BY k ORDER BY n DESC LIMIT 12", from), cases: this.reading(from, Date.now()), out: keys("link"), windows: keys("window_open"), visits,
       links: this.all("SELECT l.*, (SELECT COUNT(*) FROM visits WHERE ref='tag:'||l.code) n, (SELECT MAX(start) FROM visits WHERE ref='tag:'||l.code) last FROM links l ORDER BY created DESC"),
     };
   }
@@ -325,8 +349,11 @@ async function readJson(request, max) {
 
 function agent(ua) {
   const os = /iPhone|iPad/.test(ua) ? "iOS" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows" : /Mac OS X/.test(ua) ? "macOS" : /Linux/.test(ua) ? "Linux" : "";
-  const browser = /Edg\//.test(ua) ? "Edge" : /OPR\//.test(ua) ? "Opera" : /Firefox|FxiOS/.test(ua) ? "Firefox" : /LinkedInApp/.test(ua) ? "LinkedIn" : /Instagram/.test(ua) ? "Instagram" : /CriOS|Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "";
-  return { os, browser, device: /Mobi|Android|iPhone|iPad/i.test(ua) ? "mobile" : "desktop" };
+  const browser = /Edg\//.test(ua) ? "Edge" : /OPR\//.test(ua) ? "Opera" : /Firefox|FxiOS/.test(ua) ? "Firefox" : /LinkedInApp/.test(ua) ? "LinkedIn" : /Instagram/.test(ua) ? "Instagram" : /FBAN|FBAV/.test(ua) ? "Facebook" : /Telegram/.test(ua) ? "Telegram" : /SamsungBrowser/.test(ua) ? "Samsung Internet" : /CriOS|Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "";
+  // only what the browser says by itself. Exact models are hidden by the browsers, so they are not guessed
+  const kind = /iPhone/.test(ua) ? "iPhone" : /iPad/.test(ua) ? "iPad" : /Android/.test(ua) ? (/Mobile/.test(ua) ? "Телефон Android" : "Планшет Android") : os === "macOS" ? "Mac" : os === "Windows" ? "Компьютер Windows" : os === "Linux" ? "Компьютер Linux" : "";
+  const version = (ua.match({ Edge: /Edg\/(\d+)/, Opera: /OPR\/(\d+)/, Firefox: /(?:Firefox|FxiOS)\/(\d+)/, "Samsung Internet": /SamsungBrowser\/(\d+)/, Chrome: /(?:CriOS|Chrome)\/(\d+)/, Safari: /Version\/(\d+)/ }[browser] || /$^/) || [])[1] || "";
+  return { os, browser, kind, version, device: /Mobi|Android|iPhone|iPad/i.test(ua) ? "mobile" : "desktop" };
 }
 
 async function handleTrack(request, env, origin, ctx) {
@@ -342,7 +369,7 @@ async function handleTrack(request, env, origin, ctx) {
   if (!/^[a-z_]{1,40}$/.test(event) || !/^[0-9a-f-]{36}$/.test(visit)) return json({ error: "bad request" }, 400, headers);
   const cf = request.cf || {};
   const int = (v, max) => Math.max(0, Math.min(max, Math.round(Number(v)) || 0));
-  const place = { country: /^[A-Z]{2}$/.test(cf.country || "") ? cf.country : "", city: clean(cf.city, 60), org: clean(cf.asOrganization, 80), ...agent(ua) };
+  const place = { country: /^[A-Z]{2}$/.test(cf.country || "") ? cf.country : "", city: clean(cf.city, 60), region: clean(cf.region, 60), org: clean(cf.asOrganization, 80), ...agent(ua) };
   const ok = await stats(env, "track", {
     me: await mine(request, env),
     event, visit, ip: ipOf(request), ua: ua.slice(0, 400), key: clean(body.meta?.key, 60), lang: clean(body.lang, 5), ref: clean(body.ref, 120),
@@ -494,6 +521,15 @@ async function handleAdmin(request, env, url) {
       await notes(env).set(Number(form.get("ts")), url.pathname.endsWith("show"));
       return back();
     }
+    if (url.pathname === "/admin/forget") {
+      await stats(env, "forget", { id: String(form.get("id") || "") });
+      return back();
+    }
+    if (url.pathname === "/admin/reset") {
+      if (form.get("sure") !== "yes") return page("Начать счёт заново", `<main class="login"><h1>Начать счёт заново?</h1><p>Все заходы и числа по дням удалятся навсегда. Ссылки компаний, заметки, рекорды и бот останутся.</p><form method="post" action="/admin/reset"><input type="hidden" name="sure" value="yes"><button>Удалить заходы навсегда</button></form><p><a href="/admin">Назад, ничего не удалять</a></p></main>`);
+      await stats(env, "reset");
+      return back();
+    }
     if (url.pathname === "/admin/score-delete") {
       await stats(env, "score_delete", { id: Number(form.get("id")) || 0 });
       return back();
@@ -536,6 +572,9 @@ const long = (s) => (s < 1 ? "меньше секунды" : s < 60 ? `${Math.ro
 const CASES = { youhodler: "YouHodler", homeletter: "Homeletter", coinflip: "CoinFlip", maisonvael: "Maison Vael", designscout: "Design Scout", arctrade: "ARC.TRADE", wagmio: "Wagmio", nexa: "Nexa Agency", motion3d: "3D & Motion", warriors: "Warriors Cats", cherry: "Cherry" };
 const WINDOWS = { resume: "Резюме", "win-cv": "Резюме", about: "Обо мне", "win-about": "Обо мне", contact: "Контакты", "win-contact": "Контакты", skills: "Навыки", "win-skills": "Навыки", guestbook: "Гостевая", "win-guestbook": "Гостевая", "win-notes": "Обо мне", "win-mail": "Контакты", "recommendations": "Рекомендации", "win-game": "Игра", "win-recs": "Рекомендации", recs: "Рекомендации", "win-finder": "Все работы", language: "Язык" };
 const OUT = { mailto: "Почта", tel: "Телефон", "linkedin.com": "LinkedIn", "t.me": "Telegram", "coinflip-wallet.vercel.app": "Сайт CoinFlip", "music.apple.com": "Apple Music" };
+// Networks of data centres: robots live there, and so do VPNs and some offices. iCloud Private Relay (Akamai, Cloudflare, Fastly) is people.
+const SERVERS = /amazon|aws|google|microsoft|azure|digitalocean|hetzner|ovh|linode|contabo|vultr|choopa|alibaba|tencent|oracle|m247|datacamp|leaseweb|scaleway|hosting|data ?cent|server/i;
+const check = (v) => (!SERVERS.test(v.org) ? "" : v.events.length || v.reads.length || v.seconds > 5 ? "Сеть дата-центра: VPN или офис" : "Похоже на робота");
 const did = (e) => e.event === "project_open" ? CASES[e.key] || e.key : e.event === "window_open" ? WINDOWS[e.key] || e.key : e.event === "guestbook_post" ? "Оставил(а) заметку" : e.event === "cv_download" ? "Скачал(а) резюме" : e.event === "link" ? `Перешёл(а): ${OUT[e.key] || e.key}` : e.event === "wallpaper" ? "Сменил(а) обои" : e.event === "lang_switch" ? `Язык ${e.key.toUpperCase()}` : `${e.event} ${e.key}`;
 
 const PAPERS = ["#ffe27a", "#ffc9d6", "#c4ecd0", "#c9e1ff", "#fffdf6"], PENS = ["#22232a", "#2457f5", "#e5362b", "#12915a", "#8a3ffc"];
@@ -562,20 +601,22 @@ function adminHtml(r, notes, online, days, bot, scores) {
   const chart = `<figure class="chart"><svg viewBox="0 0 1000 180" preserveAspectRatio="none" role="img" aria-label="Заходы по дням">${series.map((d, i) => `<g><title>${nice(d.day)}: ${d.views} заходов, ${d.cases} кейсов</title><rect class="hit" x="${i * step}" y="0" width="${step}" height="180"/><rect x="${i * step + step * 0.14}" y="${180 - (d.views / max) * 172}" width="${step * 0.72}" height="${(d.views / max) * 172}" rx="3"/></g>`).join("")}</svg><figcaption><span>${nice(series[0].day)}</span><span>максимум ${Math.max(...series.map((d) => d.views))} за день</span><span>${nice(series.at(-1).day)}</span></figcaption></figure>`;
   const took = (v, key) => { const x = v.reads.find((y) => y.key === key); return x ? ` · ${long(x.seconds)} · ${x.depth}%` : ""; };
   const visits = r.visits.map((v) => `<article><header><b>${flag(v.country)} ${esc(v.city || land(v.country) || "Неизвестно")}</b><time>${when(v.start)}</time></header>
-    <p>${esc([from(v.ref), v.org, v.device === "mobile" ? "Телефон" : "Компьютер", v.os, v.browser, v.lang.toUpperCase()].filter(Boolean).join(" · "))}</p>
-    <p class="path">${[...new Set([...v.events.map((e) => did(e) + (e.event === "project_open" ? took(v, e.key) : "")), ...v.reads.filter((x) => !v.events.some((e) => e.event === "project_open" && e.key === x.key)).map((x) => (CASES[x.key] || x.key) + took(v, x.key))])].map((s) => `<span>${esc(s)}</span>`).join("") || "<em>Только главная</em>"}${v.seconds ? `<i>${long(v.seconds)}</i>` : ""}</p></article>`).join("");
+    <dl class="facts">${[["Место", [v.city, v.region === v.city ? "" : v.region, land(v.country)].filter(Boolean).join(", ")], ["Пришёл", from(v.ref)], ["Устройство", v.kind || (v.device === "mobile" ? "Телефон" : "Компьютер") + (v.os ? `, ${v.os}` : "")], ["Браузер", [v.browser, v.version].filter(Boolean).join(" ")], ["Сеть", v.org], ["Язык", (v.lang || "").toUpperCase()]].filter((x) => x[1]).map(([k, x]) => `<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>
+    ${check(v) || v.earlier ? `<p class="hint">${[check(v), v.earlier ? `Уже заходил(а) в этот день: ${v.earlier}` : ""].filter(Boolean).join(". ")}</p>` : ""}
+    <p class="path">${[...new Set([...v.events.map((e) => did(e) + (e.event === "project_open" ? took(v, e.key) : "")), ...v.reads.filter((x) => !v.events.some((e) => e.event === "project_open" && e.key === x.key)).map((x) => (CASES[x.key] || x.key) + took(v, x.key))])].map((s) => `<span>${esc(s)}</span>`).join("") || "<em>Только главная</em>"}${v.seconds ? `<i>${long(v.seconds)}</i>` : ""}</p><form method="post" action="/admin/forget"><input type="hidden" name="id" value="${esc(v.id)}"><button class="quiet">Это я, убрать</button></form></article>`).join("");
   return `<main><header class="top"><h1>Гости портфолио</h1><nav>${[7, 30, 90].map((d) => `<a href="/admin?days=${d}"${d === days ? ' aria-current="page"' : ""}>${d} дней</a>`).join("")}</nav><form method="post" action="/admin/logout"><button>Выйти</button></form></header>
   <dl class="nums"><div><dt>Сейчас на сайте</dt><dd>${Number(online) || 0}</dd></div><div><dt>Заходы</dt><dd>${r.total.visits}</dd></div><div><dt>Гости</dt><dd>${r.total.people}</dd></div><div><dt>Смотрят в среднем</dt><dd>${r.total.seconds ? long(r.total.seconds) : "0 с"}</dd></div><div><dt>Скачали резюме</dt><dd>${r.cv}</dd></div></dl>
   ${chart}
   <section class="links"><h2>Ссылки для откликов</h2><p>Отправь каждой компании свою ссылку, и здесь будет видно, открыли ли её.</p>
     <form method="post" action="/admin/link"><input name="name" maxlength="40" placeholder="Название компании" aria-label="Название компании" required><button>Создать ссылку</button></form>
     ${r.links.map((l) => `<div class="link"><b>${esc(l.name)}</b><code>https://oleksieienko.com/?ref=${esc(l.code)}</code><span>${l.n ? `Открыли: ${l.n}, последний раз ${when(l.last)}` : "Ещё не открывали"}</span><form method="post" action="/admin/unlink"><input type="hidden" name="code" value="${esc(l.code)}"><button class="quiet">Убрать</button></form></div>`).join("")}</section>
-  <div class="lists">${list("Откуда пришли", r.refs, from)}${list("Какие кейсы смотрели", r.cases, (k, x) => (CASES[k] || k) + (x.seconds ? `, ${long(x.seconds)}, до ${Math.round(x.depth)}%` : ""))}${list("Куда перешли", r.out, (k) => OUT[k] || k)}${list("Что ещё открывали", r.windows, (k) => WINDOWS[k] || k)}${list("Страны", r.countries, (k) => `${flag(k)} ${land(k)}`)}${list("Сеть или компания", r.orgs, (k) => k)}${list("Устройства", r.devices, (k) => (k === "mobile" ? "Телефон" : "Компьютер"))}</div>
+  <div class="lists">${list("Откуда пришли", r.refs, from)}${list("Какие кейсы смотрели", r.cases, (k, x) => (CASES[k] || k) + (x.seconds ? `, ${long(x.seconds)}, до ${Math.round(x.depth)}%` : ""))}${list("Куда перешли", r.out, (k) => OUT[k] || k)}${list("Что ещё открывали", r.windows, (k) => WINDOWS[k] || k)}${list("Страны", r.countries, (k) => `${flag(k)} ${land(k)}`)}${list("Города", r.cities, (k) => `${flag(k.split("|")[1])} ${k.split("|")[0]}`)}${list("Сеть или компания", r.orgs, (k) => k)}${list("Устройства", r.devices, (k) => k === "mobile" ? "Телефон" : k === "desktop" ? "Компьютер" : k || "Неизвестно")}${list("Браузеры", r.browsers, (k) => k)}</div>
   <section class="links"><h2>Telegram-бот</h2>${bot === "none" ? `<p>Токен ещё не задан на сервере.</p>` : bot === "on" ? `<p>Подключён: сводка утром, сигнал о ссылках компаний и новые заметки.</p><form method="post" action="/admin/telegram-off"><button class="quiet">Отключить</button></form>` : `<p>Бот готов, осталось связать его с твоим чатом.</p><form method="post" action="/admin/telegram"><button>Подключить</button></form>`}</section>
   <section class="links"><h2>Рекорды в игре</h2>${scores.map((x) => `<div class="link"><b>${esc(x.name)}</b><span>${x.m} м · ${esc(CARS[x.car] || "")} · ${when(x.ts)}</span><form method="post" action="/admin/score-delete"><input type="hidden" name="id" value="${x.id}"><button class="quiet">Убрать</button></form></div>`).join("") || `<p class="none">Пока пусто</p>`}</section>
+  <section class="links"><h2>Не считать меня</h2><p>Открой эту ссылку один раз в каждом своём браузере, на компьютере и на телефоне. Он больше не попадёт в счёт, в какой бы сети ты ни был.</p><p><a href="https://oleksieienko.com/?notrack=1" target="_blank" rel="noreferrer">Не считать этот браузер</a></p><code>https://oleksieienko.com/?notrack=1</code><form method="post" action="/admin/reset"><button class="quiet">Начать счёт заново</button></form></section>
   <section class="visits"><h2>Последние заходы</h2>${visits || `<p class="none">Пока никого</p>`}</section>
   <section class="notes"><h2>Гостевая книга${waiting ? ` <mark>ждут тебя: ${waiting}</mark>` : ""}</h2><div class="wall">${[...notes].reverse().sort((a, b) => (a.ok === false ? 0 : 1) - (b.ok === false ? 0 : 1)).slice(0, 80).map(noteHtml).join("") || `<p class="none">Записей нет</p>`}</div></section>
-  <footer>Заходы из сети, где ты открываешь эту страницу, не считаются 30 дней. Без куки и без IP-адресов. Подробности заходов хранятся ${KEEP_DAYS} дней, потом остаются только числа по дням.</footer></main>`;
+  <footer>Заходы из сети, где ты открываешь эту страницу, не считаются 30 дней. Место примерное, по сети. Без куки и без IP-адресов. Подробности заходов хранятся ${KEEP_DAYS} дней, потом остаются только числа по дням.</footer></main>`;
 }
 
 const loginPage = (error = "", status = 200) => page("Вход", `<main class="login"><h1>Гости портфолио</h1><form method="post" action="/admin/login"><label for="p">Пароль</label><input id="p" type="password" name="password" autocomplete="current-password" autofocus required>${error ? `<p role="alert">${error}</p>` : ""}<button>Войти</button></form></main>`, status);
@@ -588,8 +629,9 @@ button,input{font:inherit}button{min-height:44px;padding:0 18px;border:0;border-
 section{min-width:0}.links,.visits,.notes{margin-bottom:44px}.links>p{margin:-8px 0 14px;color:#6a6c74}.links>form{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.links>form input{flex:1 1 220px;max-width:340px}.link{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:12px 0;border-top:1px solid #d9d9d4}.link code{user-select:all;font:13px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}.link span{margin-left:auto;color:#6a6c74}
 .lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px 36px;margin-bottom:44px}.row{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:6px 0}.row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row svg{grid-column:1/-1;width:100%;height:4px;margin-top:4px}.row rect{fill:#2457f5}.none{color:#6a6c74}
 article{padding:16px 0;border-top:1px solid #d9d9d4}article header{display:flex;justify-content:space-between;gap:12px}article time{color:#6a6c74;white-space:nowrap}article p{color:#4c4e56;overflow-wrap:anywhere}.path{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.path span{padding:3px 10px;border-radius:8px;background:#e3e9ff;color:#1b3fb8;font-size:13.5px;font-weight:600}.path i,.path em{padding:3px 0;font-style:normal;color:#6a6c74;font-size:13.5px}.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px 28px}.wall svg{display:block;width:100%;margin-bottom:12px}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}mark{margin-left:8px;padding:3px 10px;border-radius:8px;background:#ffe27a;color:#22232a;font-size:14px}footer{color:#6a6c74;font-size:13px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 20px;margin:10px 0 0}.facts dt{color:#6a6c74;font-size:13px}.facts dd{margin:0;overflow-wrap:anywhere}.hint{margin-top:10px;font-weight:600}.path+form{margin-top:12px}.links a{color:#1b3fb8;font-weight:600}.links>code{display:block;margin:6px 0 14px;user-select:all;font:13px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}.login p{margin-top:12px}
 .login{max-width:380px;padding-top:18vh}.login h1{margin-bottom:22px}.login form{display:grid;gap:10px}.login label{font-weight:600}.login [role=alert]{color:#b3261e}
-@media(prefers-color-scheme:dark){body{background:#121316;color:#f1f1ee}nav,button.quiet,.top button{background:#25272c;color:#f1f1ee}nav a{color:#a2a5ae}nav a[aria-current]{background:#3a3d45;color:#fff}button{background:#f1f1ee;color:#121316}input{background:#1b1d21;border-color:#3a3d45}.chart rect,.row rect{fill:#6f93ff}.chart .hit{fill:transparent}figcaption,article,.link{border-color:#2b2d33}article p{color:#c3c5cc}.nums dt,figcaption,.links>p,.link span,article time,.none,.path i,.path em,footer{color:#9a9da6}.path span{background:#22305e;color:#c5d3ff}.login [role=alert]{color:#ff8f86}}`;
+@media(prefers-color-scheme:dark){body{background:#121316;color:#f1f1ee}nav,button.quiet,.top button{background:#25272c;color:#f1f1ee}nav a{color:#a2a5ae}nav a[aria-current]{background:#3a3d45;color:#fff}button{background:#f1f1ee;color:#121316}input{background:#1b1d21;border-color:#3a3d45}.chart rect,.row rect{fill:#6f93ff}.chart .hit{fill:transparent}.links a,.login a{color:#9db4ff}.facts dt{color:#9a9da6}figcaption,article,.link{border-color:#2b2d33}article p{color:#c3c5cc}.nums dt,figcaption,.links>p,.link span,article time,.none,.path i,.path em,footer{color:#9a9da6}.path span{background:#22305e;color:#c5d3ff}.login [role=alert]{color:#ff8f86}}`;
 
 function page(title, body, status = 200) {
   const nonce = crypto.randomUUID();
