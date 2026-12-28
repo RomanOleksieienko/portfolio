@@ -2064,7 +2064,7 @@ const P = {
     tags:[['Product Design','to'],['Web App','tb'],['3D','tp'],['Next.js','tg']],
     layout:'case', caseRenderer:'coinflip',
     link:{url:'https://coinflip-wallet.vercel.app', label:'Open live site ↗', note:'Design concept · example coins'},
-    screens:['screens/coinflip/v2-home.webp','screens/coinflip/v2-send.webp','screens/coinflip/v2-buy.webp']
+    screens:['screens/coinflip/v3-home.webp','screens/coinflip/v3-send.webp','screens/coinflip/v3-buy.webp']
   },
   warriors:{
     logo:'images/logos/warriors.webp', emoji:'🐱', bg:'linear-gradient(135deg,#3b1f6b,#1a0c3a)',
@@ -2408,7 +2408,7 @@ function renderWagmioCase(mobile=false){
 }
 
 function renderCoinflipCase(mobile=false){
-  const D='screens/coinflip/v2-';
+  const D='screens/coinflip/v3-';
   const phone=(src,cap)=>`<figure class="hl-phone"><img src="${D}${src}.webp" width="804" height="1748" alt="CoinFlip wallet: ${cap}" loading="lazy" decoding="async"><figcaption>${cap}</figcaption></figure>`;
   const shot=(src,alt,tall=true)=>`<img class="cf2-shot" src="screens/coinflip/m-${src}-${mobile&&tall?'tall':'wide'}.webp" ${mobile&&tall?'width="1080" height="1920"':'width="1920" height="1080"'} alt="${alt}, 3D render" loading="lazy" decoding="async">`;
   const item=(src,alt)=>`<img src="screens/coinflip/m-${src}-tall.webp" width="1080" height="1920" alt="${alt}, 3D render" loading="lazy" decoding="async">`;
@@ -2422,16 +2422,18 @@ function renderCoinflipCase(mobile=false){
       ${problemSolution('CoinFlip was a set of Figma screens: a crypto wallet and its website. The screens showed how it should look. They could not show how it feels to use.','The same design is a live site. You can send, swap and buy with example coins, drag along the price chart, toss a coin and leave a note.','#ff5a00')}
       ${go('/app','Try the wallet')}
     </section>
-    ${shot('phones','Two phones with the CoinFlip wallet')}
+    ${shot('v3-phones','Two phones with the CoinFlip wallet')}
+    ${text('Coins you can turn.','Every coin in the wallet is live 3D, built in code from the 2024 design. Flick it and it spins.')}
+    ${shot('family','The six CoinFlip coins: Tether, Bitcoin, CoinFlip, Ethereum, USD Coin and Solana')}
+    <div class="hl-phones cf2-stage">${phone('coin','Bitcoin')}${phone('ethereum','Ethereum')}${phone('solana','Solana')}</div>
     ${mobile?wide('site','The CoinFlip website, first screen','The grid from the design warms up as you move'):shot('desk','The CoinFlip website on a laptop, the wallet on a phone')}
     ${siteFilm(mobile,'coinflip','coinflip-wallet.vercel.app','linear-gradient(160deg,#ff964f,#ff5a00)','The website from top to bottom')}
     ${text('The balance answers you.','Buy, and the total goes up. Send, and it goes down. Every form says what is missing before you press the button: an address, an amount, or enough coins.')}
     <div class="hl-phones cf2-stage">${phone('home','Home')}${phone('send','Send')}${phone('buy','Buy')}</div>
-    ${shot('coin','A copper coin with the CF monogram')}
-    ${wide('game','The coin game with a streak of four','Call the coin: the bigger the streak, the harder it is to stop')}
+    ${wide('game','The coin game with a streak of three','Call the coin: the bigger the streak, the harder it is to stop')}
     ${text('A fair coin.','The server decides every toss and keeps the streak, so nobody can type in a record. There is no money and there are no prizes.')}
     <div class="cf2-play">${go('/play','Toss the coin')}</div>
-    <figure class="cf2-brand">${shot('wall','CoinFlip posters on a wall')}<div>${item('icon','App icon')}${item('tote','Tote bag')}${item('cap','Cap')}</div><figcaption>Brand mockups, 3D</figcaption></figure>
+    <figure class="cf2-brand">${shot('v3-wall','CoinFlip posters on a wall')}<div>${item('icon','App icon')}${item('tote','Tote bag')}${item('cap','Cap')}</div><figcaption>Brand mockups, 3D</figcaption></figure>
     <div class="yh-case-note hl-note"><p>Made by Roman Oleksieienko: design 2024, rebuild 2026. Code written with Claude. Next.js, Three.js, Redis.</p><p>A design concept, not a real wallet. The coins, people and prices are examples.</p></div>
   </div>`;
 }
@@ -2448,7 +2450,7 @@ function renderMotion3DCase(mobile=false){
     ${text('Christmas and New Year','The same phone and QR code in snow, on a summer patio and under fireworks. The ice melts and freezes again in a loop.')}
     <div class="m3-g">${film(D+'ice.mp4',D+'ice.webp','A phone frozen in a block of ice slowly thaws')}${img(D+'snow','Phone and Christmas trees in the snow',3)}${img(D+'fireworks','Phone and a Christmas tree under fireworks',3)}<figure class="m3 is-toys" style="--w:6;--r:16/6">${['toy-USDT_a','toy-bow','toy-USDC_b','toy-USDT_c'].map(n=>`<img src="${D}${n}.webp" alt="" loading="lazy" decoding="async">`).join('')}</figure>${img(D+'thirteen','Chrome number 13 between two coins',3)}${img(D+'slot','A coin drops into a white slot',3)}${img(D+'dome','Coins under a glass dome',3)}${img(D+'piggy','White piggy bank with a coin',3)}</div>
     ${text('Homeletter and CoinFlip','A brand film that builds the letter h, and both brands on real objects.')}
-    <div class="m3-g">${film(H+'film.mp4',H+'poster-door.jpg','The Homeletter film')}${img(H+'door','Homeletter on a front door',2,'4/5')}${img(H+'seal','Homeletter wax seal',2,'4/5')}${img(H+'tote','Homeletter tote bag',2,'4/5')}${img(C+'m-phones-wide','CoinFlip on two phones',6)}${img(C+'m-coin-wide','CoinFlip coin',3)}${img(C+'m-wall-wide','CoinFlip posters on a wall',3)}</div>
+    <div class="m3-g">${film(H+'film.mp4',H+'poster-door.jpg','The Homeletter film')}${img(H+'door','Homeletter on a front door',2,'4/5')}${img(H+'seal','Homeletter wax seal',2,'4/5')}${img(H+'tote','Homeletter tote bag',2,'4/5')}${img(C+'m-v3-phones-wide','CoinFlip on two phones',6)}${img(C+'m-coin-wide','CoinFlip coin',3)}${img(C+'m-wall-wide','CoinFlip posters on a wall',3)}</div>
   </div>`;
 }
 
