@@ -9,7 +9,7 @@ CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 COURSES = [('Google UX Design Certificate', 'Coursera, 2023'), ("User Experience: The Beginner's Guide", 'Interaction Design Foundation, 2023'),
            ('UX Research &amp; Usability Testing', 'Interaction Design Foundation, 2023'), ('Foundations of Project Management', 'Google, 2023'),
            ('Webflow Masterclass', 'Flux Academy, 2022'), ('Responsive Web Design', 'freeCodeCamp, 2022')]
-SITE, FLIP = 'https://oleksieienko.com', 'https://coinflip-wallet.vercel.app'
+SITE, FLIP, HOME = 'https://oleksieienko.com', 'https://coinflip-wallet.vercel.app', 'https://homeletter.be'
 
 RECS = [
   ['He turns rough ideas into clean, on-brand UX/UI and creatives … I keep coming back to him for new projects and recommend him without hesitation.', 'Davide Cervetto, Co-founder, Superteam Italia'],
@@ -36,8 +36,8 @@ CV = {
     'Designed Telegram Mini Apps, one of which reached 20M+ users',
     'Designed a large onboarding flow, referral systems, SaaS dashboards, landing pages and marketing sites for the EU market'])],
   projects=[
-   ['Homeletter, 2026', 'A tool for finding a rental home in Belgium: it writes the letter for each home and tracks the answers. Product, design direction, brand and website. Code written with Claude. Working build, before the public launch.', ''],
-   ['CoinFlip, 2024 and 2026', 'A crypto wallet concept, rebuilt as a live web app with a 3D coin game, a note board and an admin page.', FLIP],
+   ['Homeletter, 2026', 'A tool for finding a rental home in Belgium: it writes the letter for each home and tracks the answers. Product, design direction, brand and website. Code written with Claude. Working build, before the public launch.', HOME],
+   ['CoinFlip, 2024 and 2026', 'A crypto wallet concept, rebuilt as a live web app for phone and desktop.', FLIP],
    ['Design Scout, 2026', 'A private library of 4,878 websites, collected automatically and sorted by subject, colour and style.', ''],
    ['Maison Vael, 2026', 'A concept fashion store: brand, art direction with AI photography, and a full Next.js storefront.', '']],
   skills=[
@@ -67,8 +67,8 @@ CV = {
     'Ontwierp Telegram Mini Apps, waarvan één 20M+ gebruikers bereikte',
     "Ontwierp een grote onboardingflow, referralsystemen, SaaS-dashboards, landingspagina's en marketingsites voor de EU-markt"])],
   projects=[
-   ['Homeletter, 2026', 'Een tool om een huurwoning in België te vinden: hij schrijft de brief voor elke woning en volgt de antwoorden op. Product, designrichting, merk en website. Code geschreven met Claude. Werkende versie, vóór de publieke lancering.', ''],
-   ['CoinFlip, 2024 en 2026', 'Een concept voor een cryptowallet, opnieuw gebouwd als live webapp met een 3D-muntspel, een notitiebord en een adminpagina.', FLIP],
+   ['Homeletter, 2026', 'Een tool om een huurwoning in België te vinden: hij schrijft de brief voor elke woning en volgt de antwoorden op. Product, designrichting, merk en website. Code geschreven met Claude. Werkende versie, vóór de publieke lancering.', HOME],
+   ['CoinFlip, 2024 en 2026', 'Een concept voor een cryptowallet, opnieuw gebouwd als live webapp voor telefoon en desktop.', FLIP],
    ['Design Scout, 2026', 'Een privébibliotheek van 4.878 websites, automatisch verzameld en gesorteerd op onderwerp, kleur en stijl.', ''],
    ['Maison Vael, 2026', 'Een conceptwinkel voor mode: merk, art direction met AI-fotografie en een volledige webshop in Next.js.', '']],
   skills=[
@@ -98,8 +98,8 @@ CV = {
     'Проектировал Telegram Mini Apps, аудитория одного из них 20M+ пользователей',
     'Делал большой онбординг, реферальные системы, SaaS-дашборды, лендинги и маркетинговые сайты для рынка ЕС'])],
   projects=[
-   ['Homeletter, 2026', 'Сервис для поиска аренды в Бельгии: пишет письмо для каждого жилья и следит за ответами. Продукт, направление дизайна, бренд и сайт. Код написан вместе с Claude. Рабочая версия, до публичного запуска.', ''],
-   ['CoinFlip, 2024 и 2026', 'Концепт криптокошелька, пересобранный в живое веб-приложение: 3D-игра с монетой, доска заметок и админка.', FLIP],
+   ['Homeletter, 2026', 'Сервис для поиска аренды в Бельгии: пишет письмо для каждого жилья и следит за ответами. Продукт, направление дизайна, бренд и сайт. Код написан вместе с Claude. Рабочая версия, до публичного запуска.', HOME],
+   ['CoinFlip, 2024 и 2026', 'Концепт криптокошелька, пересобранный в живое веб-приложение для телефона и компьютера.', FLIP],
    ['Design Scout, 2026', 'Закрытая библиотека из 4 878 сайтов, которая собирается автоматически и сортируется по теме, цвету и стилю.', ''],
    ['Maison Vael, 2026', 'Концепт магазина одежды: бренд, арт-дирекшн с AI-фотографией и полноценная витрина на Next.js.', '']],
   skills=[
