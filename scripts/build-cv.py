@@ -149,7 +149,7 @@ def page(lang, d):
 </head>
 <body><div class="resume">
 <header><h1>{d['name']}</h1><p class="title">{d['title']}</p>
-<p class="contact">{d['location']} &nbsp;|&nbsp; {d['badge']} &nbsp;|&nbsp; <a href="{SITE}">oleksieienko.com</a> &nbsp;|&nbsp; <a href="https://www.behance.net/7192871f">behance.net/7192871f</a><br><a href="mailto:contact@oleksieienko.com">contact@oleksieienko.com</a> &nbsp;|&nbsp; <a href="tel:+32471782348">+32 471 78 23 48</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/roman-oleksieienko-b03606228/">linkedin.com/in/roman-oleksieienko-b03606228</a> &nbsp;|&nbsp; <a href="https://t.me/olexmar">t.me/olexmar</a></p></header>
+<p class="contact">{d['location']} &nbsp;|&nbsp; {d['badge']} &nbsp;|&nbsp; <a href="{SITE}">oleksieienko.com</a> &nbsp;|&nbsp; <a href="https://www.behance.net/7192871f">behance.net/7192871f</a><br><a href="mailto:contact@oleksieienko.com">contact@oleksieienko.com</a> &nbsp;|&nbsp; <a href="tel:+32471782348">+32 471 78 23 48</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/roman-oleksieienko/">linkedin.com/in/roman-oleksieienko</a> &nbsp;|&nbsp; <a href="https://t.me/olexmar">t.me/olexmar</a></p></header>
 <main>
 {sec('summary', f"<p>{d['summary']}</p>" + stats)}{sec('experience', jobs)}{sec('projects', rows([(n, t + link(u)) for n, t, u in d['projects']]))}{sec('skills', rows(d['skills']))}{sec('languages', ul(d['languages']))}{sec('education', f'<h3>{e["inst"]}</h3><p>{e["major"]} | {e["date"]}</p>')}{sec('courses', ul(f'{a} — {b}' for a, b in COURSES))}{sec('recs', ''.join(f'<p class="rec" lang="en">"{q}"<br><span>{n}</span></p>' for q, n in RECS))}</main>
 </div></body></html>
