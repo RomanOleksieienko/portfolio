@@ -1257,7 +1257,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
         <div class="sb-row" data-project="nexa" onclick="showProj('nexa',this);trackEvent('project_open',{key:'nexa'})"><img class="sb-logo" src="images/nexa-logo.png" alt="">Nexa Agency</div>
         <div class="sb-label" data-i18n="common.projects">Projects</div>
         <div class="sb-row" data-project="wagmio" onclick="showProj('wagmio',this);trackEvent('project_open',{key:'wagmio'})"><img class="sb-logo" src="images/logos/wagmio.webp" alt="">Wagmio</div>
-        <div class="sb-row" data-project="coinflip" onclick="showProj('coinflip',this);trackEvent('project_open',{key:'coinflip'})"><img class="sb-logo" src="images/coinflip-logo.svg" alt="">CoinFlip</div>
+        <div class="sb-row" data-project="coinflip" onclick="showProj('coinflip',this);trackEvent('project_open',{key:'coinflip'})"><img class="sb-logo" src="images/coinflip-px.svg" alt="">CoinFlip</div>
         <div class="sb-row" data-project="warriors" onclick="showProj('warriors',this);trackEvent('project_open',{key:'warriors'})"><img class="sb-logo" src="images/logos/warriors.webp" alt="">Warriors Cats</div>
         <div class="sb-row" data-project="cherry" onclick="showProj('cherry',this);trackEvent('project_open',{key:'cherry'})"><img class="sb-logo" src="images/logos/cherry.webp" alt="">Cherry</div>
         <div class="sb-row" data-project="arctrade" onclick="showProj('arctrade',this);trackEvent('project_open',{key:'arctrade'})"><img class="sb-logo" src="images/logos/arctrade.svg" alt="">ARC.TRADE</div>
@@ -1778,7 +1778,7 @@ const PROJ_I18N={
     youhodler:{sub:'YouHodler Аргентина · Сайт, моушн и кампании',tags:['Веб-дизайн','Моушн','3D','Кампании']},
     nexa:{sub:'Агентство · 12+ продуктов · от джуна до лида',tags:['Продуктовый дизайн','20M+ пользователей','Web и Mobile','Бренд']},
     wagmio:{sub:'Крипто-образование · Web и App',tags:['Крипто','Айдентика','Web-приложение','Образование']},
-    coinflip:{sub:'Концепт крипто-кошелька · Сайт и приложение',tags:['Продуктовый дизайн','Веб-приложение','3D','Next.js']},
+    coinflip:{sub:'Крипто-кошелёк из квадратиков · Сайт и приложение',tags:['Продуктовый дизайн','Веб-приложение','Пиксель-арт','Next.js']},
     warriors:{sub:'Nexa Agency · Telegram Mini App, play-to-earn игра',tags:['Telegram Mini App','UI игры','Play-to-Earn','Web3']},
     cherry:{sub:'Nexa Agency · Telegram Mini App, награды токенами',tags:['Telegram Mini App','Дизайн токена','Геймификация','Web3']},
     arctrade:{sub:'Крипто-трейдинговая платформа · Next.js',tags:['Next.js','UI трейдинга','i18n и SEO','Дизайн-система']},
@@ -1791,7 +1791,7 @@ const PROJ_I18N={
     youhodler:{sub:'YouHodler Argentinië · Web, motion en campagnes',tags:['Webdesign','Motion','3D','Campagnes']},
     nexa:{sub:'Bureau · 12+ producten · van junior tot lead',tags:['Productdesign','20M+ gebruikers','Web & Mobile','Merk']},
     wagmio:{sub:'Crypto-educatie · Web & App',tags:['Crypto','Huisstijl','Webapp','Educatie']},
-    coinflip:{sub:'Concept voor een cryptowallet · Site en app',tags:['Productdesign','Webapp','3D','Next.js']},
+    coinflip:{sub:'Cryptowallet uit blokjes · Site en app',tags:['Productdesign','Webapp','Pixelart','Next.js']},
     warriors:{sub:'Nexa Agency · Telegram Mini App, play-to-earn game',tags:['Telegram Mini App','Game-UI','Play-to-earn','Web3']},
     cherry:{sub:'Nexa Agency · Telegram Mini App, tokenbeloningen',tags:['Telegram Mini App','Tokendesign','Gamification','Web3']},
     arctrade:{sub:'Crypto-tradingplatform · Next.js',tags:['Next.js','Trading-UI','i18n & SEO','Design system']},
@@ -2057,14 +2057,14 @@ const P = {
     screens:['screens/wagmio_brand.png']
   },
   coinflip:{
-    emoji:'🪙', bg:'linear-gradient(135deg,#7c2d12,#1c0a00)', logo:'images/coinflip-logo.svg',
+    emoji:'🪙', bg:'#ff9ed8', logo:'images/coinflip-px.svg',
     name:'CoinFlip', period:'2024 / 2026', role:'Product Designer & Builder',
-    sub:'Crypto wallet concept · Site and app',
-    desc:'A crypto wallet concept I designed in 2024 and rebuilt in 2026 as a live site: a working wallet for phone and desktop.',
-    tags:[['Product Design','to'],['Web App','tb'],['3D','tp'],['Next.js','tg']],
+    sub:'Crypto wallet made of squares · Site and app',
+    desc:'A personal project: an interactive crypto wallet in a pixel style. Brand, website and app, live and pressable.',
+    tags:[['Product Design','to'],['Web App','tb'],['Pixel Art','tp'],['Next.js','tg']],
     layout:'case', caseRenderer:'coinflip',
     link:{url:'https://coinflip-wallet.vercel.app', label:'Open live site ↗', note:'Design concept · example coins'},
-    screens:['screens/coinflip/v3-home.webp','screens/coinflip/v3-send.webp','screens/coinflip/v3-buy.webp']
+    screens:['screens/coinflip/px/site.webp','screens/coinflip/px/app-desk.webp','screens/coinflip/px/app-phones.webp']
   },
   warriors:{
     logo:'images/logos/warriors.webp', emoji:'🐱', bg:'linear-gradient(135deg,#3b1f6b,#1a0c3a)',
@@ -2409,31 +2409,37 @@ function renderWagmioCase(mobile=false){
 }
 
 function renderCoinflipCase(mobile=false){
-  const D='screens/coinflip/v3-';
-  const phone=(src,cap)=>`<figure class="hl-phone"><img src="${D}${src}.webp" width="804" height="1748" alt="CoinFlip wallet: ${cap}" loading="lazy" decoding="async"><figcaption>${cap}</figcaption></figure>`;
-  const shot=(src,alt,tall=true)=>`<img class="cf2-shot" src="screens/coinflip/m-${src}-${mobile&&tall?'tall':'wide'}.webp" ${mobile&&tall?'width="1080" height="1920"':'width="1920" height="1080"'} alt="${alt}, 3D render" loading="lazy" decoding="async">`;
-  const item=(src,alt)=>`<img src="screens/coinflip/m-${src}-tall.webp" width="1080" height="1920" alt="${alt}, 3D render" loading="lazy" decoding="async">`;
-  const wide=(src,alt,cap)=>`<figure class="hl-laptop"><div class="hl-screen"><img src="${D}${src}.webp" width="2160" height="1350" alt="${alt}" loading="lazy" decoding="async"></div><figcaption>${cap}</figcaption></figure>`;
+  const D='screens/coinflip/px/';
+  const film=(name,label,w=1440,h=900)=>`<figure class="promo cfx" data-films><video data-hl-film data-src="${D}${name}.mp4" poster="${D}${name}.webp" width="${w}" height="${h}" muted loop playsinline preload="none" aria-label="${label}, no sound"></video>${FILM_BUTTON('Play or pause the film')}</figure>`;
+  // a page of the site: computer and phone side by side, on a phone only the phone
+  const page=(name,label)=>mobile?film(name+'-m',label,810,1012):film(name,label);
   const text=(title,...p)=>`<section class="hl-text"><h3>${title}</h3>${p.map(x=>`<p>${x}</p>`).join('')}</section>`;
-  const go=(path,label)=>`<a class="cf2-go" href="https://coinflip-wallet.vercel.app${path}" target="_blank" rel="noopener">${label}</a>`;
   return `<div class="yh-case hl cf2${mobile?' yh-mobile-case':''}">
-    ${promoFilm(mobile,'coinflip','A coin is drawn, tossed, and every flip opens a CoinFlip screen')}
-    <section class="hl-intro">
-      <h2>I drew it in 2024. In 2026 I came back and built it.</h2>
-      ${problemSolution('CoinFlip was a set of Figma screens: a crypto wallet and its website. The screens showed how it should look. They could not show how it feels to use.','The same design is a live site. You can send, swap and buy with example coins, and drag along the price chart.','#ff5a00')}
-      ${go('/app','Try the wallet')}
-    </section>
-    ${shot('v3-phones','Two phones with the CoinFlip wallet')}
-    ${text('Coins you can turn.','Every coin in the wallet is live 3D, built in code from the 2024 design. Flick it and it spins.')}
-    ${shot('family','The six CoinFlip coins: Tether, Bitcoin, CoinFlip, Ethereum, USD Coin and Solana')}
-    <div class="hl-phones cf2-stage">${phone('coin','Bitcoin')}${phone('ethereum','Ethereum')}${phone('solana','Solana')}</div>
-    ${mobile?wide('site','The CoinFlip website, first screen','The grid from the design warms up as you move'):shot('desk','The CoinFlip website on a laptop, the wallet on a phone')}
-    ${siteFilm(mobile,'coinflip','coinflip-wallet.vercel.app','linear-gradient(160deg,#ff964f,#ff5a00)','The website from top to bottom')}
-    ${text('The balance answers you.','Buy, and the total goes up. Send, and it goes down. Every form says what is missing before you press the button: an address, an amount, or enough coins.')}
-    <div class="hl-phones cf2-stage">${phone('home','Home')}${phone('send','Send')}${phone('buy','Buy')}</div>
-    ${shot('coin','A copper coin with the CF monogram')}
-    <figure class="cf2-brand">${shot('v3-wall','CoinFlip posters on a wall')}<div>${item('icon','App icon')}${item('tote','Tote bag')}${item('cap','Cap')}</div><figcaption>Brand mockups, 3D</figcaption></figure>
-    <div class="yh-case-note hl-note"><p>Made by Roman Oleksieienko: design 2024, rebuild 2026. Code written with Claude. Next.js, Three.js, Redis.</p><p>A design concept, not a real wallet. The coins, people and prices are examples.</p></div>
+    ${promoFilm(mobile,'coinflip-px','The CoinFlip logo builds from one square, then coins, the website and the app')}
+    <section class="hl-intro"><h2>A crypto wallet made of squares</h2></section>
+    ${text('Why I made it','There was no client and no big problem to solve. I had a wish: an interactive wallet in a style that is only its own, with the moments in crypto done the way I would like to see them.','I chose one small thing, a square, and built everything from it: the logo, the coins, the charts, the buttons, five web pages and an app for phone and desktop.')}
+    ${text('The mark is a coin with a C.','It is turned just enough to show its edge. It sits on a grid of 11 by 12 squares, so it stays sharp at any size.')}
+    ${film('logo','The CoinFlip mark builds from one square and the name flips in',1440,810)}
+    ${text('The style is pixel art with dithering.','Dithering is an old trick from the first computer screens. There are only a few flat colours, and a fixed pattern of dots does the work of a gradient.')}
+    ${film('process','A smooth coin turns into squares, four colours and a dot pattern',1440,810)}
+    ${film('family','Fourteen pixel coins turn one after another',1440,720)}
+    ${text('Home: flip the coin, turn day into night.','The mountains are price lines and the sun is a coin. Press it, it turns over and the night comes.')}
+    ${page('site','The CoinFlip website')}
+    ${text('Coins: the page takes the colour of the coin.','Pick one of twelve. It flips, and its colour runs over the whole screen.')}
+    ${page('coins','The Coins page')}
+    ${text('Earn: a garden instead of a table.','Choose one, five or ten years and watch how high the coins grow.')}
+    ${page('earn','The Earn page')}
+    ${text('Card: freeze it and it starts to snow.','One button blocks the card. The evening town turns cold with it, so you cannot miss that it worked.')}
+    ${page('card','The Card page')}
+    ${text('Security: throw something at the shield.','Press the sky and a threat flies in. The shield stops it. Below is a short game about spotting scams.')}
+    ${page('security','The Security page')}
+    ${text('The app has one balance for phone and desktop.','Every form shows the result before you press.')}
+    ${mobile?film('app-m','The CoinFlip app on a phone',810,1012):film('app-desk','The CoinFlip app on a computer')+film('app-phones','Send, save and card on three phones')}
+    ${text('Ready for iPhone Duo.','The same app on the small outer screen and on the large inner one.')}
+    ${film('app-duo','The CoinFlip app on both screens of iPhone Duo')}
+    ${text('Everything moves for a reason.','Each small animation shows what the block is about.')}
+    ${film('a-widgets','Six small animations on the home page')}${film('a-steps','Five steps to start')}${film('a-whatif','Drag a price and see the whole wallet change')}${film('words','Send, Swap, Save, Spend: each letter flips like a coin',1440,810)}
+    <div class="yh-case-note hl-note"><p>Made by Roman Oleksieienko: first design 2024, rebuilt 2026. Code written with Claude. Next.js, Three.js, WebGL.</p><p>A design concept, not a real wallet. The coins, people and prices are examples.</p></div>
   </div>`;
 }
 
@@ -2595,7 +2601,7 @@ function openProjectDesktop(key){
 const DESK_CASES=[
   {key:'homeletter',video:'screens/homeletter/film-mobile',mp4Only:true,center:true,poster:'screens/homeletter/poster-name.jpg'},
   {key:'youhodler',video:'screens/films/promo-youhodler-wide',mp4Only:true,center:true,poster:'screens/films/promo-youhodler-wide.jpg'},
-  {key:'coinflip',video:'screens/films/promo-coinflip-wide',mp4Only:true,center:true,poster:'screens/films/promo-coinflip-wide.jpg'},
+  {key:'coinflip',video:'screens/films/promo-coinflip-px-wide',mp4Only:true,center:true,poster:'screens/films/promo-coinflip-px-wide.jpg'},
   {key:'maisonvael',video:'screens/films/promo-maisonvael-wide',mp4Only:true,center:true,poster:'screens/films/promo-maisonvael-wide.jpg'},
   {key:'designscout',video:'screens/films/promo-designscout-wide',mp4Only:true,center:true,poster:'screens/films/promo-designscout-wide.jpg'},
   {key:'arctrade',video:'screens/arctrade/live-motion',poster:'screens/arctrade/live-motion-poster.jpg'},
@@ -2827,7 +2833,7 @@ document.querySelectorAll('.di[role="button"]').forEach(item=>item.addEventListe
 const M_CARDS=[
   {key:'youhodler',video:'screens/films/promo-youhodler-square.mp4',img:'screens/films/promo-youhodler-square.jpg'},
   {key:'homeletter',video:'screens/homeletter/film-mobile.mp4',img:'screens/homeletter/poster-name.jpg'},
-  {key:'coinflip',video:'screens/films/promo-coinflip-square.mp4',img:'screens/films/promo-coinflip-square.jpg'},
+  {key:'coinflip',video:'screens/films/promo-coinflip-px-square.mp4',img:'screens/films/promo-coinflip-px-square.jpg'},
   {key:'maisonvael',video:'screens/films/promo-maisonvael-square.mp4',img:'screens/films/promo-maisonvael-square.jpg'},{key:'designscout',video:'screens/films/promo-designscout-square.mp4',img:'screens/films/promo-designscout-square.jpg'},
   {key:'arctrade',img:'screens/arctrade/platform.png'},{key:'wagmio',img:'screens/wagmio_hero-orbit-poster.jpg'}];
 const M_MORE=['nexa','motion3d','warriors','cherry'],M_ORDER=[...M_CARDS.map(c=>c.key),...M_MORE];
