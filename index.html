@@ -948,6 +948,11 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .hl-screen{border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(21,17,31,.1),0 30px 70px rgba(21,17,31,.16)}
 .hl-laptop{margin-bottom:96px!important}.hl-screen img,.hl-form img{width:100%;height:auto}
 .hl-form{border-radius:24px;margin:-48px 0 40px;overflow:hidden}
+.cf2 u{text-decoration:none;color:var(--u-ink,#15111F);font-weight:500;padding-bottom:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' shape-rendering='crispEdges' fill='%23ff7ac8'%3E%3Cpath d='M0 0h12v3H0zM0 3h3v3H0zM6 3h3v3H6z'/%3E%3C/svg%3E") repeat-x 0 100%/12px 6px}.yh-mobile-case.cf2 u{--u-ink:#fff}
+.cfx-row{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,2cqi,22px);border-radius:24px;padding:clamp(20px,3.4cqi,40px);background:var(--bg);margin-bottom:var(--v,72px)}.cfx-row figure,.cfx-desks figure{margin:0;min-width:0}.cfx-row img{display:block;width:100%;height:auto;border-radius:clamp(14px,2.2cqi,24px);box-shadow:0 0 0 4px #0b0a0c}
+.cf2 .cfx-row figcaption,.fc.cs .cf2 .cfx-row figcaption{margin-top:16px;color:var(--ink)!important;font-size:12.5px;line-height:1.35;text-align:left!important}.cfx-row b,.cfx-desks b{display:block;font-size:14.5px;font-weight:600;margin-bottom:2px}
+.cfx-desks{display:grid;grid-template-columns:1fr 1fr;gap:28px var(--g,24px);margin-bottom:var(--v,72px)}.cfx-desks img{display:block;width:100%;height:auto;border-radius:16px}.cf2 .cfx-desks figcaption,.fc.cs .cf2 .cfx-desks figcaption{margin-top:12px;font-size:13px;line-height:1.4;text-align:left!important}
+.yh-mobile-case .cfx-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:16px;padding:26px 22px 22px;scroll-padding:22px;margin-bottom:56px}.yh-mobile-case .cfx-row::-webkit-scrollbar{display:none}.yh-mobile-case .cfx-row figure{flex:0 0 62%;scroll-snap-align:start}.yh-mobile-case .cfx-row img{border-radius:26px}.yh-mobile-case .cfx-desks{grid-template-columns:1fr;gap:26px;margin-bottom:28px}
 .cf2-stage{background:linear-gradient(180deg,#ff964f,#ff6000);margin-bottom:96px}
 .cf2-shot{width:100%;height:auto;border-radius:24px;margin-bottom:96px;background:#0d0705}
 .fc.cs .cf2-brand,.cf2-brand{margin-bottom:72px}.cf2-brand .cf2-shot{margin-bottom:var(--hl-gap)}.cf2-brand>div{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--hl-gap)}.cf2-brand>div img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:20px}
@@ -1119,7 +1124,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 <link rel="stylesheet" href="guestbook/guestbook.css?v=4">
 </head>
 <body>
-<noscript><nav aria-label="Case studies"><a href="work/youhodler.html">YouHodler</a> <a href="work/nexa.html">Nexa Agency</a> <a href="work/warriors.html">Warriors Cats</a> <a href="work/cherry.html">Cherry</a> <a href="work/homeletter.html">Homeletter</a> <a href="work/coinflip.html">CoinFlip</a> <a href="work/maisonvael.html">Maison Vael</a> <a href="work/designscout.html">Design Scout</a> <a href="work/arctrade.html">ARC.TRADE</a> <a href="work/wagmio.html">Wagmio</a> <a href="work/motion3d.html">3D &amp; Motion</a> <a href="cv/roman-oleksieienko-cv-en.html">Resume</a></nav></noscript>
+<noscript><nav aria-label="Case studies"><a href="work/homeletter.html">Homeletter</a> <a href="work/coinflip.html">CoinFlip</a> <a href="work/designscout.html">Design Scout</a> <a href="work/maisonvael.html">Maison Vael</a> <a href="work/arctrade.html">ARC.TRADE</a> <a href="work/cherry.html">Cherry</a> <a href="work/warriors.html">Warriors Cats</a> <a href="work/motion3d.html">3D &amp; Motion</a> <a href="work/wagmio.html">Wagmio</a> <a href="work/youhodler.html">YouHodler</a> <a href="work/nexa.html">Nexa Agency</a> <a href="cv/roman-oleksieienko-cv-en.html">Resume</a></nav></noscript>
 <div id="desktop" data-theme="light">
 
 <!-- MENUBAR -->
@@ -1252,19 +1257,19 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
   <div class="wb" style="overflow:hidden;height:100%">
     <div class="finder-body">
       <div class="finder-sb">
-        <div class="sb-label" data-i18n="common.work">Work</div>
-        <div class="sb-row active" data-project="youhodler" onclick="showProj('youhodler',this);trackEvent('project_open',{key:'youhodler'})"><img class="sb-logo" src="images/youhodler-logo.svg" alt="">YouHodler</div>
-        <div class="sb-row" data-project="nexa" onclick="showProj('nexa',this);trackEvent('project_open',{key:'nexa'})"><img class="sb-logo" src="images/nexa-logo.png" alt="">Nexa Agency</div>
         <div class="sb-label" data-i18n="common.projects">Projects</div>
-        <div class="sb-row" data-project="wagmio" onclick="showProj('wagmio',this);trackEvent('project_open',{key:'wagmio'})"><img class="sb-logo" src="images/logos/wagmio.webp" alt="">Wagmio</div>
+        <div class="sb-row active" data-project="homeletter" onclick="showProj('homeletter',this);trackEvent('project_open',{key:'homeletter'})"><img class="sb-logo" src="screens/homeletter/icon.svg" alt="">Homeletter</div>
         <div class="sb-row" data-project="coinflip" onclick="showProj('coinflip',this);trackEvent('project_open',{key:'coinflip'})"><img class="sb-logo" src="images/coinflip-px.svg" alt="">CoinFlip</div>
-        <div class="sb-row" data-project="warriors" onclick="showProj('warriors',this);trackEvent('project_open',{key:'warriors'})"><img class="sb-logo" src="images/logos/warriors.webp" alt="">Warriors Cats</div>
-        <div class="sb-row" data-project="cherry" onclick="showProj('cherry',this);trackEvent('project_open',{key:'cherry'})"><img class="sb-logo" src="images/logos/cherry.webp" alt="">Cherry</div>
-        <div class="sb-row" data-project="arctrade" onclick="showProj('arctrade',this);trackEvent('project_open',{key:'arctrade'})"><img class="sb-logo" src="images/logos/arctrade.svg" alt="">ARC.TRADE</div>
-        <div class="sb-row" data-project="maisonvael" onclick="showProj('maisonvael',this);trackEvent('project_open',{key:'maisonvael'})"><img class="sb-logo" src="images/logos/maisonvael.webp" alt="">Maison Vael</div>
-        <div class="sb-row" data-project="homeletter" onclick="showProj('homeletter',this);trackEvent('project_open',{key:'homeletter'})"><img class="sb-logo" src="screens/homeletter/icon.svg" alt="">Homeletter</div>
         <div class="sb-row" data-project="designscout" onclick="showProj('designscout',this);trackEvent('project_open',{key:'designscout'})"><img class="sb-logo" src="images/logos/designscout.svg" alt="">Design Scout</div>
+        <div class="sb-row" data-project="maisonvael" onclick="showProj('maisonvael',this);trackEvent('project_open',{key:'maisonvael'})"><img class="sb-logo" src="images/logos/maisonvael.webp" alt="">Maison Vael</div>
+        <div class="sb-row" data-project="arctrade" onclick="showProj('arctrade',this);trackEvent('project_open',{key:'arctrade'})"><img class="sb-logo" src="images/logos/arctrade.svg" alt="">ARC.TRADE</div>
+        <div class="sb-row" data-project="cherry" onclick="showProj('cherry',this);trackEvent('project_open',{key:'cherry'})"><img class="sb-logo" src="images/logos/cherry.webp" alt="">Cherry</div>
+        <div class="sb-row" data-project="warriors" onclick="showProj('warriors',this);trackEvent('project_open',{key:'warriors'})"><img class="sb-logo" src="images/logos/warriors.webp" alt="">Warriors Cats</div>
         <div class="sb-row" data-project="motion3d" onclick="showProj('motion3d',this);trackEvent('project_open',{key:'motion3d'})"><img class="sb-logo" src="images/logos/motion3d.webp" alt="">3D &amp; Motion</div>
+        <div class="sb-row" data-project="wagmio" onclick="showProj('wagmio',this);trackEvent('project_open',{key:'wagmio'})"><img class="sb-logo" src="images/logos/wagmio.webp" alt="">Wagmio</div>
+        <div class="sb-label" data-i18n="common.work">Work</div>
+        <div class="sb-row" data-project="youhodler" onclick="showProj('youhodler',this);trackEvent('project_open',{key:'youhodler'})"><img class="sb-logo" src="images/youhodler-logo.svg" alt="">YouHodler</div>
+        <div class="sb-row" data-project="nexa" onclick="showProj('nexa',this);trackEvent('project_open',{key:'nexa'})"><img class="sb-logo" src="images/nexa-logo.png" alt="">Nexa Agency</div>
         <div class="sb-label" data-i18n="finder.sb.me">Me</div>
         <div class="sb-row" onclick="toggleWin('win-terminal')"><img src="icons/Terminal.svg"><span data-i18n="common.skills">Skills</span></div>
         <div class="sb-row" onclick="toggleWin('win-notes')"><img src="icons/Notes.svg"><span data-i18n="common.aboutMe">About Me</span></div>
@@ -1389,17 +1394,17 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
     </div>
     <div class="spotlight-results" id="spotlight-results">
       <button class="spotlight-result" type="button" data-search="projects selected work case studies" onclick="runSpotlight('window','win-finder')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="common.selectedWork">Selected Work</span><span class="spotlight-result-meta" data-i18n="spotlight.selectedWork.meta">Open all case studies</span></span></button>
+      <button class="spotlight-result" type="button" data-search="homeletter rental search belgium letter brand logo website browser extension 3d mockups" onclick="runSpotlight('project','homeletter')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Homeletter</span><span class="spotlight-result-meta" data-i18n="spotlight.homeletter.meta">Rental search · Product, brand & website</span></span></button>
+      <button class="spotlight-result" type="button" data-search="coinflip crypto wallet ios exchange" onclick="runSpotlight('project','coinflip')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">CoinFlip</span><span class="spotlight-result-meta" data-i18n="spotlight.coinflip.meta">Crypto wallet · site, app and game</span></span></button>
+      <button class="spotlight-result" type="button" data-search="design scout references library inspiration gallery screenshots scraper playwright saas node security" onclick="runSpotlight('project','designscout')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Design Scout</span><span class="spotlight-result-meta" data-i18n="spotlight.designscout.meta">Reference library · Product & engineering</span></span></button>
+      <button class="spotlight-result" type="button" data-search="maison vael fashion luxury e-commerce shop catalogue nextjs ai photography" onclick="runSpotlight('project','maisonvael')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Maison Vael</span><span class="spotlight-result-meta" data-i18n="spotlight.maisonvael.meta">Fashion e-commerce · Brand & front-end</span></span></button>
+      <button class="spotlight-result" type="button" data-search="arc.trade arctrade crypto trading platform nextjs" onclick="runSpotlight('project','arctrade')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">ARC.TRADE</span><span class="spotlight-result-meta" data-i18n="spotlight.arctrade.meta">Trading platform · Product & front-end</span></span></button>
+      <button class="spotlight-result" type="button" data-search="cherry telegram token rewards mini app" onclick="runSpotlight('project','cherry')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Cherry</span><span class="spotlight-result-meta" data-i18n="spotlight.cherry.meta">Telegram mini app · Token rewards</span></span></button>
+      <button class="spotlight-result" type="button" data-search="warriors cats telegram game play to earn" onclick="runSpotlight('project','warriors')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Warriors Cats</span><span class="spotlight-result-meta" data-i18n="spotlight.warriors.meta">Telegram game · Play-to-earn UI</span></span></button>
+      <button class="spotlight-result" type="button" data-search="3d motion blender coin logo neon animation" onclick="runSpotlight('project','motion3d')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">3D &amp; Motion</span><span class="spotlight-result-meta" data-i18n="spotlight.motion3d.meta">Personal practice · Blender</span></span></button>
+      <button class="spotlight-result" type="button" data-search="wagmio crypto brand interface" onclick="runSpotlight('project','wagmio')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Wagmio</span><span class="spotlight-result-meta" data-i18n="spotlight.wagmio.meta">Crypto education · UI/UX</span></span></button>
       <button class="spotlight-result" type="button" data-search="youhodler fintech crypto product" onclick="runSpotlight('project','youhodler')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">YouHodler</span><span class="spotlight-result-meta" data-i18n="spotlight.youhodler.meta">Fintech · Product design</span></span></button>
       <button class="spotlight-result" type="button" data-search="nexa agency experience product" onclick="runSpotlight('project','nexa')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Nexa Agency</span><span class="spotlight-result-meta" data-i18n="spotlight.nexa.meta">12+ products · Lead Product Designer</span></span></button>
-      <button class="spotlight-result" type="button" data-search="wagmio crypto brand interface" onclick="runSpotlight('project','wagmio')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Wagmio</span><span class="spotlight-result-meta" data-i18n="spotlight.wagmio.meta">Crypto education · UI/UX</span></span></button>
-      <button class="spotlight-result" type="button" data-search="coinflip crypto wallet ios exchange" onclick="runSpotlight('project','coinflip')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">CoinFlip</span><span class="spotlight-result-meta" data-i18n="spotlight.coinflip.meta">Crypto wallet · site, app and game</span></span></button>
-      <button class="spotlight-result" type="button" data-search="warriors cats telegram game play to earn" onclick="runSpotlight('project','warriors')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Warriors Cats</span><span class="spotlight-result-meta" data-i18n="spotlight.warriors.meta">Telegram game · Play-to-earn UI</span></span></button>
-      <button class="spotlight-result" type="button" data-search="cherry telegram token rewards mini app" onclick="runSpotlight('project','cherry')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Cherry</span><span class="spotlight-result-meta" data-i18n="spotlight.cherry.meta">Telegram mini app · Token rewards</span></span></button>
-      <button class="spotlight-result" type="button" data-search="arc.trade arctrade crypto trading platform nextjs" onclick="runSpotlight('project','arctrade')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">ARC.TRADE</span><span class="spotlight-result-meta" data-i18n="spotlight.arctrade.meta">Trading platform · Product & front-end</span></span></button>
-      <button class="spotlight-result" type="button" data-search="maison vael fashion luxury e-commerce shop catalogue nextjs ai photography" onclick="runSpotlight('project','maisonvael')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Maison Vael</span><span class="spotlight-result-meta" data-i18n="spotlight.maisonvael.meta">Fashion e-commerce · Brand & front-end</span></span></button>
-      <button class="spotlight-result" type="button" data-search="homeletter rental search belgium letter brand logo website browser extension 3d mockups" onclick="runSpotlight('project','homeletter')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Homeletter</span><span class="spotlight-result-meta" data-i18n="spotlight.homeletter.meta">Rental search · Product, brand & website</span></span></button>
-      <button class="spotlight-result" type="button" data-search="design scout references library inspiration gallery screenshots scraper playwright saas node security" onclick="runSpotlight('project','designscout')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Design Scout</span><span class="spotlight-result-meta" data-i18n="spotlight.designscout.meta">Reference library · Product & engineering</span></span></button>
-      <button class="spotlight-result" type="button" data-search="3d motion blender coin logo neon animation" onclick="runSpotlight('project','motion3d')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">3D &amp; Motion</span><span class="spotlight-result-meta" data-i18n="spotlight.motion3d.meta">Personal practice · Blender</span></span></button>
       <button class="spotlight-result" type="button" data-search="about roman biography notes" onclick="runSpotlight('window','win-notes')"><img src="icons/apps/notes.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="notes.aboutTitle">About Roman</span><span class="spotlight-result-meta" data-i18n="spotlight.about.meta">Background, principles and tools</span></span></button>
       <button class="spotlight-result" type="button" data-search="skills tools terminal figma code" onclick="runSpotlight('window','win-terminal')"><img src="icons/apps/terminal.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="common.skills">Skills</span><span class="spotlight-result-meta" data-i18n="spotlight.skills.meta">Design, code and daily stack</span></span></button>
       <button class="spotlight-result" type="button" data-search="contact email work together mail" onclick="runSpotlight('window','win-mail')"><img src="icons/apps/mail.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="common.contact">Contact</span><span class="spotlight-result-meta">contact@oleksieienko.com</span></span></button>
@@ -2414,31 +2419,48 @@ function renderCoinflipCase(mobile=false){
   // a page of the site: computer and phone side by side, on a phone only the phone
   const page=(name,label)=>mobile?film(name+'-m',label,810,1012):film(name,label);
   const text=(title,...p)=>`<section class="hl-text"><h3>${title}</h3>${p.map(x=>`<p>${x}</p>`).join('')}</section>`;
+  // five screens of the app in a row, each with one line about it
+  const phones=(bg,ink,...list)=>`<div class="cfx-row" style="--bg:${bg};--ink:${ink}">${list.map(([src,name,line])=>`<figure><img src="${D}app/phone-${src}.webp" width="560" height="1218" alt="CoinFlip app, ${name}" loading="lazy" decoding="async"><figcaption><b>${name}</b>${line}</figcaption></figure>`).join('')}</div>`;
+  const desks=(...list)=>`<div class="cfx-desks">${list.map(([src,name,line])=>`<figure><img src="${D}app/desk-${src}.webp" width="1440" height="900" alt="CoinFlip on a computer, ${name}" loading="lazy" decoding="async"><figcaption><b>${name}</b>${line}</figcaption></figure>`).join('')}</div>`;
   return `<div class="yh-case hl cf2${mobile?' yh-mobile-case':''}">
     ${promoFilm(mobile,'coinflip-px','The CoinFlip logo builds from one square, then coins, the website and the app')}
-    <section class="hl-intro"><h2>A crypto wallet made of squares</h2></section>
-    ${text('Why I made it','There was no client and no big problem to solve. I had a wish: an interactive wallet in a style that is only its own, with the moments in crypto done the way I would like to see them.','I chose one small thing, a square, and built everything from it: the logo, the coins, the charts, the buttons, five web pages and an app for phone and desktop.')}
-    ${text('The mark is a coin with a C.','It is turned just enough to show its edge. It sits on a grid of 11 by 12 squares, so it stays sharp at any size.')}
+    <section class="hl-intro"><h2>A crypto wallet made of squares</h2>
+      ${problemSolution('Many crypto wallets look alike: a dark screen, a list of coins, small grey numbers. You press a button and <u>it is hard to feel what happened</u>. There was no client here. I simply wanted to see some of these moments done another way.','An <u>interactive wallet in a style of its own</u>. Everything is made of one small square, and every action has an answer you can see: freeze the card and it starts to snow, save money and the picture fills in.','#d4218c')}
+    </section>
+    ${text('What I made.','This is my own project. I drew the first CoinFlip in 2024 and rebuilt it in 2026 from zero: <u>the brand, a website with five pages and a wallet app</u> for phone and computer.','The site is live. You can send, swap, buy, save, freeze the card, and <u>the balance changes after every step</u>. The coins are examples, so there is nothing to lose.')}
+    ${text('The mark is a coin with a C.','It is turned just enough to show its edge. It sits on <u>a grid of 11 by 12 squares</u> and has no curves, so it stays sharp in a browser tab and on a big screen.','In the film the mark grows the way it was drawn: one square, then a row, then the whole coin. After that the letters of the name flip in like coins.')}
     ${film('logo','The CoinFlip mark builds from one square and the name flips in',1440,810)}
-    ${text('The style is pixel art with dithering.','Dithering is an old trick from the first computer screens. There are only a few flat colours, and a fixed pattern of dots does the work of a gradient.')}
+    ${text('The style is pixel art with dithering.','Dithering is an old trick from the first computer screens. There are <u>only a few flat colours</u>, and a fixed pattern of dots does the work of a gradient. The film shows the four steps from a smooth coin to a pixel one.','I kept the old technique and gave it a modern layout: large flat blocks, a lot of air and a clean font for everything you need to read.')}
     ${film('process','A smooth coin turns into squares, four colours and a dot pattern',1440,810)}
+    ${text('One engine draws every coin.','Fourteen coins, <u>each in its own colours</u>. They are not pictures: code places every square, so a coin can turn, show its edge and catch the light at any size.')}
     ${film('family','Fourteen pixel coins turn one after another',1440,720)}
-    ${text('Home: flip the coin, turn day into night.','The mountains are price lines and the sun is a coin. Press it, it turns over and the night comes.')}
+    ${text('The website has five pages.','Each page opens with its own small world, and <u>each world shows what the page is about</u>. You can touch all of them.')}
+    ${text('Home: flip the coin, turn day into night.','The mountains are price lines and the sun is a coin. Press it, <u>it turns over and the night comes</u>. Below it the wallet itself works right on the page.')}
     ${page('site','The CoinFlip website')}
-    ${text('Coins: the page takes the colour of the coin.','Pick one of twelve. It flips, and its colour runs over the whole screen.')}
+    ${text('Coins: the page takes the colour of the coin.','Pick one of twelve. It flips, and <u>its colour runs over the whole screen</u>. The price, the change of the day and the market size stay in the same place, so coins are easy to compare.')}
     ${page('coins','The Coins page')}
-    ${text('Earn: a garden instead of a table.','Choose one, five or ten years and watch how high the coins grow.')}
+    ${text('Earn: a garden instead of a table.','Interest is hard to picture. Here you choose one, five or ten years and <u>watch how high the coins grow</u>. The sum above changes with the garden.')}
     ${page('earn','The Earn page')}
-    ${text('Card: freeze it and it starts to snow.','One button blocks the card. The evening town turns cold with it, so you cannot miss that it worked.')}
+    ${text('Card: freeze it and it starts to snow.','One button blocks the card. The evening town turns cold with it, so <u>you cannot miss that it worked</u>. Press again and the warm evening is back.')}
     ${page('card','The Card page')}
-    ${text('Security: throw something at the shield.','Press the sky and a threat flies in. The shield stops it. Below is a short game about spotting scams.')}
+    ${text('Security: throw something at the shield.','Press the sky and a threat flies in. <u>The shield stops it every time.</u> Below is a short game: four messages, and for each one you say if it is fine or a trap.')}
     ${page('security','The Security page')}
-    ${text('The app has one balance for phone and desktop.','Every form shows the result before you press.')}
-    ${mobile?film('app-m','The CoinFlip app on a phone',810,1012):film('app-desk','The CoinFlip app on a computer')+film('app-phones','Send, save and card on three phones')}
-    ${text('Ready for iPhone Duo.','The same app on the small outer screen and on the large inner one.')}
+    ${text('The app: fifteen screens, one balance.','The screens are not separate drawings. If you send a coin, <u>the balance, the chart and the history all change</u>. Send, swap and buy show the fee before you press.')}
+    ${mobile?film('app-m','The CoinFlip app on a phone',810,1012):film('app-phones','Send, save and card on three phones')+film('app-more','Market, earn and receive on three phones')}
+    ${text('Moving money.','Two coloured blocks, one for what goes out and one for what comes in. <u>The squares between them crumble</u> from one colour into the other. The slider is made of squares too, and each one is a part of your coins.')}
+    ${phones('#ff9526','#2b1000',['send','Send','Pick a person, the address fills in'],['sent','On its way','The coin itself confirms it'],['swap','Swap','Both sides change together'],['buy','Buy','The fee is inside the price'],['receive','Receive','A code in the colour of the coin'])}
+    ${text('Seeing money.','The balance is a skyline of squares. On the Assets screen <u>the size of a block is the share of your money</u>, so you see at once where most of it is.')}
+    ${phones('#ff9ed8','#33071f',['home','Home','Balance and four main actions'],['assets','Assets','A map of what you own'],['coin','One coin','The screen takes its colour'],['market','Market','What grows and what falls'],['activity','Activity','Every move, with filters'])}
+    ${text('Making plans.','A goal is a picture that fills in: <u>every dollar adds squares</u> to a plane or a laptop. Earn shows years ahead as a wall of blocks. Badges and a pixel pal reward careful habits.')}
+    ${phones('#6340d6','#ffffff',['plans','Plans','Save for a trip or a laptop'],['earn','Earn','What a few years could bring'],['card','Card','Choose the coin it pays with'],['collection','Collection','Badges and your pixel pal'],['more','More','All the doors in one place'])}
+    ${text('Three formats, one wallet.','<u>Phone: one task on one screen.</u> The menu and the main button are at the bottom, under the thumb.','<u>Computer: everything side by side.</u> The menu is on the left, the money is in the middle and the form is always open on the right. You never leave the page to send or swap.','<u>iPhone Duo: two screens in one device.</u> The outer screen is wide and low, so the main button stays in view and the rest scrolls. The inner screen gets more coins and bigger charts.')}
+    ${mobile?'':film('app-desk','The CoinFlip app on a computer')}
+    ${desks(['overview','Overview','The balance, today and the last move'],['assets','Assets','One square is 1% of your money'],['market','Market','A heat map and the full list'],['plans','Plans','Goals and small regular buys'],['earn','Earn','Move the years, see the sum'],['card','Card','Spending by group and a monthly limit'],['collection','Collection','Twelve badges to win'],['activity','Activity','Came in, went out, swapped'])}
     ${film('app-duo','The CoinFlip app on both screens of iPhone Duo')}
-    ${text('Everything moves for a reason.','Each small animation shows what the block is about.')}
-    ${film('a-widgets','Six small animations on the home page')}${film('a-steps','Five steps to start')}${film('a-whatif','Drag a price and see the whole wallet change')}${film('words','Send, Swap, Save, Spend: each letter flips like a coin',1440,810)}
+    ${text('Everything moves for a reason.','Each small animation <u>shows what the block is about</u>: a key turns, scales find their balance, two coins change places. If a visitor asks for less motion, the pictures stand still.')}
+    ${film('a-widgets','Six small animations on the home page')}
+    ${text('What if Bitcoin doubles?','Move one price and <u>the whole wallet answers</u>. Green when it grows, red when it falls.')}
+    ${film('a-whatif','Drag a price and see the whole wallet change')}${film('a-steps','Five steps to start')}${film('words','Send, Swap, Save, Spend: each letter flips like a coin',1440,810)}
     <div class="yh-case-note hl-note"><p>Made by Roman Oleksieienko: first design 2024, rebuilt 2026. Code written with Claude. Next.js, Three.js, WebGL.</p><p>A design concept, not a real wallet. The coins, people and prices are examples.</p></div>
   </div>`;
 }
@@ -2586,7 +2608,7 @@ function showProj(key, el){
   observeYouhodlerScrolls(finderContent);
   initYouhodlerLotties(finderContent);
 }
-showProj('youhodler', document.querySelector('.sb-row.active'));
+showProj('homeletter', document.querySelector('.sb-row.active'));
 
 function openProjectDesktop(key){
   const row=document.querySelector(`.sb-row[data-project="${key}"]`);
@@ -2600,11 +2622,14 @@ function openProjectDesktop(key){
 // ── DESKTOP CASE CARDS ────────────────────────────────
 const DESK_CASES=[
   {key:'homeletter',video:'screens/homeletter/film-mobile',mp4Only:true,center:true,poster:'screens/homeletter/poster-name.jpg'},
-  {key:'youhodler',video:'screens/films/promo-youhodler-wide',mp4Only:true,center:true,poster:'screens/films/promo-youhodler-wide.jpg'},
   {key:'coinflip',video:'screens/films/promo-coinflip-px-wide',mp4Only:true,center:true,poster:'screens/films/promo-coinflip-px-wide.jpg'},
-  {key:'maisonvael',video:'screens/films/promo-maisonvael-wide',mp4Only:true,center:true,poster:'screens/films/promo-maisonvael-wide.jpg'},
   {key:'designscout',video:'screens/films/promo-designscout-wide',mp4Only:true,center:true,poster:'screens/films/promo-designscout-wide.jpg'},
+  {key:'maisonvael',video:'screens/films/promo-maisonvael-wide',mp4Only:true,center:true,poster:'screens/films/promo-maisonvael-wide.jpg'},
   {key:'arctrade',video:'screens/arctrade/live-motion',poster:'screens/arctrade/live-motion-poster.jpg'},
+  {key:'cherry',img:'screens/cherry.png'},
+  {key:'warriors',img:'screens/warriors_cats.png'},
+  {key:'motion3d',video:'screens/3d/coin-loop',mp4Only:true,center:true,poster:'screens/coinflip/3d/coin-loop.webp'},
+  {key:'youhodler',video:'screens/films/promo-youhodler-wide',mp4Only:true,center:true,poster:'screens/films/promo-youhodler-wide.jpg'},
   {key:'wagmio',video:'screens/wagmio_hero-orbit',poster:'screens/wagmio_hero-orbit-poster.jpg'},
 ];
 const REDUCED=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -2831,12 +2856,17 @@ document.querySelectorAll('.di[role="button"]').forEach(item=>item.addEventListe
 // ── MOBILE (iOS Settings-style) ────────────────────────
 // The phone home: three big cards, four small ones, the rest as a list. The same order is used for "next project".
 const M_CARDS=[
-  {key:'youhodler',video:'screens/films/promo-youhodler-square.mp4',img:'screens/films/promo-youhodler-square.jpg'},
   {key:'homeletter',video:'screens/homeletter/film-mobile.mp4',img:'screens/homeletter/poster-name.jpg'},
   {key:'coinflip',video:'screens/films/promo-coinflip-px-square.mp4',img:'screens/films/promo-coinflip-px-square.jpg'},
-  {key:'maisonvael',video:'screens/films/promo-maisonvael-square.mp4',img:'screens/films/promo-maisonvael-square.jpg'},{key:'designscout',video:'screens/films/promo-designscout-square.mp4',img:'screens/films/promo-designscout-square.jpg'},
-  {key:'arctrade',img:'screens/arctrade/platform.png'},{key:'wagmio',img:'screens/wagmio_hero-orbit-poster.jpg'}];
-const M_MORE=['nexa','motion3d','warriors','cherry'],M_ORDER=[...M_CARDS.map(c=>c.key),...M_MORE];
+  {key:'designscout',video:'screens/films/promo-designscout-square.mp4',img:'screens/films/promo-designscout-square.jpg'},
+  {key:'maisonvael',video:'screens/films/promo-maisonvael-square.mp4',img:'screens/films/promo-maisonvael-square.jpg'},
+  {key:'arctrade',img:'screens/arctrade/platform.png'},
+  {key:'cherry',img:'screens/cherry.png'},
+  {key:'warriors',img:'screens/warriors_cats.png'},
+  {key:'motion3d',video:'screens/3d/coin-loop.mp4',img:'screens/coinflip/3d/coin-loop.webp'},
+  {key:'youhodler',video:'screens/films/promo-youhodler-square.mp4',img:'screens/films/promo-youhodler-square.jpg'},
+  {key:'wagmio',img:'screens/wagmio_hero-orbit-poster.jpg'}];
+const M_MORE=['nexa'],M_ORDER=[...M_CARDS.map(c=>c.key),...M_MORE];
 const mCover=key=>M_CARDS.find(c=>c.key===key)?.img||(key==='motion3d'&&'screens/coinflip/3d/coin-loop.webp')||P[key].mobileCover||P[key].screens?.[0]||P[key].logo||'';
 
 const SKILLS_DATA=[
