@@ -36,6 +36,13 @@
 {"@context":"https://schema.org","@type":"ProfilePage","url":"https://oleksieienko.com/","mainEntity":{"@type":"Person","name":"Roman Oleksieienko","alternateName":"Роман Олексиенко","url":"https://oleksieienko.com/","image":"https://oleksieienko.com/images/roman-lilac.jpg","jobTitle":"Product & UI Designer","description":"Product and UI designer with 5+ years in fintech, SaaS and Web3, based in Ghent, Belgium. Work permit for Belgium and the EU. Open to roles in Belgium and remote.","email":"mailto:contact@oleksieienko.com","worksFor":{"@type":"Organization","name":"YouHodler"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Odessa National Maritime University"},"address":{"@type":"PostalAddress","addressLocality":"Ghent","addressCountry":"BE"},"knowsLanguage":["en","nl","no","uk","ru"],"knowsAbout":["Product design","UI design","UX design","Web design","Design systems","Fintech","Cryptocurrency","Telegram Mini Apps","Motion design","3D","Figma","Webflow"],"sameAs":["https://www.linkedin.com/in/roman-oleksieienko/","https://t.me/olexmar","https://www.behance.net/romanoleksieienko"]}}
 </script>
 
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="wallpaper/wallpaper.css?v=12" as="style">
+<link rel="preload" href="guestbook/guestbook.css?v=4" as="style">
+<link rel="preload" href="track.js?v=2" as="script">
+<link rel="preload" href="guestbook/guestbook.js?v=2" as="script">
+<link rel="preload" href="wallpaper/designer.js?v=3" as="script">
+<link rel="preload" href="wallpaper/wallpaper.js?v=11" as="script">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&amp;family=Caveat:wght@500..700&amp;display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -1258,7 +1265,7 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 <section class="desk-work" aria-labelledby="desk-work-title">
   <div class="desk-work-head">
     <h2 id="desk-work-title" data-i18n="common.selectedWork">Selected Work</h2>
-    <button type="button" class="desk-link" onclick="openWin('win-finder')"><img src="icons/Folder.svg" alt=""><span data-i18n="common.allWork">All work</span></button>
+    <button type="button" class="desk-link" onclick="openWin('win-finder')"><img src="icons/Folder.webp" alt=""><span data-i18n="common.allWork">All work</span></button>
     <button type="button" class="desk-link" onclick="openWin('win-cv')"><img src="icons/document.png" alt=""><span>Resume</span></button>
     <button type="button" class="desk-arrow" data-dir="-1" aria-label="Previous projects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
     <button type="button" class="desk-arrow" data-dir="1" aria-label="Next projects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
@@ -1290,13 +1297,13 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
         <div class="sb-row" data-project="youhodler" onclick="showProj('youhodler',this);trackEvent('project_open',{key:'youhodler'})"><img class="sb-logo" src="images/youhodler-logo.svg" alt="">YouHodler</div>
         <div class="sb-row" data-project="nexa" onclick="showProj('nexa',this);trackEvent('project_open',{key:'nexa'})"><img class="sb-logo" src="images/nexa-logo.png" alt="">Nexa Agency</div>
         <div class="sb-label" data-i18n="finder.sb.me">Me</div>
-        <div class="sb-row" onclick="toggleWin('win-terminal')"><img src="icons/Terminal.svg"><span data-i18n="common.skills">Skills</span></div>
-        <div class="sb-row" onclick="toggleWin('win-notes')"><img src="icons/Notes.svg"><span data-i18n="common.aboutMe">About Me</span></div>
-        <div class="sb-row" onclick="toggleWin('win-mail')"><img src="icons/Mail.svg"><span data-i18n="common.contact">Contact</span></div>
+        <div class="sb-row" onclick="toggleWin('win-terminal')"><img src="icons/Terminal.webp"><span data-i18n="common.skills">Skills</span></div>
+        <div class="sb-row" onclick="toggleWin('win-notes')"><img src="icons/Notes.webp"><span data-i18n="common.aboutMe">About Me</span></div>
+        <div class="sb-row" onclick="toggleWin('win-mail')"><img src="icons/Mail.webp"><span data-i18n="common.contact">Contact</span></div>
         <div class="sb-row" onclick="toggleWin('win-cv')"><img src="icons/document.png">Resume</div>
-        <div class="sb-row" onclick="toggleWin('win-recs')"><img src="icons/Contacts.svg"><span data-i18n="rec.title">Recommendations</span></div>
-        <div class="sb-row" onclick="toggleWin('win-guestbook')"><img src="icons/apps/messages.svg"><span data-i18n="guestbook.title">Guestbook</span></div>
-        <div class="sb-row" onclick="toggleWin('win-game')"><img src="icons/game.png"><span data-i18n="game.title">Ghent night drive</span></div>
+        <div class="sb-row" onclick="toggleWin('win-recs')"><img src="icons/Contacts.webp"><span data-i18n="rec.title">Recommendations</span></div>
+        <div class="sb-row" onclick="toggleWin('win-guestbook')"><img src="icons/apps/messages.webp"><span data-i18n="guestbook.title">Guestbook</span></div>
+        <div class="sb-row" onclick="toggleWin('win-game')"><img src="icons/game.webp"><span data-i18n="game.title">Ghent night drive</span></div>
       </div>
       <div class="fc" id="fc"></div>
     </div>
@@ -1412,42 +1419,42 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
       <input class="spotlight-input" id="spotlight-input" type="search" data-i18n-attr="placeholder:spotlight.placeholder" placeholder="Search work, about or contact…" autocomplete="off" oninput="filterSpotlight(this.value)">
     </div>
     <div class="spotlight-results" id="spotlight-results">
-      <button class="spotlight-result" type="button" data-search="projects selected work case studies" onclick="runSpotlight('window','win-finder')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="common.selectedWork">Selected Work</span><span class="spotlight-result-meta" data-i18n="spotlight.selectedWork.meta">Open all case studies</span></span></button>
-      <button class="spotlight-result" type="button" data-search="homeletter rental search belgium letter brand logo website browser extension 3d mockups" onclick="runSpotlight('project','homeletter')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Homeletter</span><span class="spotlight-result-meta" data-i18n="spotlight.homeletter.meta">Rental search · Product, brand & website</span></span></button>
-      <button class="spotlight-result" type="button" data-search="coinflip crypto wallet ios exchange" onclick="runSpotlight('project','coinflip')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">CoinFlip</span><span class="spotlight-result-meta" data-i18n="spotlight.coinflip.meta">Crypto wallet · site, app and game</span></span></button>
-      <button class="spotlight-result" type="button" data-search="design scout references library inspiration gallery screenshots scraper playwright saas node security" onclick="runSpotlight('project','designscout')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Design Scout</span><span class="spotlight-result-meta" data-i18n="spotlight.designscout.meta">Reference library · Product & engineering</span></span></button>
-      <button class="spotlight-result" type="button" data-search="maison vael fashion luxury e-commerce shop catalogue nextjs ai photography" onclick="runSpotlight('project','maisonvael')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Maison Vael</span><span class="spotlight-result-meta" data-i18n="spotlight.maisonvael.meta">Fashion e-commerce · Brand & front-end</span></span></button>
-      <button class="spotlight-result" type="button" data-search="arc.trade arctrade crypto trading platform nextjs" onclick="runSpotlight('project','arctrade')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">ARC.TRADE</span><span class="spotlight-result-meta" data-i18n="spotlight.arctrade.meta">Trading platform · Product & front-end</span></span></button>
-      <button class="spotlight-result" type="button" data-search="cherry telegram token rewards mini app" onclick="runSpotlight('project','cherry')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Cherry</span><span class="spotlight-result-meta" data-i18n="spotlight.cherry.meta">Telegram mini app · Token rewards</span></span></button>
-      <button class="spotlight-result" type="button" data-search="warriors cats telegram game play to earn" onclick="runSpotlight('project','warriors')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Warriors Cats</span><span class="spotlight-result-meta" data-i18n="spotlight.warriors.meta">Telegram game · Play-to-earn UI</span></span></button>
-      <button class="spotlight-result" type="button" data-search="3d motion blender coin logo neon animation" onclick="runSpotlight('project','motion3d')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">3D &amp; Motion</span><span class="spotlight-result-meta" data-i18n="spotlight.motion3d.meta">Personal practice · Blender</span></span></button>
-      <button class="spotlight-result" type="button" data-search="wagmio crypto brand interface" onclick="runSpotlight('project','wagmio')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Wagmio</span><span class="spotlight-result-meta" data-i18n="spotlight.wagmio.meta">Crypto education · UI/UX</span></span></button>
-      <button class="spotlight-result" type="button" data-search="youhodler fintech crypto product" onclick="runSpotlight('project','youhodler')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">YouHodler</span><span class="spotlight-result-meta" data-i18n="spotlight.youhodler.meta">Fintech · Product design</span></span></button>
-      <button class="spotlight-result" type="button" data-search="nexa agency experience product" onclick="runSpotlight('project','nexa')"><img src="icons/Folder.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Nexa Agency</span><span class="spotlight-result-meta" data-i18n="spotlight.nexa.meta">12+ products · Lead Product Designer</span></span></button>
-      <button class="spotlight-result" type="button" data-search="about roman biography notes" onclick="runSpotlight('window','win-notes')"><img src="icons/apps/notes.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="notes.aboutTitle">About Roman</span><span class="spotlight-result-meta" data-i18n="spotlight.about.meta">Background, principles and tools</span></span></button>
-      <button class="spotlight-result" type="button" data-search="skills tools terminal figma code" onclick="runSpotlight('window','win-terminal')"><img src="icons/apps/terminal.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="common.skills">Skills</span><span class="spotlight-result-meta" data-i18n="spotlight.skills.meta">Design, code and daily stack</span></span></button>
-      <button class="spotlight-result" type="button" data-search="contact email work together mail" onclick="runSpotlight('window','win-mail')"><img src="icons/apps/mail.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="common.contact">Contact</span><span class="spotlight-result-meta">contact@oleksieienko.com</span></span></button>
+      <button class="spotlight-result" type="button" data-search="projects selected work case studies" onclick="runSpotlight('window','win-finder')"><img src="icons/Folder.webp" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="common.selectedWork">Selected Work</span><span class="spotlight-result-meta" data-i18n="spotlight.selectedWork.meta">Open all case studies</span></span></button>
+      <button class="spotlight-result" type="button" data-search="homeletter rental search belgium letter brand logo website browser extension 3d mockups" onclick="runSpotlight('project','homeletter')"><img src="icons/Folder.webp" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Homeletter</span><span class="spotlight-result-meta" data-i18n="spotlight.homeletter.meta">Rental search · Product, brand & website</span></span></button>
+      <button class="spotlight-result" type="button" data-search="coinflip crypto wallet ios exchange" onclick="runSpotlight('project','coinflip')"><img src="icons/Folder.webp" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">CoinFlip</span><span class="spotlight-result-meta" data-i18n="spotlight.coinflip.meta">Crypto wallet · site, app and game</span></span></button>
+      <button class="spotlight-result" type="button" data-search="design scout references library inspiration gallery screenshots scraper playwright saas node security" onclick="runSpotlight('project','designscout')"><img src="icons/Folder.webp" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Design Scout</span><span class="spotlight-result-meta" data-i18n="spotlight.designscout.meta">Reference library · Product & engineering</span></span></button>
+      <button class="spotlight-result" type="button" data-search="maison vael fashion luxury e-commerce shop catalogue nextjs ai photography" onclick="runSpotlight('project','maisonvael')"><img src="icons/Folder.webp" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Maison Vael</span><span class="spotlight-result-meta" data-i18n="spotlight.maisonvael.meta">Fashion e-commerce · Brand & front-end</span></span></button>
+      <button class="spotlight-result" type="button" data-search="arc.trade arctrade crypto trading platform nextjs" onclick="runSpotlight('project','arctrade')"><img src="icons/Folder.webp" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">ARC.TRADE</span><span class="spotlight-result-meta" data-i18n="spotlight.arctrade.meta">Trading platform · Product & front-end</span></span></button>
+      <button class="spotlight-result" type="button" data-search="cherry telegram token rewards mini app" onclick="runSpotlight('project','cherry')"><img src="icons/Folder.webp" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Cherry</span><span class="spotlight-result-meta" data-i18n="spotlight.cherry.meta">Telegram mini app · Token rewards</span></span></button>
+      <button class="spotlight-result" type="button" data-search="warriors cats telegram game play to earn" onclick="runSpotlight('project','warriors')"><img src="icons/Folder.webp" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Warriors Cats</span><span class="spotlight-result-meta" data-i18n="spotlight.warriors.meta">Telegram game · Play-to-earn UI</span></span></button>
+      <button class="spotlight-result" type="button" data-search="3d motion blender coin logo neon animation" onclick="runSpotlight('project','motion3d')"><img src="icons/Folder.webp" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">3D &amp; Motion</span><span class="spotlight-result-meta" data-i18n="spotlight.motion3d.meta">Personal practice · Blender</span></span></button>
+      <button class="spotlight-result" type="button" data-search="wagmio crypto brand interface" onclick="runSpotlight('project','wagmio')"><img src="icons/Folder.webp" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Wagmio</span><span class="spotlight-result-meta" data-i18n="spotlight.wagmio.meta">Crypto education · UI/UX</span></span></button>
+      <button class="spotlight-result" type="button" data-search="youhodler fintech crypto product" onclick="runSpotlight('project','youhodler')"><img src="icons/Folder.webp" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">YouHodler</span><span class="spotlight-result-meta" data-i18n="spotlight.youhodler.meta">Fintech · Product design</span></span></button>
+      <button class="spotlight-result" type="button" data-search="nexa agency experience product" onclick="runSpotlight('project','nexa')"><img src="icons/Folder.webp" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Nexa Agency</span><span class="spotlight-result-meta" data-i18n="spotlight.nexa.meta">12+ products · Lead Product Designer</span></span></button>
+      <button class="spotlight-result" type="button" data-search="about roman biography notes" onclick="runSpotlight('window','win-notes')"><img src="icons/apps/notes.webp" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="notes.aboutTitle">About Roman</span><span class="spotlight-result-meta" data-i18n="spotlight.about.meta">Background, principles and tools</span></span></button>
+      <button class="spotlight-result" type="button" data-search="skills tools terminal figma code" onclick="runSpotlight('window','win-terminal')"><img src="icons/apps/terminal.webp" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="common.skills">Skills</span><span class="spotlight-result-meta" data-i18n="spotlight.skills.meta">Design, code and daily stack</span></span></button>
+      <button class="spotlight-result" type="button" data-search="contact email work together mail" onclick="runSpotlight('window','win-mail')"><img src="icons/apps/mail.webp" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="common.contact">Contact</span><span class="spotlight-result-meta">contact@oleksieienko.com</span></span></button>
       <button class="spotlight-result" type="button" data-search="resume cv download experience pdf" onclick="runSpotlight('window','win-cv')"><img src="icons/document.png" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name">Resume</span><span class="spotlight-result-meta">Download CV · EN / NL / RU</span></span></button>
-      <button class="spotlight-result" type="button" data-search="recommendations references reviews linkedin рекомендации отзывы aanbevelingen" onclick="runSpotlight('window','win-recs')"><img src="icons/Contacts.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="rec.title">Recommendations</span><span class="spotlight-result-meta" data-i18n="rec.meta">What teammates say</span></span></button>
-      <button class="spotlight-result" type="button" data-search="guestbook comment leave a note message" onclick="runSpotlight('window','win-guestbook')"><img src="icons/apps/messages.svg" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="guestbook.title">Guestbook</span><span class="spotlight-result-meta" data-i18n="guestbook.spotlightMeta">Leave a public note</span></span></button>
-      <button class="spotlight-result" type="button" data-search="game play arcade car drive race ghent игра гонка spel" onclick="runSpotlight('window','win-game')"><img src="icons/game.png" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="game.title">Ghent night drive</span><span class="spotlight-result-meta" data-i18n="game.meta">Small arcade game</span></span></button>
+      <button class="spotlight-result" type="button" data-search="recommendations references reviews linkedin рекомендации отзывы aanbevelingen" onclick="runSpotlight('window','win-recs')"><img src="icons/Contacts.webp" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="rec.title">Recommendations</span><span class="spotlight-result-meta" data-i18n="rec.meta">What teammates say</span></span></button>
+      <button class="spotlight-result" type="button" data-search="guestbook comment leave a note message" onclick="runSpotlight('window','win-guestbook')"><img src="icons/apps/messages.webp" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="guestbook.title">Guestbook</span><span class="spotlight-result-meta" data-i18n="guestbook.spotlightMeta">Leave a public note</span></span></button>
+      <button class="spotlight-result" type="button" data-search="game play arcade car drive race ghent игра гонка spel" onclick="runSpotlight('window','win-game')"><img src="icons/game.webp" alt=""><span class="spotlight-result-copy"><span class="spotlight-result-name" data-i18n="game.title">Ghent night drive</span><span class="spotlight-result-meta" data-i18n="game.meta">Small arcade game</span></span></button>
       <div class="spotlight-empty" id="spotlight-empty" hidden data-i18n="spotlight.empty">Nothing found. Try “work”, “skills” or “contact”.</div>
     </div>
   </div>
 </div>
 
 <div id="dock">
-  <div class="di" role="img" aria-label="Figma" title="Figma"><img class="tech-app" src="icons/tools/figma-dock.png" alt=""><div class="di-tip" data-i18n="dock.figmaTip">Figma · product design</div></div>
+  <div class="di" role="img" aria-label="Figma" title="Figma"><img class="tech-app" src="icons/tools/figma-dock.webp" alt=""><div class="di-tip" data-i18n="dock.figmaTip">Figma · product design</div></div>
   <div class="di" role="img" aria-label="Webflow" title="Webflow"><img class="tech-app" src="icons/tools/webflow.png" alt=""><div class="di-tip" data-i18n="dock.webflowTip">Webflow · visual development</div></div>
-  <div class="di" role="img" aria-label="Framer" title="Framer"><img class="tech-app" src="icons/tools/framer.png" alt=""><div class="di-tip" data-i18n="dock.framerTip">Framer · websites & prototypes</div></div>
+  <div class="di" role="img" aria-label="Framer" title="Framer"><img class="tech-app" src="icons/tools/framer.webp" alt=""><div class="di-tip" data-i18n="dock.framerTip">Framer · websites & prototypes</div></div>
   <div class="di" role="img" aria-label="Adobe Photoshop" title="Adobe Photoshop"><img class="tech-app" src="icons/tools/photoshop.svg" alt=""><div class="di-tip" data-i18n="dock.psTip">Photoshop · image craft</div></div>
   <div class="di" role="img" aria-label="Adobe Illustrator" title="Adobe Illustrator"><img class="tech-app" src="icons/tools/illustrator.svg" alt=""><div class="di-tip" data-i18n="dock.aiTip">Illustrator · vector craft</div></div>
   <div class="di" role="img" aria-label="Procreate" title="Procreate"><img class="tech-app" src="icons/tools/procreate.png" alt=""><div class="di-tip" data-i18n="dock.procreateTip">Procreate · sketches</div></div>
   <div class="di" role="img" aria-label="Blender" title="Blender"><img class="tech-app" src="icons/tools/blender.png" alt=""><div class="di-tip" data-i18n="dock.blenderTip">Blender · 3D scenes</div></div>
   <div class="di" role="img" aria-label="Cinema 4D" title="Cinema 4D"><img class="tech-app" src="icons/tools/cinema4d.svg?v=2" alt=""><div class="di-tip" data-i18n="dock.c4dTip">Cinema 4D · 3D and motion</div></div>
   <div class="di" role="img" aria-label="FL Studio" title="FL Studio"><img class="tech-app" src="icons/tools/flstudio.png" alt=""><div class="di-tip" data-i18n="dock.flTip">FL Studio · music</div></div>
-  <div class="di" role="img" aria-label="Claude" title="Claude"><img class="tech-app" src="icons/tools/claude-dock.png" alt=""><div class="di-tip" data-i18n="dock.claudeTip">Claude · AI collaborator</div></div>
-  <div class="di" role="img" aria-label="Codex" title="Codex"><img class="tech-app" src="icons/tools/codex-dock.png" alt=""><div class="di-tip" data-i18n="dock.codexTip">Codex · product engineering</div></div>
+  <div class="di" role="img" aria-label="Claude" title="Claude"><img class="tech-app" src="icons/tools/claude-dock.webp" alt=""><div class="di-tip" data-i18n="dock.claudeTip">Claude · AI collaborator</div></div>
+  <div class="di" role="img" aria-label="Codex" title="Codex"><img class="tech-app" src="icons/tools/codex-dock.webp" alt=""><div class="di-tip" data-i18n="dock.codexTip">Codex · product engineering</div></div>
   <div class="di" role="img" aria-label="Gemini" title="Gemini"><img class="tech-app" src="icons/tools/gemini.svg" alt=""><div class="di-tip" data-i18n="dock.geminiTip">Gemini · AI collaborator</div></div>
 </div>
 
@@ -1522,15 +1529,15 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
           <div class="ios-group-label" data-i18n="common.about">About</div>
           <div class="ios-group">
             <button type="button" class="ios-row tappable" onclick="openMobileDetail('skills')">
-              <img class="ios-row-icon-img" src="icons/apps/terminal.svg" alt="">
+              <img class="ios-row-icon-img" src="icons/apps/terminal.webp" alt="">
               <span class="ios-row-label" data-i18n="common.skills">Skills</span><span class="ios-chev" aria-hidden="true"></span>
             </button>
             <button type="button" class="ios-row tappable" onclick="openMobileDetail('about')">
-              <img class="ios-row-icon-img" src="icons/apps/notes.svg" alt="">
+              <img class="ios-row-icon-img" src="icons/apps/notes.webp" alt="">
               <span class="ios-row-label" data-i18n="common.aboutMe">About Me</span><span class="ios-chev" aria-hidden="true"></span>
             </button>
             <button type="button" class="ios-row tappable" onclick="openMobileDetail('contact')">
-              <img class="ios-row-icon-img" src="icons/apps/mail.svg" alt="">
+              <img class="ios-row-icon-img" src="icons/apps/mail.webp" alt="">
               <span class="ios-row-label" data-i18n="common.contact">Contact</span><span class="ios-chev" aria-hidden="true"></span>
             </button>
             <button type="button" class="ios-row tappable" onclick="openMobileDetail('resume')">
@@ -1538,11 +1545,11 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
               <span class="ios-row-label">Resume</span><span class="ios-chev" aria-hidden="true"></span>
             </button>
             <button type="button" class="ios-row tappable" onclick="openMobileDetail('recs')">
-              <img class="ios-row-icon-img" src="icons/Contacts.svg" alt="">
+              <img class="ios-row-icon-img" src="icons/Contacts.webp" alt="">
               <span class="ios-row-label" data-i18n="rec.title">Recommendations</span><span class="ios-chev" aria-hidden="true"></span>
             </button>
             <button type="button" class="ios-row tappable" onclick="openMobileDetail('guestbook')">
-              <img class="ios-row-icon-img" src="icons/apps/messages.svg" alt="">
+              <img class="ios-row-icon-img" src="icons/apps/messages.webp" alt="">
               <span class="ios-row-label" data-i18n="guestbook.title">Guestbook</span><span class="ios-chev" aria-hidden="true"></span>
             </button>
           </div>
@@ -1579,7 +1586,6 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
   </div>
 
 <div id="game-m" hidden></div>
-<script src="animations/vendor/lottie.min.js"></script>
 <script src="track.js?v=2"></script>
 <script src="guestbook/guestbook.js?v=2"></script>
 <script>
@@ -1636,7 +1642,7 @@ const I18N={
     'contact.mailAvailability':'Open to freelance & full-time','contact.mailFrom':'From: Roman · Product Designer','contact.mailSubject':"Let's work together 👋",
     'contact.write':'Write to me','contact.sent':'Sent','contact.mailTitle':'Mail — Contact','contact.availabilityLabel':'Availability',
     'spotlight.placeholder':'Search work, about or contact…','spotlight.empty':'Nothing found. Try "work", "skills" or "contact".',
-    'spotlight.selectedWork.meta':'Open all case studies','spotlight.about.meta':'Background, principles and tools','spotlight.skills.meta':'Design, code and daily stack',
+    'spotlight.selectedWork.meta':'Open all case studies','spotlight.coinflip.meta':'Crypto wallet · site, app and game','spotlight.cherry.meta':'Telegram mini app · Token rewards','spotlight.warriors.meta':'Telegram game · Play-to-earn UI','spotlight.about.meta':'Background, principles and tools','spotlight.skills.meta':'Design, code and daily stack',
     'spotlight.youhodler.meta':'Fintech · Product design','spotlight.nexa.meta':'12+ products · Lead Product Designer',
     'spotlight.wagmio.meta':'Crypto education · UI/UX','spotlight.arctrade.meta':'Trading platform · Product & front-end','spotlight.maisonvael.meta':'Fashion e-commerce · Brand & front-end','spotlight.homeletter.meta':'Rental search · Product, brand & website','spotlight.designscout.meta':'Reference library · Product & engineering',
     'spotlight.motion3d.meta':'Coins, campaigns, mockups',
@@ -1706,7 +1712,7 @@ const I18N={
     'contact.mailAvailability':'Открыт к фрилансу и full-time','contact.mailFrom':'От: Роман · Продуктовый дизайнер','contact.mailSubject':'Давай поработаем вместе 👋',
     'contact.write':'Написать','contact.sent':'Отправленные','contact.mailTitle':'Почта — Контакты','contact.availabilityLabel':'Доступность',
     'spotlight.placeholder':'Поиск по работам, обо мне или контактам…','spotlight.empty':'Ничего не найдено. Попробуйте «работы», «навыки» или «контакты».',
-    'spotlight.selectedWork.meta':'Открыть все кейсы','spotlight.about.meta':'Бэкграунд, принципы и инструменты','spotlight.skills.meta':'Дизайн, код и рабочий стек',
+    'spotlight.selectedWork.meta':'Открыть все кейсы','spotlight.coinflip.meta':'Криптокошелёк · сайт, приложение и игра','spotlight.cherry.meta':'Мини-приложение в Telegram · Награды токенами','spotlight.warriors.meta':'Игра в Telegram · Интерфейс play-to-earn','spotlight.about.meta':'Бэкграунд, принципы и инструменты','spotlight.skills.meta':'Дизайн, код и рабочий стек',
     'spotlight.youhodler.meta':'Финтех · Продуктовый дизайн','spotlight.nexa.meta':'12+ продуктов · Lead Product Designer',
     'spotlight.wagmio.meta':'Крипто-образование · UI/UX','spotlight.arctrade.meta':'Трейдинг-платформа · Продукт и фронтенд','spotlight.maisonvael.meta':'Fashion e-commerce · Бренд и фронтенд','spotlight.homeletter.meta':'Поиск аренды · Продукт, бренд и сайт','spotlight.designscout.meta':'Библиотека референсов · Продукт и разработка',
     'spotlight.motion3d.meta':'Монеты, кампании, мокапы',
@@ -1778,7 +1784,7 @@ const I18N={
     'spotlight.placeholder':'Zoek werk, over mij of contact…','spotlight.empty':'Niets gevonden. Probeer "werk", "vaardigheden" of "contact".',
     'spotlight.selectedWork.meta':'Bekijk alle cases','spotlight.about.meta':'Achtergrond, principes en tools','spotlight.skills.meta':'Design, code en dagelijkse tools',
     'spotlight.youhodler.meta':'Fintech · Productdesign','spotlight.nexa.meta':'12+ producten · Lead Product Designer',
-    'spotlight.wagmio.meta':'Crypto-educatie · UI/UX','spotlight.arctrade.meta':'Tradingplatform · Product & front-end','spotlight.maisonvael.meta':'Mode-e-commerce · Merk & front-end','spotlight.homeletter.meta':'Huurwoningen zoeken · Product, merk & website','spotlight.designscout.meta':'Referentiebibliotheek · Product & engineering',
+    'spotlight.wagmio.meta':'Crypto-educatie · UI/UX','spotlight.arctrade.meta':'Tradingplatform · Product & front-end','spotlight.maisonvael.meta':'Mode-e-commerce · Merk & front-end','spotlight.homeletter.meta':'Huurwoningen zoeken · Product, merk & website','spotlight.designscout.meta':'Referentiebibliotheek · Product & engineering','spotlight.coinflip.meta':'Cryptowallet · site, app en game','spotlight.cherry.meta':'Telegram-mini-app · Tokenbeloningen','spotlight.warriors.meta':'Telegram-game · Play-to-earn-UI',
     'spotlight.motion3d.meta':'Munten, campagnes, mock-ups',
     'mobile.home.available':'Beschikbaar','mobile.home.statYears':'Jaar','mobile.home.statProducts':'Producten','mobile.home.statUsers':'Gebruikers',
     'mobile.home.whatIDesign':'Wat ik ontwerp','mobile.home.whatIDesignBody':'Van discovery en productflows tot verfijnde UI, prototypes, design systems en overdracht naar engineering.',
@@ -1892,7 +1898,7 @@ function applyAppearanceLang(){
 }
 function applyLangDynamic(){
   applyWeatherLang();applyMusicLang();applyAppearanceLang();
-  if(typeof renderDeskCases==='function'){renderDeskCases();playDeskVideos()}
+  if(typeof renderDeskCases==='function')renderDeskCases()
   const activeRow=document.querySelector('.sb-row.active[data-project]');
   if(activeRow) showProj(activeRow.dataset.project, activeRow);
   renderMobileHome();
@@ -2097,7 +2103,7 @@ const P = {
     desc:'UI design for Warriors Cats — a Telegram mini-app PvP game where players battle cats to earn coins. Battle arenas, character selection, leaderboards, airdrop screens, and reward flows optimized for Telegram WebApp.',
     tags:[['Telegram Mini App','tp'],['Game UI','tpk'],['Play-to-Earn','ty'],['Web3','tb']],
     layout:'wide', caseRenderer:'warriors',
-    screens:['screens/warriors_cats.png','screens/warriors_cats2.png','screens/cat_2.png','screens/cat_3.png']
+    screens:['screens/warriors_cats.webp','screens/warriors_cats2.png','screens/cat_2.png','screens/cat_3.png']
   },
   cherry:{
     logo:'images/logos/cherry.webp', emoji:'🍒', bg:'linear-gradient(135deg,#7f1d1d,#3d0808)',
@@ -2106,7 +2112,7 @@ const P = {
     desc:'Designed Cherry — a Telegram mini-app where users earn CHERRY tokens through tasks, referrals, and Telegram Premium bonuses. Dark pink brand, gamified reward flows, wallet connect, leaderboard, and invite screens.',
     tags:[['Telegram Mini App','tpk'],['Token Design','to'],['Gamification','tp'],['Web3','tb']],
     layout:'wide', caseRenderer:'cherry',
-    screens:['screens/cherry.png','screens/cherry2.png','screens/cherry_3.png','screens/cherry_4.png']
+    screens:['screens/cherry.webp','screens/cherry2.png','screens/cherry_3.png','screens/cherry_4.png']
   },
   arctrade:{
     logo:'images/logos/arctrade.svg', emoji:'📈', bg:'linear-gradient(135deg,#831843,#1a0510)',
@@ -2556,7 +2562,7 @@ function renderWarriorsCase(mobile=false){
     <section class="yh-story yh-story-intro"><h3>A PvP cat-battler built for the Telegram WebApp frame</h3></section>
     ${problemSolution('The whole game has to work inside Telegram, under its own header bar and in a low, narrow window.','One tab bar at the bottom holds Friends, Tasks, Play, Rating and AirDrop, so every part of the game is one tap away.','#ffb020')}
     
-    ${capture('screens/warriors_cats.png','Farm → Battle → Victory','Coin/TON balance, PVP loading, reward screen')}
+    ${capture('screens/warriors_cats.webp','Farm → Battle → Victory','Coin/TON balance, PVP loading, reward screen')}
     <section class="yh-story">
       <h3>Farming, then a fight, then a number that goes up</h3>
       <p>The loop is short on purpose: check your farming balance and TON balance, tap Play, sit through a short "Beat the cats and get coins" loading screen, then land on a victory card that stacks your collected coins directly against your opponent's — a simple win state built to be screenshotted and shared back into the chat.</p>
@@ -2575,7 +2581,7 @@ function renderCherryCase(mobile=false){
     <section class="yh-story yh-story-intro"><h3>A Telegram mini-app built around one number: your CHERRY score</h3></section>
     ${problemSolution('People earn CHERRY for tasks, for inviting friends and for having Telegram Premium. That could easily become three reward systems to explain.','One score and one list of tasks. The number stays visible and climbs, and a pink cherry stands for the brand.','#ff5c93')}
     
-    ${capture('screens/cherry.png','Home · Premium · Invite','Score, tasks list, Premium bonus, referral list')}
+    ${capture('screens/cherry.webp','Home · Premium · Invite','Score, tasks list, Premium bonus, referral list')}
     <section class="yh-story">
       <h3>Every earning path funnels into the same task list</h3>
       <p>Connecting a wallet, subscribing to the Telegram channel, holding Telegram Premium, and inviting friends are all just rows in one Tasks list, each with its own CHERRY reward attached — so the product never needs to explain three different reward systems, only one.</p>
@@ -2594,7 +2600,11 @@ const CASE_RENDERERS={
 
 let yhScrollObserver=null;
 function initYouhodlerLotties(scope=document){
-  if(!window.lottie||!scope)return;
+  if(!scope?.querySelector('[data-yh-lottie]'))return;
+  if(!window.lottie){ // the player is heavy and only one case needs it
+    if(!document.getElementById('lottie-js'))document.head.append(Object.assign(document.createElement('script'),{id:'lottie-js',src:'animations/vendor/lottie.min.js',onload:()=>initYouhodlerLotties()}));
+    return;
+  }
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   scope.querySelectorAll('[data-yh-lottie]:not([data-yh-lottie-ready])').forEach(container=>{
     container.setAttribute('data-yh-lottie-ready','');
@@ -2693,8 +2703,8 @@ const DESK_CASES=[
   {key:'designscout',video:'screens/films/promo-designscout-wide',mp4Only:true,center:true,poster:'screens/films/promo-designscout-wide.jpg'},
   {key:'maisonvael',video:'screens/films/promo-maisonvael-wide',mp4Only:true,center:true,poster:'screens/films/promo-maisonvael-wide.jpg'},
   {key:'arctrade',video:'screens/arctrade/live-motion',poster:'screens/arctrade/live-motion-poster.jpg'},
-  {key:'cherry',img:'screens/cherry.png'},
-  {key:'warriors',img:'screens/warriors_cats.png'},
+  {key:'cherry',img:'screens/cherry.webp'},
+  {key:'warriors',img:'screens/warriors_cats.webp'},
   {key:'motion3d',video:'screens/3d/coin-loop',mp4Only:true,center:true,poster:'screens/coinflip/3d/coin-loop.webp'},
   {key:'youhodler',video:'screens/films/promo-youhodler-wide',mp4Only:true,center:true,poster:'screens/films/promo-youhodler-wide.jpg'},
   {key:'wagmio',video:'screens/wagmio_hero-orbit',poster:'screens/wagmio_hero-orbit-poster.jpg'},
@@ -2718,10 +2728,12 @@ function renderDeskCases(){
   if(REDUCED.matches)return;
   const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.2});
   // the card films run slower than in the cases: the first screen should stay calm
-  box.querySelectorAll('video').forEach(v=>{v.defaultPlaybackRate=v.playbackRate=.7;io.observe(v)});
+  box.querySelectorAll('video').forEach(v=>{v.defaultPlaybackRate=v.playbackRate=.7});
+  // only the cards on screen play, and only after the page itself has arrived
+  const start=()=>box.querySelectorAll('video').forEach(v=>io.observe(v));
+  document.readyState==='complete'?start():addEventListener('load',start,{once:true});
 }
 renderDeskCases();
-function playDeskVideos(){if(REDUCED.matches)return;document.querySelectorAll('.desk-case video').forEach(v=>v.play().catch(()=>{}))}
 
 // ── REMINDERS TOGGLE ──────────────────────────────────
 function toggle(item){
@@ -2851,7 +2863,7 @@ let trashFull=false;
 function emptyTrash(e){
   const ic=document.getElementById('trash-ic');
   trashFull=!trashFull;
-  ic.src=trashFull?'icons/apps/trash-full.svg':'icons/apps/trash-empty.svg';
+  ic.src=trashFull?'icons/apps/trash-full.webp':'icons/apps/trash-empty.webp';
 }
 
 // ── UI SOUNDS — tiny synthesized macOS-style clicks/pops (no bundled audio assets, no licensing) ──
@@ -2928,8 +2940,8 @@ const M_CARDS=[
   {key:'designscout',video:'screens/films/promo-designscout-square.mp4',img:'screens/films/promo-designscout-square.jpg'},
   {key:'maisonvael',video:'screens/films/promo-maisonvael-square.mp4',img:'screens/films/promo-maisonvael-square.jpg'},
   {key:'arctrade',img:'screens/arctrade/platform.png'},
-  {key:'cherry',img:'screens/cherry.png'},
-  {key:'warriors',img:'screens/warriors_cats.png'},
+  {key:'cherry',img:'screens/cherry.webp'},
+  {key:'warriors',img:'screens/warriors_cats.webp'},
   {key:'motion3d',video:'screens/3d/coin-loop.mp4',img:'screens/coinflip/3d/coin-loop.webp'},
   {key:'youhodler',video:'screens/films/promo-youhodler-square.mp4',img:'screens/films/promo-youhodler-square.jpg'},
   {key:'wagmio',img:'screens/wagmio_hero-orbit-poster.jpg'}];
@@ -3666,6 +3678,7 @@ function removeRemoteCursor(id){
 function connectLiveCursors(){
   if(window.matchMedia('(max-width:900px)').matches)return;
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(document.hidden||liveSocket)return;
   let ws;
   try{ws=new WebSocket(LIVE_API.replace(/^http/,'ws')+'/ws')}catch(e){return}
   liveSocket=ws;
@@ -3676,17 +3689,27 @@ function connectLiveCursors(){
     else if(data.type==='move')renderRemoteCursor(data);
     else if(data.type==='leave')removeRemoteCursor(data.id);
   });
-  ws.addEventListener('close',()=>{setPresence(false,null);if(liveSocket===ws)setTimeout(connectLiveCursors,5000)});
+  ws.addEventListener('close',()=>{
+    if(liveSocket!==ws)return;
+    liveSocket=null;setPresence(false,null);Object.keys(liveCursorEls).forEach(removeRemoteCursor);
+    if(!document.hidden)setTimeout(connectLiveCursors,5000);
+  });
   ws.addEventListener('error',()=>{try{ws.close()}catch(e){}});
-  let lastSent=0;
-  document.addEventListener('mousemove',e=>{
-    const now=performance.now();
-    if(now-lastSent<45)return;
-    lastSent=now;
-    if(!liveSocket||liveSocket.readyState!==1)return;
-    liveSocket.send(JSON.stringify({type:'move',x:e.clientX/window.innerWidth,y:e.clientY/window.innerHeight}));
-  },{passive:true});
 }
+let lastSent=0;
+document.addEventListener('mousemove',e=>{
+  const now=performance.now();
+  if(now-lastSent<45)return;
+  lastSent=now;
+  if(!liveSocket||liveSocket.readyState!==1)return;
+  liveSocket.send(JSON.stringify({type:'move',x:e.clientX/window.innerWidth,y:e.clientY/window.innerHeight}));
+},{passive:true});
+// a tab left open in the background leaves the room after a minute and comes back when it is looked at
+let liveAway=0;
+document.addEventListener('visibilitychange',()=>{
+  clearTimeout(liveAway);
+  if(document.hidden)liveAway=setTimeout(()=>liveSocket?.close(),60000);else connectLiveCursors();
+});
 
 if(matchMedia('(max-width:900px)').matches)loadGuestbook();else mountGuestbook(document.getElementById('gb-host'),'');
 connectLiveCursors();

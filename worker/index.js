@@ -28,7 +28,7 @@ export class CursorRoom {
   }
 
   async fetch(request) {
-    if (new URL(request.url).pathname === "/count") return Response.json(this.sessions.size);
+    if (new URL(request.url).pathname === "/count") return Response.json(this.people());
     if (request.headers.get("Upgrade") !== "websocket") {
       return new Response("expected websocket", { status: 426 });
     }
@@ -92,8 +92,13 @@ export class CursorRoom {
     return new Response(null, { status: 101, webSocket: client });
   }
 
+  // people, not tabs: several tabs from one address are one visitor
+  people() {
+    return new Set([...this.sessions].map(([s, m]) => m.who || s)).size;
+  }
+
   broadcastCount() {
-    const payload = JSON.stringify({ type: "count", count: this.sessions.size });
+    const payload = JSON.stringify({ type: "count", count: this.people() });
     for (const s of this.sessions.keys()) {
       try {
         s.send(payload);
