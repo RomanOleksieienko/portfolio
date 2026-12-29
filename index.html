@@ -949,10 +949,29 @@ html.theme-snapshot #desktop,html.theme-snapshot #desktop *{transition:none!impo
 .hl-laptop{margin-bottom:96px!important}.hl-screen img,.hl-form img{width:100%;height:auto}
 .hl-form{border-radius:24px;margin:-48px 0 40px;overflow:hidden}
 .cf2 u{text-decoration:none;color:var(--u-ink,#15111F);font-weight:500;padding-bottom:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' shape-rendering='crispEdges' fill='%23ff7ac8'%3E%3Cpath d='M0 0h12v3H0zM0 3h3v3H0zM6 3h3v3H6z'/%3E%3C/svg%3E") repeat-x 0 100%/12px 6px}.yh-mobile-case.cf2 u{--u-ink:#fff}
+/* cf-type */
+@font-face{font-family:G;src:url(screens/coinflip/px/geist.woff2);font-weight:100 900;font-display:swap}@font-face{font-family:GP;src:url(screens/coinflip/px/gp.woff2);font-display:swap}
+.yh-case .ty{font-family:G,sans-serif;border-radius:24px;overflow:hidden;margin-bottom:var(--v,72px)}
+.ty{container-type:inline-size}.ty .gp{font-family:GP,monospace;font-weight:400}.ty *{box-sizing:border-box}
+.ty-grid{background:#6340d6;color:#fff;padding:7cqi 6.4cqi 6cqi}.ty-grid img{display:block;width:100%;height:auto}.ty-grid>div{display:grid;grid-template-columns:repeat(3,1fr);gap:4cqi;margin-top:5cqi}.ty .ty-grid p{margin:0;color:#fff;font-size:max(13px,2cqi);line-height:1.4}.ty-grid b{display:block;font:400 max(24px,4.2cqi)/1.2 GP;letter-spacing:-.045em;margin-bottom:.15em}
+.ty-set{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.ty-set>div{padding:6.4cqi}.ty-a{background:#ff9ed8;color:#33071f}.ty-b{background:#f1e8dc;color:#251a12}.ty h4{margin:0 0 3.4cqi;font-size:max(15px,2.1cqi);font-weight:500;letter-spacing:-.02em;color:inherit}
+.ty .ty-a p{margin:0;color:inherit;font-size:max(29px,5.5cqi);line-height:1.12;letter-spacing:0;overflow-wrap:break-word}.ty .ty-b p{margin:0 0 3.2cqi;color:inherit;display:flex;justify-content:space-between;align-items:center;gap:2cqi}.ty-b span{font-size:max(34px,6cqi);line-height:1.05;letter-spacing:-.05em}.ty-b small{font-size:max(12.5px,1.6cqi);line-height:1.35;text-align:right}
+.ty-scale{background:#131215;color:#fff;padding:5cqi 6.4cqi 5.4cqi}.ty-scale table{width:100%;border-collapse:collapse}.ty-scale th{font-size:max(12px,1.55cqi);font-weight:400;color:#b9b2bd;text-align:left;padding:0 1.6cqi 2cqi 0}.ty-scale td{padding:1.75cqi 1.6cqi 1.75cqi 0;font-size:max(13px,1.7cqi);line-height:1.25;vertical-align:middle;font-variant-numeric:tabular-nums}.ty-scale td:first-child{font-size:calc(var(--s)*.0714cqi);line-height:1;white-space:nowrap;color:#ff9ed8}.ty-scale tr>*:last-child{padding-right:0}
+@container (max-width:620px){.ty-grid{padding:26px 20px}.ty-grid>div{grid-template-columns:1fr;gap:14px;margin-top:22px}.ty-set{grid-template-columns:1fr}.ty-set>div{padding:26px 20px}.ty-b p{margin-bottom:16px!important}.ty-scale{padding:22px 20px}.ty-scale thead{display:none}.ty-scale tr{display:flex;flex-wrap:wrap;align-items:baseline;padding:12px 0}.ty-scale td{padding:0 12px 0 0}.ty-scale td:first-child{flex:0 0 100%;font-size:min(64px,calc(var(--s)*.62px + 6px));padding-bottom:8px;white-space:normal}.ty-scale td:nth-child(2){flex:1 0 100%;color:#b9b2bd}.ty-scale td:nth-child(3)::before{content:"Computer "}.ty-scale td:nth-child(4)::before{content:"Phone "}.ty-scale td:nth-child(5),.ty-scale td:nth-child(6){display:none}}
+/* /cf-type */
 .cfx-row{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,2cqi,22px);border-radius:24px;padding:clamp(20px,3.4cqi,40px);background:var(--bg);margin-bottom:var(--v,72px)}.cfx-row figure,.cfx-desks figure{margin:0;min-width:0}.cfx-row img{display:block;width:100%;height:auto;border-radius:clamp(14px,2.2cqi,24px);box-shadow:0 0 0 4px #0b0a0c}
 .cf2 .cfx-row figcaption,.fc.cs .cf2 .cfx-row figcaption{margin-top:16px;color:var(--ink)!important;font-size:12.5px;line-height:1.35;text-align:left!important}.cfx-row b,.cfx-desks b{display:block;font-size:14.5px;font-weight:600;margin-bottom:2px}
 .cfx-desks{display:grid;grid-template-columns:1fr 1fr;gap:28px var(--g,24px);margin-bottom:var(--v,72px)}.cfx-desks img{display:block;width:100%;height:auto;border-radius:16px}.cf2 .cfx-desks figcaption,.fc.cs .cf2 .cfx-desks figcaption{margin-top:12px;font-size:13px;line-height:1.4;text-align:left!important}
 .yh-mobile-case .cfx-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:16px;padding:26px 22px 22px;scroll-padding:22px;margin-bottom:56px}.yh-mobile-case .cfx-row::-webkit-scrollbar{display:none}.yh-mobile-case .cfx-row figure{flex:0 0 62%;scroll-snap-align:start}.yh-mobile-case .cfx-row img{border-radius:26px}.yh-mobile-case .cfx-desks{grid-template-columns:1fr;gap:26px;margin-bottom:28px}
+/* ck */
+.ck u{text-decoration:none;font-weight:500;padding-bottom:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ck-home u{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8C60 3 130 2.5 180 5S270 8 298 4' fill='none' stroke='%237B6BFF' stroke-width='2.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat 0 100%/100% 7px}
+.ck-vael u{background:linear-gradient(90deg,#b8475c 0 8px,#0000 8px 13px) repeat-x 0 100%/13px 1.5px}.ck-ds u{background:linear-gradient(#3B6CFF,#3B6CFF) no-repeat 0 100%/100% 2px}.ck-wagmio u{background:linear-gradient(#ff5a00,#ff5a00) no-repeat 0 100%/100% 3px}
+.ck .cfx-row figcaption,.fc.cs .ck .cfx-row figcaption{margin-top:16px;color:var(--ink)!important;font-size:12.5px;line-height:1.35;text-align:left!important}.ck .cfx-desks figcaption,.fc.cs .ck .cfx-desks figcaption{margin-top:12px;font-size:13px;line-height:1.4;text-align:left!important}
+.ck-pic{display:block;border-radius:24px;overflow:hidden;margin-bottom:var(--v,72px)}.ck-pic img{display:block;width:100%;height:auto}.ck .ck-pic:has(+.ck-pic){margin-bottom:var(--g,24px)}.yh-mobile-case .ck-pic,.ck.yh-mobile-case .ck-pic{border-radius:20px;margin-bottom:56px}.ck.yh-mobile-case .ck-pic:has(+.ck-pic){margin-bottom:12px}.ck .hl-text p b{font-weight:600}
+@media(max-width:760px){.cfx-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:16px;padding:26px 22px 22px;scroll-padding:22px}.cfx-row::-webkit-scrollbar{display:none}.cfx-row figure{flex:0 0 62%;scroll-snap-align:start}.cfx-row img{border-radius:26px}.cfx-desks{grid-template-columns:1fr}}
+.ck-vael .cfx-row img,.ck-vael .cfx-desks img{border-radius:0;box-shadow:none}.ck-ds .cfx-desks img,.ck-wagmio .cfx-desks img,.ck-home .cfx-desks img{box-shadow:0 0 0 1px #8883}
+/* /ck */
 .cf2-stage{background:linear-gradient(180deg,#ff964f,#ff6000);margin-bottom:96px}
 .cf2-shot{width:100%;height:auto;border-radius:24px;margin-bottom:96px;background:#0d0705}
 .fc.cs .cf2-brand,.cf2-brand{margin-bottom:72px}.cf2-brand .cf2-shot{margin-bottom:var(--hl-gap)}.cf2-brand>div{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--hl-gap)}.cf2-brand>div img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:20px}
@@ -2241,12 +2260,24 @@ function renderArcTradeCase(mobile=false){
   </div>`;
 }
 
+/* case-kit */
+function caseKit(name,mobile){
+  const D='screens/'+name+'/k/';
+  const film=(n,label,w=1440,h=900)=>`<figure class="promo cfx" data-films><video data-hl-film data-src="${D}${n}.mp4" poster="${D}${n}.webp" width="${w}" height="${h}" muted loop playsinline preload="none" aria-label="${label}, no sound"></video>${FILM_BUTTON('Play or pause the film')}</figure>`;
+  const cap=(b,l)=>`<figcaption><b>${b}</b>${l}</figcaption>`;
+  return {film,page:(n,label)=>mobile?film(n+'-m',label,810,1012):film(n,label),
+    text:(t,...p)=>`<section class="hl-text"><h3>${t}</h3>${p.map(x=>`<p>${x}</p>`).join('')}</section>`,
+    phones:(bg,ink,...l)=>`<div class="cfx-row" style="--bg:${bg};--ink:${ink}">${l.map(([s,b,x])=>`<figure><img src="${D}${s}.webp" width="560" height="1218" alt="${b}, on a phone" loading="lazy" decoding="async">${cap(b,x)}</figure>`).join('')}</div>`,
+    desks:(...l)=>`<div class="cfx-desks">${l.map(([s,b,x])=>`<figure><img src="${D}${s}.webp" width="1200" height="750" alt="${b}, on a computer" loading="lazy" decoding="async">${cap(b,x)}</figure>`).join('')}</div>`,
+    pic:(n,alt,own)=>`<picture class="ck-pic">${own&&!mobile?`<source media="(max-width:760px)" srcset="${D}s-${n}-m.webp">`:''}<img src="${D}s-${n}${own&&mobile?'-m':''}.webp" alt="${alt}" loading="lazy" decoding="async"></picture>`};
+}
+/* /case-kit */
 function renderHomeletterCase(mobile=false){
   const D='screens/homeletter/';
   const phone=(src,cap)=>`<figure class="hl-phone"><img src="${D}${src}.webp" width="975" height="2110" alt="Homeletter on a phone: ${cap}" loading="lazy" decoding="async"><figcaption>${cap}</figcaption></figure>`;
   const mock=(src,alt)=>`<img class="hl-m-${src}" src="${D}${src}.webp" width="1080" height="1920" alt="${alt}, 3D render" loading="lazy" decoding="async">`;
   const text=(title,...p)=>`<section class="hl-text"><h3>${title}</h3>${p.map(x=>`<p>${x}</p>`).join('')}</section>`;
-  return `<div class="yh-case hl${mobile?' yh-mobile-case':''}">
+  return `<div class="yh-case hl ck ck-home${mobile?' yh-mobile-case':''}">
     <div class="hl-open">
       <div class="hl-film-main">
         <video data-hl-film data-src="${D}${mobile?'film-mobile':'film'}.mp4" poster="${D}poster-name.jpg" width="1080" height="1920" muted loop playsinline preload="none" aria-label="Homeletter brand film, no sound"></video>
@@ -2254,14 +2285,14 @@ function renderHomeletterCase(mobile=false){
       </div>
       <section class="hl-intro"><h2>Find a home in Belgium. Your letter is already written.</h2><h3>Why I made it</h3><p>I was looking for a home myself, and it was awful. Many services, viewings, applications, and answers to track. You keep all of it in your head and watch your mailbox all day. So I started to build the tool I needed.</p></section>
     </div>
-    ${problemSolution('Renting in Belgium starts with a message to a stranger. A good home gets many messages on its first day. Dutch works in Flanders, French in Wallonia, both in Brussels. You write the same facts again for every home, then try to remember who answered.','Homeletter asks once who moves in. It finds the homes that fit, writes each letter from those facts, helps to send it, and turns the answer into the next step.','#7B6BFF')}
+    ${problemSolution('Renting in Belgium starts with a message to a stranger. A good home gets many messages on its first day. Dutch works in Flanders, French in Wallonia, both in Brussels. <u>You write the same facts again for every home</u>, then try to remember who answered.','Homeletter <u>asks once who moves in</u>. It finds the homes that fit and writes each letter from those facts. It helps to send the letter, and turns the answer into the next step.','#7B6BFF')}
     <div class="hl-phones hl-lilac">${phone('m-feed','Homes that fit')}${phone('m-home','One of them')}${phone('m-letter','Its letter')}</div>
     <div class="hl-half">
       <div class="hl-phones hl-mint">${phone('m-answer','What they say')}</div>
       <div class="hl-phones hl-sky">${phone('m-visits','When to go')}</div>
     </div>
     <figure class="hl-laptop"><div class="hl-screen"><img src="${D}home.webp" width="2000" height="1250" alt="Homeletter on a laptop: the list of homes with one home open" loading="lazy" decoding="async"></div><figcaption>The home and its letter sit side by side</figcaption></figure>
-    ${siteFilm(mobile,'homeletter','homeletter','#C9C0FF','The website from top to bottom')}
+    <!--ck-app-->${(K=>`${K.desks(['home','Homes','The list on the left, the chosen home on the right with its price, facts and map'],['letters','Letters','Sorted by what they need: your answer, theirs, or nothing more'],['answer','One answer','A sentence from an agency becomes a step with a date and a reply'],['visits','Visits','The month, and the next doors to open'])}`)(caseKit('homeletter',mobile))}<!--/ck-app-->
     ${text('You fill in your facts once.','The letter for each home is written from them, so nothing in it is invented.')}
     <div class="hl-form"><img src="${D}form.webp" width="1880" height="830" alt="The letter in Homeletter next to the contact form it fills in" loading="lazy" decoding="async"></div>
     ${text('We also made a browser extension.','Open a listing from Homeletter and press Contact. The Chrome extension puts your letter, name and email into the site’s own form, then says what it filled in and what is still empty.','It knows Immoweb, Immovlan, Immoscoop, Zimmo and 2dehands. It never presses send, never ticks a box for you, and it does not read other tabs.')}
@@ -2270,12 +2301,28 @@ function renderHomeletterCase(mobile=false){
       <img src="${D}mailbox.webp" width="768" height="960" alt="A letterbox in a blue door" loading="lazy" decoding="async">
       <section class="hl-text"><h3>Every letter gets its own address.</h3><p>When the agency answers that address, Homeletter knows which home it is about. So the service never needs to open anyone’s mailbox.</p></section>
     </div>
-    <div class="hl-logo">
+    <!--ck-site-->${(K=>`${K.text('The website.','117 pages in three languages: how it works, cities, prices, a moving planner, and guides about renting in Belgium.')}
+    ${K.text('Home: one letter, from search to visit.','The page tells the story in the order it happens. <u>A price sign, a letter, an answer, a red day in the calendar.</u> Everything on the pictures is the real interface.')}
+    ${K.page('site-home','The Homeletter home page')}
+    ${K.text('How it works: six quiet steps.','One step fills one part of the screen. <u>A picture shows the exact place in the app</u>, so nothing is a surprise when you open it.')}
+    ${K.page('site-how','How Homeletter works')}
+    ${K.text('Guides: answers to real questions.','How to write to a landlord, what a deposit is, why owners do not reply. <u>Each guide shows its point as a picture first</u>, then explains it.')}
+    ${K.page('site-blog','A guide on the website')}
+    ${K.desks(['desk-rentals-0','Rental homes by city','A map made of dots, fifteen cities'],['desk-ghent-0','Ghent','Region, language of the owner, usual deposit'],['desk-planner-0','Moving planner','Pick a day, get every date before it'],['desk-price-0','Price','Pay while you search, stop when you have the keys'])}
+    ${K.desks(['desk-owners-0','For owners','What a good letter tells them'],['desk-about-0','About','Made in Belgium, from our own search'],['desk-faq-0','Questions','Short answers, one line first'],['desk-nl-0','Dutch','Its own words, not a translation line by line'])}
+    ${K.text('The website on a phone.','Same pages, same words. <u>Pictures go under the text, buttons take the full width</u>, and the letter is still readable without zoom.')}
+    ${K.phones('#F8D2F4','#1C1A17',['phone-home-0','Home','The promise and one button'],['phone-how-1','How it works','One step on the screen'],['phone-planner-0','Planner','Dates you can tap'],['phone-price-0','Price','One card is in focus'],['phone-blog-0','Guides','Pictures first'])}
+    ${K.text('One design, three formats.','<b>Phone</b><br>402 px wide. One column, one action at a time. The main button is always near the thumb.','<b>Unfolded phone</b><br>626 px wide. Still one column, but the text gets more air and the pictures grow.','<b>Computer</b><br>1440 px wide. The list and the home stand side by side, and the letter opens next to them.')}
+    ${K.pic('trio','The same product on a computer, an unfolded phone and a phone')}`)(caseKit('homeletter',mobile))}<!--/ck-site--><div class="hl-logo">
       <div class="hl-logo-big"><img src="${D}h-ink.svg" alt="The Homeletter h"></div>
       <section class="hl-text"><h3>An h with a roof.</h3><p>The shoulder of the letter falls like the side of a roof. That is the whole idea, and it still reads at sixteen pixels.</p>
         <div class="hl-sizes" aria-hidden="true">${[64,40,24,16].map(s=>`<img src="${D}icon.svg" width="${s}" height="${s}" alt="">`).join('')}</div></section>
     </div>
-    <figure class="hl-mocks"><div>
+    <!--ck-type-->${(K=>`${K.pic('logos','The logo on four colours')}
+    ${K.pic('palette','Colours',1)}
+    ${K.text('One font: Archivo.','A wide open grotesque with <u>every accent that Dutch and French need</u>. Titles are Medium and tight. Text is Regular and gets a lot of air, because people read it in a second language. The font has an open licence.')}
+    ${K.pic('type','The font: letters and weights',1)}
+    ${K.pic('scale','Font sizes on a computer and on a phone',1)}`)(caseKit('homeletter',mobile))}<!--/ck-type--><figure class="hl-mocks"><div>
       ${mock('wall','Pasted posters')}${mock('tote','Tote bag')}${mock('door','Front door')}${mock('sign','Shop sign')}${mock('banner','Banner')}${mock('billboard','Billboard')}${mock('seal','Wax seal')}${mock('cap','Cap')}
     </div><figcaption>Brand mockups, 3D</figcaption></figure>
     <dl class="hl-numbers"><div><dt>3</dt><dd>languages for letters</dd></div><div><dt>4</dt><dd>languages for the interface</dd></div><div><dt>15</dt><dd>letters a day at most, so nobody spams</dd></div><div><dt>117</dt><dd>pages on the website</dd></div></dl>
@@ -2301,72 +2348,80 @@ function initHomeletterFilm(scope){
 }
 
 function renderDesignScoutCase(mobile=false){
-  const capture=(src,title,meta)=>`<figure class="yh-capture"><img src="screens/designscout/${src}.jpg" alt="Design Scout ${title}" loading="lazy"><figcaption><strong>${title}</strong><span>${meta}</span></figcaption></figure>`;
-  const scroll=mobile?capture('front','Front page','Public preview · the library stays behind sign-in'):`<figure class="yh-capture yh-scroll-capture"><div class="yh-scroll-stage ds-scroll-stage" role="img" aria-label="Smooth auto-scrolling capture of the Design Scout front page"><img class="yh-scroll-page" src="screens/designscout/fullpage.jpg" alt="" loading="lazy" decoding="async" draggable="false"><div class="yh-scroll-track" aria-hidden="true"><span class="yh-scroll-thumb"></span></div></div><figcaption><strong>Front page — top to bottom</strong><span>18 sec · CSS auto-scroll</span></figcaption></figure>`;
-  return `<div class="yh-case${mobile?' yh-mobile-case':''}">
+  const K=caseKit('designscout',mobile);
+  return `<div class="yh-case hl ck ck-ds${mobile?' yh-mobile-case':''}">
     ${promoFilm(mobile,'designscout','A viewfinder hunts over a wall of references and finds one')}
-    <section class="yh-story yh-story-intro"><h3>Design Scout — every reference, already found</h3></section>
-    ${problemSolution('Looking for references usually means a dozen open galleries and screenshots saved into folders nobody opens again.','Design Scout does the collecting. It reads 13 galleries, among them SiteInspire, Httpster, Minimal Gallery and the Framer and Webflow showcases, opens every site and keeps what a designer actually borrows.','#ff5a36')}
+    <section class="hl-intro"><h2>Every reference, already found</h2>
+      ${problemSolution('Looking for references usually means <u>a dozen open galleries</u> and screenshots saved into folders nobody opens again. You remember a good header, but not where you saw it.','Design Scout <u>does the collecting</u>. It reads 13 galleries, among them SiteInspire, Httpster, Minimal Gallery and the Framer and Webflow showcases. It opens every site and keeps the first screen, the whole page, the phone view, the header, the buttons and the logo.','#3B6CFF')}</section>
     <div class="yh-source-bar"><span>Private tool · invite only · 2026</span></div>
-    ${scroll}
-    
-    ${capture('library','The library','4,878 websites · collections · subjects with live counts')}
-    <section class="yh-story">
-      <h3>Sorted the way designers search</h3>
-      <p>Each site lands in one of 16 subjects, from crypto and banking to studios, food and architecture. Its colour family is read off the first screen, and seven style flags mark dark or light pages, serif type, video, WebGL and long or one-screen layouts. Filters stack, and every count updates as you narrow down. 71 competitors sit in their own groups: exchanges, wallets, DeFi, neobanks and LatAm fintech.</p>
-    </section>
-    ${capture('headers','Headers','3,666 navigation bars, cut out and stacked in one column')}
-    <section class="yh-story">
-      <h3>Four ways to look at the same site</h3>
-      <p>The whole library switches between full sites and the parts you borrow from: navigation bars, the main calls to action with their font and corner radius, and logos on their own background, with the SVG when the site ships one inline.</p>
-    </section>
-    ${mobile?'':capture('buttons','Buttons','Main calls to action · shape and typeface under each')}
-    ${capture('detail','One reference','Logo, company and the site\'s own description · design notes · palette')}
-    <section class="yh-story">
-      <h3>Every window explains itself</h3>
-      <p>Under each capture sit the site's logo, the company name and the description the site gives itself, so a grid of screenshots reads like a catalogue. The reference page adds the headline, notes read off the capture (typeface, button shape, video, WebGL, page length), the palette and the buttons, with first screen, full page and phone views.</p>
-    </section>
-    ${mobile?'':capture('admin','People','One-time invites · roles · activity log')}
-    <section class="yh-story">
-      <h3>Private by design</h3>
-      <p>There is no sign-up form. An admin sends a one-time link that expires in seven days. Passwords are hashed with scrypt, session and invite tokens are stored only as hashes, failed sign-ins are throttled per address and per account, and captures are served only to an active session under a strict content security policy. A suite of 55 automated checks tests all of this against the running server.</p>
-    </section>
-    ${capture('mobile','On the phone','Front page · library · one reference')}
-    <div class="yh-case-note">Self-directed tool for my own design work. Screenshots belong to the sites they show and are kept for reference only; the library itself is private.</div>
+    ${K.text('What I made.','A collector that opens websites by itself, a library to look through them, and a small platform around it with accounts, invites and roles.','<u>I use it for my own work</u>. Pick a subject, a colour or a part of the page, and hundreds of real answers stand in one place.')}
+    ${K.pic('logo','The logo',1)}
+    ${K.text('Dark, so the websites are the light.','The screen is full of other people’s colours. Mine are only black, grey and one blue. <u>Blue always means one thing: press here.</u>')}
+    ${K.pic('palette','Colours',1)}
+    ${K.text('One font: Satoshi.','The library is full of other people’s fonts. The interface has to stay out of their way, so <u>it uses one calm sans serif and mostly small sizes</u>. Only the front page speaks loudly. Satoshi is free to use, from Fontshare.')}
+    ${K.pic('type','The font: letters and weights',1)}
+    ${K.pic('scale','Font sizes on a computer and on a phone',1)}
+    ${K.text('How a site gets into the library.','<b>Find</b><br>The collector reads 13 galleries and takes every new address.','<b>Open</b><br>A real browser opens the site on a computer and on a phone, and waits until it is calm.','<b>Cut</b><br>It keeps the first screen, the whole page, the header, the main buttons and the logo.','<b>Sort</b><br><u>One of 16 subjects, a colour, seven style marks</u>: dark or light, serif, video, WebGL, long or one screen.')}
+    <dl class="hl-numbers"><div><dt>4,878</dt><dd>websites</dd></div><div><dt>3,666</dt><dd>headers</dd></div><div><dt>1,915</dt><dd>buttons</dd></div><div><dt>2,975</dt><dd>logos</dd></div></dl>
+    ${K.text('The library.','Everything is one click deep: subject on the left, references on the right, the part you need on top.')}
+    ${K.text('Four ways to look at the same site.','Switch the whole library between <u>full sites, headers, buttons and logos</u>. When you design a header, you see only headers, one under another.')}
+    ${K.page('ds-lib','Sites, headers, buttons and logos in the library')}
+    ${K.desks(['desk-app','Library','Collections on top, new references under them'],['desk-headers','Headers','Bars stacked in one column, easy to compare'],['desk-buttons','Buttons','Shape, corner and typeface under each'],['desk-logos','Logos','On their own background'])}
+    ${K.text('Every window explains itself.','The company, its own words, the typeface, the shape of the buttons, the palette. <u>First screen, whole page and phone</u> are one press away.')}
+    ${K.page('ds-one','One reference: first screen, whole page, phone')}
+    ${K.desks(['desk-one','One reference','The capture and everything known about it'],['desk-admin','People','Invite links, roles and what happened'],['desk-account','Account','Password and open sessions'],['desk-login','Sign in','A wall of references behind the form'])}
+    ${K.text('The library on a phone.','The same library, one column wide. <u>The list of subjects hides in a menu, the captures take the whole width</u>.')}
+    ${K.phones('#131317','#EEEEF1',['phone-front','Front page','What it is, in two lines'],['phone-app','Library','Collections slide sideways'],['phone-headers','Headers','Still one under another'],['phone-buttons','Buttons','Two in a row'],['phone-one','One reference','The picture first, notes below'])}
+    ${K.text('One library, three formats.','<b>Phone</b><br>402 px wide. One reference in a row, the menu opens over the page.','<b>Unfolded phone</b><br>626 px wide. Two buttons or logos in a row, tabs fit in one line.','<b>Computer</b><br>1440 px wide. Subjects stay on the left, three or four references in a row.')}
+    ${K.pic('trio','The same product on a computer, an unfolded phone and a phone')}
+    ${K.text('The front page.','It is the only page a stranger can see. It says what is inside, shows a little, and <u>asks for an invite</u>.')}
+    ${K.page('ds-front','The front page of Design Scout')}
+    ${K.text('Private by design.','<b>No open sign-up</b><br>An admin sends a link. It works once and dies in seven days.','<b>Passwords stay secret</b><br>They are stored only as scrypt hashes. Sessions and invites are stored as hashes too.','<b>Guessing is slow</b><br>Failed sign-ins are limited for each address and each account.','<b>It checks itself</b><br><u>55 automatic checks</u> try all of this against the running server.')}
+    <div class="yh-case-note hl-note"><p>Self-directed tool for my own design work. Screenshots belong to the sites they show and are kept for reference only; the library itself is private.</p></div>
   </div>`;
 }
 const MV_URL='https://maison-vael.vercel.app';
 function renderMaisonVaelCase(mobile=false){
-  const capture=(src,title,meta)=>`<figure class="yh-capture"><img src="screens/maisonvael/${src}.jpg" alt="Maison Vael ${title}" loading="lazy"><figcaption><strong>${title}</strong><span>${meta}</span></figcaption></figure>`;
-  const bar=MV_URL?`<div class="yh-source-bar"><span>Live concept store on Vercel</span><a href="${MV_URL}" target="_blank" rel="noreferrer">Open Maison Vael ↗</a></div>`:`<div class="yh-source-bar"><span>Self-directed concept store · 2026</span></div>`;
-  return `<div class="yh-case${mobile?' yh-mobile-case':''}">
+  const K=caseKit('maisonvael',mobile);
+  return `<div class="yh-case hl ck ck-vael${mobile?' yh-mobile-case':''}">
     ${promoFilm(mobile,'maisonvael','A thread sews the outline of a coat, then the name Maison Vael')}
-    <section class="yh-story yh-story-intro"><h3>Maison Vael — a quiet-luxury label, built end to end</h3></section>
-    ${problemSolution('I wanted one project that covers everything a fashion brand needs online: a name, a look, photos, a catalogue and a shop.','So I invented the brand. Maison Vael is a small Parisian house: cashmere, flannel and calf leather, from ecru to chocolate with one bordeaux accent. The references are the restraint of The Row and Khaite, and the clear catalogue of Massimo Dutti.','#b8475c')}
-    ${bar}
-    ${siteFilm(mobile,'maisonvael','maison-vael.vercel.app','linear-gradient(160deg,#cdbfae,#8d7a67)','The homepage from top to bottom')}
-    
-    ${capture('shop','The collection','58 pieces · 8 categories · editorial tiles in the grid')}
-    <section class="yh-story">
-      <h3>A real assortment, not three placeholder products</h3>
-      <p>Women's and men's lines across coats, tailoring, knitwear, trousers and skirts, shirts and dresses, bags, shoes and accessories, priced from €140 to €2,450. Pieces come in colour families, some sizes are sold out, and campaign images sit inside the grid the way luxury houses break up a catalogue.</p>
-    </section>
-    ${capture('pdp','Product page','Colour family · sold-out sizes · size guide')}
-    <section class="yh-story">
-      <h3>Photography art-directed with AI</h3>
-      <p>All 72 images were generated with GPT Image from one written brief per shot: ghost-mannequin packshots on the same warm grey, a campaign in a Paris courtyard, a coastal edit, an evening story, a leather atelier. The hard part was consistency, keeping one coat or one bag recognisable from the packshot to the editorial.</p>
-    </section>
-    ${mobile?'':capture('mega','Navigation','Mega menu with categories, stories and a featured look')}
-    ${capture('story','Journal','Four stories that shop the pieces they show')}
-    <section class="yh-story">
-      <h3>The storefront behind it</h3>
-      <p>Next.js App Router with 70 statically generated pages. Search across names, colours and fabrics; filters by colour and price; sort and grid density; wishlist, bag and recently viewed kept between visits; a sticky buy bar on phones; motion limited to reveals and image swaps, switched off under reduced motion.</p>
-    </section>
-    ${capture('mobile','On the phone','Home · collection · product')}
-    <div class="yh-case-note">Self-directed concept project. The brand, products and people are invented and every photograph is AI-generated. Checkout is a demo; no payment is taken.</div>
+    <section class="hl-intro"><h2>A quiet-luxury label, built end to end</h2>
+      ${problemSolution('I wanted one project that covers <u>everything a fashion brand needs online</u>: a name, a look, photos, a catalogue and a shop. A template with three placeholder products would not show any of that.','So <u>I invented the brand</u>. Maison Vael is a small Parisian house: cashmere, flannel and calf leather, from ecru to chocolate, with one bordeaux accent. The references are the restraint of The Row and Khaite, and the clear catalogue of Massimo Dutti.','#8f2f3a')}</section>
+    <div class="yh-source-bar"><span>Live concept store on Vercel</span><a href="https://maison-vael.vercel.app" target="_blank" rel="noreferrer">Open Maison Vael ↗</a></div>
+    ${K.text('What I made.','A brand with its own type and colours, 72 images with one hand behind them, and a shop you can walk through: 58 pieces, 8 categories, four stories.','The shop is live. <u>You can search, filter, change the colour of a coat, save it and put it in the bag</u>. Checkout is a demo, no payment is taken.')}
+    ${K.pic('logo','The logo',1)}
+    ${K.text('The page stays quiet, the clothes speak.','White space, thin lines, almost no colour. Bordeaux appears <u>once or twice on a page</u>. Corners are square, because paper and fabric are cut, not rounded.')}
+    ${K.pic('wall1','Campaign photographs')}
+    ${K.text('72 images with one hand behind them.','<b>One brief for each shot</b><br>Light, lens, pose, fabric, background. The images were made with GPT Image, and <u>each brief is written the way an art director writes for a photographer</u>.','<b>Packshots</b><br>Every piece hangs on the same warm grey, from the same height, so the catalogue looks like one shoot.','<b>Stories</b><br>A courtyard in Paris, a coast in the wind, an evening by the window, a leather workshop.','<b>The hard part</b><br>Keeping one coat or one bag recognisable from the packshot to the story.')}
+    ${K.pic('wall2','Pieces from the catalogue')}
+    ${K.pic('palette','Colours',1)}
+    ${K.text('Two fonts, two jobs.','<u>Cormorant Garamond in italic speaks</u>: names of pieces, stories, headings. Instrument Sans works: prices, sizes, buttons. It stays very small on purpose, so the photographs are always the loudest thing on the page. Both have an open licence.')}
+    ${K.pic('type','The font: letters and weights',1)}
+    ${K.pic('scale','Font sizes on a computer and on a phone',1)}
+    ${K.text('The shop.','Home, collection, product, journal, the house, wishlist, search and bag. 70 pages, all of them live.')}
+    ${K.text('Home: a magazine you can buy from.','A campaign opens the page, then the new pieces, then stories. <u>Photos and products take turns</u>, so it never feels like a list.')}
+    ${K.page('vael-home','The home page of Maison Vael')}
+    ${K.desks(['desk-home-0','Home','The campaign fills the first screen'],['desk-shop-1','Collection','A campaign picture inside the grid'],['desk-coat-0','Product','Colours, sizes, care, delivery'],['desk-basket','Bag','Slides over the page, so you keep your place'])}
+    ${K.text('Collection: a catalogue with pauses.','58 pieces, from €140 to €2,450. Filter by colour and price, sort, change how dense the grid is. <u>Campaign pictures sit between the clothes</u>, the way fashion houses break up a page.')}
+    ${K.page('vael-shop','The collection with filters')}
+    ${K.text('Product: the coat first, everything else later.','The photographs scroll, the price and the sizes stay beside them. <u>Press another colour and the whole page changes its coat.</u> Some sizes are sold out, like in a real shop.')}
+    ${K.page('vael-buy','Changing the colour of a coat and adding it to the bag')}
+    ${K.text('Finding things.','The menu opens with categories, stories and one look. Search understands names, colours and fabrics, and <u>shows results while you type</u>.')}
+    ${K.film('find','The menu and the search')}
+    ${K.desks(['desk-menu','Menu','Categories, stories and a look'],['desk-search','Search','Twelve answers to one word'],['desk-saved','Wishlist','Kept until your next visit'],['desk-maison-0','The house','Who made it, where and how long it takes'])}
+    ${K.text('Journal: stories that show what they sell.','Four stories. Each one is read like a page of a magazine and ends with <u>the exact pieces from the photographs</u>.')}
+    ${K.page('vael-story','A story in the journal')}
+    ${K.desks(['desk-journal-0','Journal','One big story, three smaller ones'],['desk-ateliers-0','Made by hand, slowly','The leather workshop'],['desk-story-0','After dark','The evening story'],['desk-bag-0','A bag','Same page, different rhythm'])}
+    ${K.text('The shop on a phone.','A phone has room for one thing at a time, so <u>the buy button stays at the bottom of the screen</u> and the photographs go from edge to edge.')}
+    ${K.phones('#c7a987','#1a1816',['phone-home-0','Home','The campaign'],['phone-shop-0','Collection','Two pieces in a row'],['phone-coat-0','Product','The bar with the price stays'],['phone-basket','Bag','Size, sum, delivery'],['phone-story-0','Journal','A story from edge to edge'])}
+    ${K.text('And the small screens around them.','A shop is more than a product page. <u>Empty, open, filtered, saved</u>: each state is drawn.')}
+    ${K.phones('#ece9e3','#1a1816',['phone-menu','Menu','Large words, easy to tap'],['phone-search','Search','Results while you type'],['phone-filter','Filter','Colour and price'],['phone-saved','Wishlist','Pieces you marked'],['phone-maison-0','The house','The story of the brand'])}
+    ${K.text('One shop, three formats.','<b>Phone</b><br>402 px wide. Two pieces in a row, the buy bar at the bottom, the menu on the whole screen.','<b>Unfolded phone</b><br>626 px wide. The photograph takes the full width, text gets longer lines.','<b>Computer</b><br>1440 px wide. Four pieces in a row, and the price stays next to the photographs.')}
+    ${K.pic('trio','The same product on a computer, an unfolded phone and a phone')}
+    <dl class="hl-numbers"><div><dt>58</dt><dd>pieces in the catalogue</dd></div><div><dt>8</dt><dd>categories</dd></div><div><dt>72</dt><dd>images, one art direction</dd></div><div><dt>70</dt><dd>pages, all ready before you ask</dd></div></dl>
+    <div class="yh-case-note hl-note"><p>Self-directed concept project. The brand, products and people are invented and every photograph is AI-generated. Checkout is a demo; no payment is taken.</p></div>
   </div>`;
 }
-
 function renderNexaCase(mobile=false){
   return `<div class="yh-case${mobile?' yh-mobile-case':''}">
     <section class="yh-story yh-story-intro"><h3>From junior designer to lead</h3></section>
@@ -2381,38 +2436,44 @@ function renderNexaCase(mobile=false){
 }
 
 function renderWagmioCase(mobile=false){
-  const capture=(src,title,meta)=>`<figure class="yh-capture"><img src="${src}" alt="Wagmio ${title}" loading="lazy"><figcaption><strong>${title}</strong><span>${meta}</span></figcaption></figure>`;
-  const clip=(webm,mp4,poster,title,meta)=>`<figure class="yh-capture"><video ${reducedMotion?'':'autoplay loop '}muted playsinline preload="metadata" poster="${poster}"><source src="${webm}" type="video/webm"><source src="${mp4}" type="video/mp4"></video><figcaption><strong>${title}</strong><span>${meta}</span></figcaption></figure>`;
-  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const liveMotion=clip('screens/wagmio_live-motion.webm','screens/wagmio_live-motion.mp4','screens/wagmio_live-motion-poster.jpg','wagmio.webflow.io — top to bottom','Screen recording · live marketing site');
-  const heroOrbit=clip('screens/wagmio_hero-orbit.webm','screens/wagmio_hero-orbit.mp4','screens/wagmio_hero-orbit-poster.jpg','Hero','Coin icons orbiting the wordmark · idle loop');
-  const clubCards=clip('screens/wagmio_club-cards.webm','screens/wagmio_club-cards.mp4','screens/wagmio_club-cards-poster.jpg','WAGMIO Club','Pinned scroll sequence · cards fan into place');
-  return `<div class="yh-case${mobile?' yh-mobile-case':''}">
-    <section class="yh-story yh-story-intro"><h3>Building the brand and product for a crypto education platform</h3></section>
-    ${problemSolution('Crypto education is a crowded category. Most competitors look like a hedge fund or a meme coin.','I designed the brand and the product together. The same dark system with orange works in an ad, on the web dashboard and inside the app.','#ff7a1a')}
+  const K=caseKit('wagmio',mobile);
+  return `<div class="yh-case hl ck ck-wagmio${mobile?' yh-mobile-case':''}">
+    ${K.film('film','Coins move around the Wagmio name')}
+    <section class="hl-intro"><h2>Brand and product for a crypto education platform</h2>
+      ${problemSolution('Crypto education is a crowded category. <u>Most competitors look like a hedge fund or a meme coin</u>. A beginner has to trust the school before the first lesson, and see at once how much time it takes.','I designed the brand and the product together. <u>The same dark system with orange</u> works in an ad, on the web dashboard and inside the app. Every block on the site says one thing: a lesson, a result, a reward.','#FF5A00')}</section>
     <div class="yh-source-bar"><span>Live marketing site on Webflow</span><a href="https://wagmio.webflow.io/" target="_blank" rel="noreferrer">Open Wagmio ↗</a></div>
-    ${liveMotion}
-    
-    ${heroOrbit}
-    <section class="yh-story">
-      <h3>A bootcamp that fits in 20 minutes a day</h3>
-      <p>The core product is a day-by-day crypto bootcamp — mobile-only, structured as a stacked deck of daily lesson cards (“Passive Income with Crypto”, “Invest in Real Estate with Crypto”...) so a beginner always knows exactly where they are in the course and what's next, without a traditional course-platform UI getting in the way.</p>
-    </section>
-    ${capture('screens/wagmio_ui.png','Crypto Bootcamp','Daily lesson deck · mobile-only course UI')}
-    <section class="yh-story">
-      <h3>Signals designed to be skimmed, not studied</h3>
-      <p>Trading-signal results needed to prove the product works at a glance — entry price, current price, and ROI stacked into a single card, with a stray of ghost cards behind it hinting at a longer track record without cluttering the one result someone's actually looking at.</p>
-    </section>
-    ${capture('screens/wagmio_results.png','Just Results','Trading-signal ROI card')}
-    <section class="yh-story">
-      <h3>A club that rewards graduates for sticking around</h3>
-      <p>Finishing the bootcamp unlocks the Club — a pinned scroll sequence where reward cards fan out one after another as you keep scrolling, turning a plain "you've graduated" moment into something worth lingering on.</p>
-    </section>
-    ${clubCards}
-    <div class="yh-case-note">Brand identity, web dashboard, mobile app, and marketing site for Wagmio.</div>
+    ${K.text('What I made.','A name mark, a colour that is hard to miss, 3D objects, a marketing site on Webflow, and the look of the lessons, the results and the club.','The site is one long scroll. <u>Each step of it is a small scene</u>: coins turn around the name, candles rise, lesson cards leave the pile, and the club deals its cards.')}
+    ${K.text('One word in sharp lines.','W, A and M are made of rising and falling lines. The word stays readable on a phone button and <u>grows into a pattern</u> without any extra symbol.')}
+    ${K.pic('logobig','The Wagmio name, large')}
+    ${K.pic('wall','A pattern made of the name')}
+    ${K.text('Black for focus, orange for energy.','Orange is the colour of Bitcoin and of a warning light, so the eye goes there first. <u>On each screen it marks one phrase and one button.</u> Green is only for growth.')}
+    ${K.pic('palette','Colours',1)}
+    ${K.text('One font: SF Pro Display.','It is the font people already know from their phone, and <u>the lessons are made for the phone</u>. Bold carries the promise, Regular explains it, and orange marks the one phrase that matters.')}
+    ${K.pic('type','The font: letters and weights',1)}
+    ${K.pic('scale','Font sizes on a computer and on a phone',1)}
+    ${K.text('The website.','One long page on Webflow. You scroll, and the school explains itself scene by scene.')}
+    ${K.text('First screen: the market turns around the name.','Coins move along thin orbits. <u>The name stays still</u>, because it is the thing to remember.')}
+    ${K.page('wagmio','The Wagmio website from top to bottom')}
+    ${K.pic('trans','We don’t just teach. We transform.')}
+    ${K.text('A bootcamp that fits in 20 minutes a day.','The course is a pile of cards, one for each day. <u>You always see today’s lesson and what comes next</u>, without a complicated course menu.')}
+    ${K.pic('bootshot','The Bootcamp screen')}
+    ${K.text('Results you can read in a second.','Entry price, price now, and the gain, on one card. <u>Other cards stand behind it</u> and hint at a longer history.')}
+    ${K.pic('results','The Just Results screen')}
+    ${K.pic('free','Try first, pay later')}
+    ${K.text('A club for those who finish.','Lessons end, and the Club opens. Its cards come out one after another as you scroll: <u>strategies, market overviews, bonuses, talks with experts</u>. Each one has its own 3D object.')}
+    ${K.film('club-film','The cards of the Club open one after another',1920,1200)}
+    ${K.text('3D objects made of one material.','A lock, a star, a gift, a magnifying glass, a graduation cap. All of them are matte orange with light from above, so <u>they look like one set</u>.')}
+    ${K.pic('club','The Club screen')}
+    ${K.desks(['desk-home-0','First screen','Coins around the name'],['desk-home-2','The promise','Candles rise and fall behind the words'],['desk-home-5','Bootcamp','Days of the first week'],['desk-home-10','Club','Cards spread like a hand of cards'])}
+    ${K.text('The website on a phone.','Lessons are made for the phone, so <u>the website reads well there too</u>. The join button always stays at the bottom, under the thumb.')}
+    ${K.phones('#120a06','#ffffff',['phone-home-0','First screen','The same orbits, closer'],['phone-home-1','The promise','Two short lines'],['phone-home-4','Results','Cards one under another'],['phone-home-5','Bootcamp','One day, four lessons'],['phone-home-10','Club','Cards move sideways'])}
+    ${K.text('One page, three formats.','<b>Phone</b><br>402 px wide. Text on top, cards under it, the button fixed at the bottom.','<b>Unfolded phone</b><br>626 px wide. The same order, larger type.','<b>Computer</b><br>1440 px wide. Text on the left, a moving scene on the right.')}
+    ${K.pic('trio','The same product on a computer, an unfolded phone and a phone')}
+    ${K.text('The scroll is the player.','Nothing runs away from you. <u>You turn the page, and the scene moves with your hand</u>, forwards and back.')}
+    ${K.pic('more','No more scrolling. Learn crypto with Wagmio')}
+    <div class="yh-case-note hl-note"><p>Brand identity, web dashboard, mobile app, and marketing site for Wagmio.</p></div>
   </div>`;
 }
-
 function renderCoinflipCase(mobile=false){
   const D='screens/coinflip/px/';
   const film=(name,label,w=1440,h=900)=>`<figure class="promo cfx" data-films><video data-hl-film data-src="${D}${name}.mp4" poster="${D}${name}.webp" width="${w}" height="${h}" muted loop playsinline preload="none" aria-label="${label}, no sound"></video>${FILM_BUTTON('Play or pause the film')}</figure>`;
@@ -2434,7 +2495,13 @@ function renderCoinflipCase(mobile=false){
     ${film('process','A smooth coin turns into squares, four colours and a dot pattern',1440,810)}
     ${text('One engine draws every coin.','Fourteen coins, <u>each in its own colours</u>. They are not pictures: code places every square, so a coin can turn, show its edge and catch the light at any size.')}
     ${film('family','Fourteen pixel coins turn one after another',1440,720)}
-    ${text('The website has five pages.','Each page opens with its own small world, and <u>each world shows what the page is about</u>. You can touch all of them.')}
+    <!--cf-type-->
+    ${text('Two fonts from one family.','<u>Geist Pixel is the voice of the brand.</u> It says one thing on each page: the name of the place you are in. Every letter is built from the same squares as the coins, so a title and a picture look made of one thing.','Geist is for everything you need to read or press. Both have an open licence. The files are WOFF2, 28 KB each, so the page stays light.')}
+    <section class="ty"><div class="ty-grid"><img src="screens/coinflip/px/letters.svg" alt="The word Coin in Geist Pixel on a grid of squares"/><div><p><b>19 squares</b>is the height of a capital letter</p><p><b>2 squares</b>is the thickness of a line</p><p><b>0 curves</b>so letters, coins and charts look made of one thing</p></div></div></section>
+    <section class="ty"><div class="ty-set"><div class="ty-a"><h4>Geist Pixel Square</h4><p class="gp">ABCDEFGHIJKLM NOPQRSTUVWXYZ abcdefghijklm nopqrstuvwxyz 0123456789 \$%+?&amp;</p></div><div class="ty-b"><h4>Geist</h4><p><span style="font-weight:400">Regular</span><small>400<br/>Text and captions</small></p><p><span style="font-weight:500">Medium</span><small>500<br/>Titles, sums, names</small></p><p><span style="font-weight:600">SemiBold</span><small>600<br/>Buttons</small></p></div></div></section>
+    ${text('Sizes.','<u>One big voice, then calm steps down.</u> Titles are tight, because large letters need less space between them. Small text gets normal spacing and more air between the lines. On a phone the title is about half the size, and reading text almost stays the same.')}
+    <section class="ty"><div class="ty-scale"><table><thead><tr><th>Style</th><th>Font</th><th>Computer</th><th>Phone</th><th>Line</th><th>Spacing</th></tr></thead><tbody><tr><td class="gp" style="--s:107;font-weight:400;letter-spacing:-0.045em">Flip it</td><td>Geist Pixel</td><td>107</td><td>57</td><td>92%</td><td>−4.5%</td></tr><tr><td class="" style="--s:75;font-weight:500;letter-spacing:-0.048em">One app.</td><td>Medium</td><td>75</td><td>38</td><td>100%</td><td>−4.8%</td></tr><tr><td class="" style="--s:46;font-weight:500;letter-spacing:-0.04em">\$129,100</td><td>Medium, SemiBold on phone</td><td>46</td><td>43</td><td>110%</td><td>−4%</td></tr><tr><td class="" style="--s:30;font-weight:500;letter-spacing:-0.035em">Your keys. Your rules.</td><td>Medium</td><td>30</td><td>23</td><td>105%</td><td>−3.5%</td></tr><tr><td class="" style="--s:19;font-weight:400;letter-spacing:0">Send, receive and manage</td><td>Regular</td><td>19</td><td>17</td><td>142%</td><td>0</td></tr><tr><td class="" style="--s:18;font-weight:600;letter-spacing:0">Open the wallet</td><td>SemiBold</td><td>18</td><td>18</td><td>150%</td><td>0</td></tr><tr><td class="" style="--s:15;font-weight:400;letter-spacing:0">Bitcoin, 24 hours</td><td>Regular</td><td>15</td><td>13</td><td>130%</td><td>0</td></tr></tbody></table></div></section>
+    <!--/cf-type-->${text('The website has five pages.','Each page opens with its own small world, and <u>each world shows what the page is about</u>. You can touch all of them.')}
     ${text('Home: flip the coin, turn day into night.','The mountains are price lines and the sun is a coin. Press it, <u>it turns over and the night comes</u>. Below it the wallet itself works right on the page.')}
     ${page('site','The CoinFlip website')}
     ${text('Coins: the page takes the colour of the coin.','Pick one of twelve. It flips, and <u>its colour runs over the whole screen</u>. The price, the change of the day and the market size stay in the same place, so coins are easy to compare.')}
